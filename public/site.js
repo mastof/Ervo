@@ -49,9 +49,60 @@
     el('ul', {}, ...Object.values(EXTRAS).map((t) => el('li', { classe: 'extra', texto: t })), ...RECURSOS.map((t) => el('li', { texto: t }))),
     el('span', { classe: 'btn desativado', 'aria-disabled': 'true', texto: 'Em breve' }));
 
+  // versão gratuita (código aberto, sem COBRANCA=1 no servidor): um cartão só, sem preço
+  const cartaoGratuito = () => el('article', { classe: 'plano destaque', 'aria-label': 'Ervo gratuito' },
+    el('span', { classe: 'selo-plano', texto: 'Código aberto' }),
+    el('header', {},
+      icone('i-casa'),
+      el('h3', { texto: 'Gratuito' }),
+      el('p', { texto: 'Todos os recursos, para o consultório inteiro, sem mensalidade.' })),
+    el('div', { classe: 'preco' }, el('span', { classe: 'rs', texto: 'R$' }), el('b', { texto: '0' })),
+    el('p', { classe: 'cobranca', texto: 'Sem prazo, sem cartão e sem limite de equipe' }),
+    el('ul', {}, el('li', { texto: 'Acessos ilimitados para a equipe' }), ...Object.values(EXTRAS).map((t) => el('li', { classe: 'extra', texto: t })), ...RECURSOS.map((t) => el('li', { texto: t }))),
+    el('a', { classe: 'btn cheio', href: '/entrar.html#criar', texto: 'Criar conta grátis' }));
+
+  // versão gratuita: tira da página o teste de 14 dias, as formas de pagamento e as perguntas sobre cobrança.
+  // O HTML continua o mesmo da versão paga; só o texto visível muda (sempre como texto, nada vira HTML).
+  function textosGratuitos() {
+    const trocas = [
+      ['Começar teste grátis', 'Criar conta grátis'],
+      ['14 dias grátis', '100% gratuito'],
+      ['Sem cartão para testar', 'Sem cartão'],
+      ['Cancele quando quiser', 'Sem limite de equipe'],
+      ['Com a assinatura ativa, você exporta', 'Você exporta'],
+      ['Com a assinatura ativa, você também baixa', 'Você também baixa'],
+      ['Crie sua conta e teste por 14 dias, sem cartão.', 'Crie sua conta e comece agora, sem pagar nada.'],
+      ['Testar grátis', 'Criar conta grátis'],
+      ['Em breve, no plano Clínica:', 'Em breve:'],
+      ['uma conversa sobre os planos', 'uma conversa sobre o Ervo'],
+    ];
+    const andar = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let no = andar.nextNode(); no; no = andar.nextNode()) {
+      let t = no.nodeValue;
+      for (const [de, para] of trocas) if (t.includes(de)) t = t.split(de).join(para);
+      if (t !== no.nodeValue) no.nodeValue = t;
+    }
+    const titulo = document.querySelector('#planos h2');
+    if (titulo) titulo.replaceChildren('Grátis e de ', el('em', { classe: 'ac', texto: 'código aberto' }), '.');
+    const lead = document.querySelector('#planos .lead');
+    if (lead) lead.textContent = 'Todos os recursos para o consultório inteiro, sem mensalidade, sem prazo e sem limite de equipe.';
+    for (const p of document.querySelectorAll('#planos .pagamento')) p.hidden = true;
+    const duvidas = document.querySelector('#perguntas h2 em');
+    if (duvidas?.textContent === 'testar') duvidas.textContent = 'começar';
+    // perguntas sobre o fim do teste e sobre o pagamento não valem aqui; as que ficam são renumeradas
+    let n = 0;
+    for (const q of document.querySelectorAll('.u044-it')) {
+      if (/teste de 14 dias|Como funciona o pagamento/.test(q.querySelector('.u044-t')?.textContent || '')) { q.hidden = true; continue; }
+      const num = q.querySelector('.u044-n');
+      if (num) num.textContent = String(++n).padStart(2, '0');
+    }
+  }
+
   async function carregarPlanos() {
     const lista = document.getElementById('planos-lista');
     try {
+      const cfg = await fetch('/api/auth/config', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({}));
+      if (cfg.gratuito) { lista.replaceChildren(cartaoGratuito()); textosGratuitos(); return; }
       const r = await fetch('/api/auth/planos', { cache: 'no-store' });
       if (!r.ok) throw new Error();
       const planos = await r.json();

@@ -365,7 +365,7 @@ function cartaoWhatsappServidor() {
     let s;
     try { s = await api('GET', '/whatsapp-servidor'); } catch { s = { indisponivel: true }; }
     if (s.indisponivel || s.sessoes_no_servidor === null) {
-      corpo.replaceChildren(h('p.sub', {}, h('span.selo-status.alto', { texto: 'WPPConnect fora do ar' }), ' O servidor de WhatsApp não respondeu. Lembretes automáticos não saem enquanto isso.'));
+      corpo.replaceChildren(h('p.sub', {}, h('span.selo-status.alto', { texto: 'WhatsApp fora do ar' }), ' O servidor de WhatsApp não respondeu. Lembretes automáticos não saem enquanto isso.'));
       return;
     }
     const lim = s.limite_sessoes || 0;

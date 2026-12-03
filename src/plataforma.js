@@ -9,6 +9,11 @@ const FORCADO = ['0', '1'].includes(process.env.FASE_BETA) ? process.env.FASE_BE
 let beta = FORCADO ?? false;
 export const faseBeta = () => beta;
 
+// Versão de código aberto: o Ervo é 100% gratuito por padrão. Toda conta funciona como cortesia (todos os
+// recursos, sem prazo, sem limite de equipe) e a tela Planos some do menu. Os planos, cupons e a Stripe continuam
+// no código: quem quiser cobrar põe COBRANCA=1 no .env (e as chaves STRIPE_*, veja deploy/STRIPE.md).
+export const modoGratuito = () => process.env.COBRANCA !== '1';
+
 export async function carregarPlataforma() {
   if (FORCADO !== null) return { beta };
   try {

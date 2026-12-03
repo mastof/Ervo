@@ -39,7 +39,11 @@ for (const el of document.querySelectorAll('[data-ic]')) el.append(icone(el.data
     const cfg = await fetch('/api/auth/config').then((r) => r.json());
     abas.hidden = !cfg.cadastro_aberto;
     // fase BETA (gratuito sem prazo): o site não mostra a palavra "BETA" (pedido do usuário); fora dela, o teste de N dias
-    if (cfg.beta || cfg.dias_teste) { const i = document.getElementById('info-teste'); i.textContent = cfg.beta ? 'Teste grátis, sem cartão.' : `Teste grátis por ${cfg.dias_teste} dias, sem cartão.`; i.hidden = false; }
+    // versão gratuita (sem COBRANCA=1): tudo liberado, então não há teste nem cupom
+    if (cfg.gratuito) {
+      const i = document.getElementById('info-teste'); i.textContent = 'Gratuito, com todos os recursos e sem cartão.'; i.hidden = false;
+      document.getElementById('cupom-cadastro').hidden = true;
+    } else if (cfg.beta || cfg.dias_teste) { const i = document.getElementById('info-teste'); i.textContent = cfg.beta ? 'Teste grátis, sem cartão.' : `Teste grátis por ${cfg.dias_teste} dias, sem cartão.`; i.hidden = false; }
     if (cfg.cadastro_aberto && (location.hash === '#criar' || cupomLink)) mostrar(true);
     if (location.hash === '#criar') history.replaceState(null, '', location.pathname + location.search); // link de fora: abre o cadastro e tira o # da barra
   } catch { /* sem cadastro */ }

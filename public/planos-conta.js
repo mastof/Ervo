@@ -48,7 +48,7 @@ async function telaPlanosConta() {
   const podeMarcar = d.pode_escolher || d.pode_pagar || d.pode_trocar;
 
   const sit = d.situacao;
-  const rotuloSituacao = { teste: 'Teste grátis', ativa: 'Ativa', cortesia: 'Cortesia', carencia: 'Vencida (tolerância)', vencida: 'Vencida', cancelada: 'Cancelada', bloqueada: 'Bloqueada' }[sit.situacao] || sit.rotulo;
+  const rotuloSituacao = { teste: 'Teste grátis', ativa: 'Ativa', cortesia: sit.gratuito ? 'Gratuita' : 'Cortesia', carencia: 'Vencida (tolerância)', vencida: 'Vencida', cancelada: 'Cancelada', bloqueada: 'Bloqueada' }[sit.situacao] || sit.rotulo;
   const prazo = sit.beta ? 'Sem prazo: uso gratuito' : sit.vence_em ? `${sit.em_teste ? 'Teste até' : 'Pago até'} ${dataCurtaBR(sit.vence_em)}${sit.dias_restantes >= 0 ? ` · ${sit.dias_restantes === 0 ? 'termina hoje' : `${sit.dias_restantes} ${sit.dias_restantes === 1 ? 'dia' : 'dias'}`}` : ''}` : '';
 
 

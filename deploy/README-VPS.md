@@ -1,8 +1,8 @@
 # Ervo no VPS (Ubuntu 24.04 LTS) — guia passo a passo
 
 Este guia leva o Ervo do seu computador para um servidor na internet
-(VPS), com HTTPS, banco PostgreSQL, backup diário e, se quiser, WhatsApp
-automático. Foi escrito para quem **não é especialista**: siga na ordem e
+(VPS), com HTTPS, banco PostgreSQL, backup diário e, se quiser, as
+Conversas do WhatsApp. Foi escrito para quem **não é especialista**: siga na ordem e
 copie os comandos exatamente como estão.
 
 > Convenções deste guia
@@ -27,7 +27,7 @@ copie os comandos exatamente como estão.
 9. [HTTPS com o Caddy](#9-https-com-o-caddy)
 10. [Primeiro acesso ao sistema](#10-primeiro-acesso-ao-sistema)
 11. [Importar dados antigos (opcional) e redefinir senha](#11-importar-dados-antigos-opcional-e-redefinir-senha)
-12. [WhatsApp automático (opcional)](#12-whatsapp-automático-opcional)
+12. [WhatsApp: Conversas e Funil (opcional)](#12-whatsapp-conversas-e-funil-opcional)
 13. [Backups e restauração](#13-backups-e-restauração)
 14. [Atualizar o sistema](#14-atualizar-o-sistema)
 15. [Logs (registros)](#15-logs-registros)
@@ -47,12 +47,10 @@ copie os comandos exatamente como estão.
  │   Caddy     │ ───▶ │ Ervo (Node.js)  │ ───▶ │ PostgreSQL 16     │
  │ HTTPS auto. │      │ 127.0.0.1:3000       │      │ 127.0.0.1:5432    │
  └─────────────┘      └──────────┬───────────┘      └───────────────────┘
-                                 │  (opcional)
+                                 │  (opcional, de dentro do próprio app)
                                  ▼
-                      ┌──────────────────────┐
-                      │ WPPConnect (WhatsApp)│
-                      │ 127.0.0.1:21465      │
-                      └──────────────────────┘
+                         servidores do WhatsApp
+                  (QR code, gateway ou API oficial da Meta)
 ```
 
 - **Caddy** recebe os acessos da internet, cuida do certificado HTTPS
@@ -60,8 +58,9 @@ copie os comandos exatamente como estão.
 - **Ervo** só escuta dentro do próprio servidor (`127.0.0.1`), então
   ninguém de fora fala direto com ele.
 - **PostgreSQL** guarda os dados. Também só escuta internamente.
-- **WPPConnect** é opcional: envia mensagens pelo WhatsApp. A porta 21465
-  **nunca** deve ser aberta para a internet.
+- **WhatsApp** é opcional e roda **dentro do próprio app**, sem serviço nem
+  porta à parte: cada consultório conecta o número na tela
+  **Conversas › Conexão e regras** (veja a [seção 12](#12-whatsapp-conversas-e-funil-opcional)).
 
 Pastas importantes no servidor:
 
@@ -70,7 +69,7 @@ Pastas importantes no servidor:
 | `/opt/nutriacao`             | código do app (dono: usuário `nutriacao`)       |
 | `/opt/nutriacao/.env`        | configurações e senhas (permissão 600)          |
 | `/opt/nutriacao/data`        | arquivos gravados pelo app (fotos, anexos)      |
-| `/opt/nutriacao/wppconnect`  | WPPConnect (se usar WhatsApp)                   |
+| `/opt/nutriacao/data/whatsapp` | sessões (`sessoes/`) e mídia recebida (`midia/`) do WhatsApp, pastas 700 |
 | `/var/backups/nutriacao`     | backups diários do banco (30 dias)              |
 | `/etc/caddy/Caddyfile`       | configuração do Caddy                           |
 
@@ -81,9 +80,9 @@ Pastas importantes no servidor:
 **Configuração recomendada:** 2 vCPU, **4 GB de RAM**, 40 GB+ de disco SSD,
 **Ubuntu 24.04 LTS**.
 
-- Com 2 GB de RAM o app funciona, mas o WhatsApp automático usa um
-  navegador Chromium escondido que consome bastante memória. Se não for usar
-  WhatsApp, 1–2 GB bastam para começar.
+- Com 1–2 GB de RAM o app já funciona. O WhatsApp não abre navegador: o app
+  ocupa perto de 100 MB, e cada número conectado por QR code soma um pouco
+  mais (meça no seu servidor com `systemctl status nutriacao`).
 - O script cria 2 GB de memória *swap* se o VPS não tiver, o que evita
   travamentos em picos de uso.
 
@@ -226,14 +225,15 @@ e repita o comando com o domínio quando o DNS estiver pronto.
 O script pode ser executado **quantas vezes for preciso**: ele não apaga
 dados e não troca as senhas que já existem. Ele:
 
-- instala Node.js 22, git, PostgreSQL 16, Caddy e as bibliotecas do Chromium;
+- instala Node.js 22, git, PostgreSQL 16 e Caddy (o WhatsApp não precisa de
+  navegador nem de bibliotecas extras);
 - liga o firewall (`ufw`) liberando só **SSH, 80 e 443**;
 - ajusta o fuso horário para `America/Sao_Paulo`;
 - cria o usuário de sistema `nutriacao` e as pastas;
 - cria no PostgreSQL o usuário `nutriacao` (com senha aleatória) e o banco
   `nutriacao`;
 - cria `/opt/nutriacao/.env` com todas as senhas geradas;
-- instala os serviços `nutriacao`, `wppconnect` (desligado) e o backup diário;
+- instala os serviços `nutriacao` e o backup diário;
 - ativa atualizações automáticas de segurança do Ubuntu.
 
 > **Importante (isolamento entre consultórios):** o usuário `nutriacao` do
@@ -248,8 +248,8 @@ dados e não troca as senhas que já existem. Ele:
 ## 6. Enviar o código do app
 
 O código vai para `/opt/nutriacao`. **Não envie** `node_modules`, a pasta
-`data` (ela contém o banco SQLite antigo e dados de pacientes), a pasta
-`wppconnect` do Windows nem nenhum `.env` do seu computador.
+`data` (ela contém dados de pacientes e as sessões do WhatsApp) nem nenhum
+`.env` do seu computador.
 
 ### Opção A — com git (recomendado, facilita atualizações)
 
@@ -271,17 +271,17 @@ sudo -u nutriacao cp -a /tmp/nutriacao-codigo/. /opt/nutriacao/
 sudo rm -rf /tmp/nutriacao-codigo
 ```
 
-Garanta que o `.gitignore` do repositório contém `.env`, `node_modules/`,
-`data/` e `wppconnect/` — assim senhas e dados de pacientes nunca vão para o
-GitHub.
+Garanta que o `.gitignore` do repositório contém `.env`, `node_modules/` e
+`data/` — assim senhas, sessões do WhatsApp e dados de pacientes nunca vão
+para o GitHub.
 
 ### Opção B — enviando os arquivos do seu computador
 
 No PowerShell, gere um pacote sem as pastas que não devem ir:
 
 ```powershell
-cd F:\NutriConsultorio
-tar --exclude=node_modules --exclude=data --exclude=wppconnect --exclude=.env --exclude=_versoes --exclude=_futuro --exclude=.postgres --exclude=CONTAS-TESTE.md -czf ..\nutriacao.tgz .
+cd C:\caminho\do\Ervo
+tar --exclude=node_modules --exclude=data --exclude=.env --exclude=_versoes --exclude=_futuro --exclude=.postgres --exclude=CONTAS-TESTE.md -czf ..\nutriacao.tgz .
 scp ..\nutriacao.tgz seunome@IP_DO_VPS:/tmp/
 ```
 
@@ -330,11 +330,16 @@ Depois de qualquer alteração no `.env`: `sudo systemctl restart nutriacao`.
 
 ```bash
 cd /opt/nutriacao
-sudo -u nutriacao -H npm ci --omit=dev      # instala as dependências
+sudo -u nutriacao -H npm ci --omit=dev      # instala as dependências (inclui o Baileys do WhatsApp)
 sudo -u nutriacao -H npm run migrar         # cria/atualiza as tabelas do banco
 sudo systemctl start nutriacao              # liga o app
 sudo systemctl status nutriacao             # deve mostrar "active (running)"
 ```
+
+Use sempre `npm ci` (e não `npm install`): ele instala exatamente as versões
+do `package-lock.json`. O arquivo `.npmrc` do projeto tem
+`legacy-peer-deps=true`, para o npm não baixar o `sharp` (~19 MB de
+miniaturas de imagem que o Ervo não usa).
 
 O serviço já foi habilitado pelo script, então o app **volta sozinho** se o
 servidor reiniciar ou se o app cair. (O app também roda as migrações ao
@@ -481,67 +486,74 @@ O comando mostra uma senha nova temporária. Entre e troque-a.
 
 ---
 
-## 12. WhatsApp automático (opcional)
+## 12. WhatsApp: Conversas e Funil (opcional)
 
-O WhatsApp automático usa o **WPPConnect Server**
-(<https://github.com/wppconnect-team/wppconnect-server>, licença Apache-2.0),
-que abre um WhatsApp Web num navegador Chromium invisível dentro do servidor.
-O sistema funciona normalmente sem ele.
+O WhatsApp roda **dentro do próprio app**: não há serviço, porta nem
+navegador à parte para instalar. O sistema funciona normalmente sem ele.
+Com ele ligado, a equipe ganha:
 
-> Atenção: automações não oficiais do WhatsApp podem levar o número a ser
-> bloqueado se usadas para envio em massa. Use para lembretes de consulta a
-> pacientes que concordaram em receber mensagens.
+- **Conversas:** as mensagens dos pacientes chegam ao Ervo e a equipe
+  responde por lá (com fotos, áudios e documentos, que só abrem com login);
+- **Funil de atendimento:** cada contato anda do primeiro contato ao retorno,
+  seguindo a agenda;
+- **Lembretes de consulta** com resposta 1 (confirma), 2 (remarcar) ou SAIR, e
+  **respostas automáticas** por regra fixa (boas-vindas, fora do horário,
+  palavra-chave). **Nenhuma resposta é dada por inteligência artificial.**
 
-### 12.1 Instalar e compilar
+### 12.1 Formas de conectar
 
-```bash
-cd /opt/nutriacao
-sudo -u nutriacao -H git clone https://github.com/wppconnect-team/wppconnect-server.git wppconnect
-cd /opt/nutriacao/wppconnect
-sudo -u nutriacao -H env COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack yarn install
-# correções do Ervo: escuta só em 127.0.0.1, falhas de segurança das rotas com chave,
-# não religa sessões sozinho, menos eventos e menos memória (pode rodar de novo sem problema)
-sudo -u nutriacao -H node /opt/nutriacao/scripts/corrigir-wppconnect.cjs /opt/nutriacao/wppconnect
-sudo -u nutriacao -H env COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack yarn build
-```
+Cada consultório escolhe na tela **Conversas › Conexão e regras**:
 
-**Quantos números cabem:** cada número conectado abre um Chromium (300–500 MB). Num VPS de 8 GB, conte com
-**cerca de 10 números**. O limite fica em `WPP_MAX_SESSOES` no `.env` (padrão 10): ao chegar nele, a tela do
-WhatsApp avisa que é preciso falar com o suporte. Contas desligadas, bloqueadas, vencidas ou excluídas têm a
-sessão fechada sozinha (conferência a cada 5 minutos). Para mais números, use um segundo servidor.
+| Forma | Como funciona |
+|---|---|
+| **QR code** | Usa a biblioteca [Baileys](https://github.com/WhiskeySockets/Baileys) (7.0.1), que fala direto com os servidores do WhatsApp, sem navegador. Já vem nas dependências do app. |
+| **Evolution API, Z-API, UAZAPI, WAHA** | Gateways que você contrata ou hospeda à parte. Na tela, informe o endereço (só `https://`) e a chave do gateway. |
+| **API oficial da Meta** | WhatsApp Business Platform. Exige número cadastrado e verificado na Meta; a Meta cobra as conversas que a empresa inicia. |
 
-A instalação baixa um Chromium próprio (em `/var/lib/nutriacao/.cache`) e
-pode demorar alguns minutos.
+> Atenção: QR code e gateways são conexões **não oficiais** e podem levar o
+> número a ser bloqueado se usadas para envio em massa. Use para lembretes a
+> pacientes que concordaram em receber mensagens. A API oficial da Meta não
+> tem esse risco.
 
-### 12.2 Ligar o serviço
+**Gateways e Meta** avisam as mensagens novas num endereço de entrada que a
+própria tela mostra, no formato `https://seu-dominio.com.br/api/whatsapp/entrada/<token>`.
+O token é secreto e próprio de cada conta (o banco guarda só o *hash*); na
+Meta, o app também confere a assinatura de cada aviso. Trate esse endereço
+como uma senha: não publique nem mande por e-mail.
 
-```bash
-sudo systemctl enable --now wppconnect
-sudo systemctl status wppconnect
-journalctl -u wppconnect -f          # Ctrl+C para sair
-```
+### 12.2 Conectar o número por QR code
 
-Confira que o `.env` tem `WPP_GERENCIAR=0` (no VPS quem cuida do WPPConnect
-é o systemd, não o app). As variáveis `WPP_SECRET` e `WPP_WEBHOOK_KEY` são
-lidas do mesmo `.env` pelo serviço — não é preciso copiá-las para outro lugar.
-
-> **Obrigatório:** `WPP_SECRET` e `WPP_WEBHOOK_KEY` precisam estar **preenchidas e fixas** no `.env`.
-> Se ficarem vazias, o Ervo sorteia valores novos a cada reinício e eles deixam de bater com os do
-> serviço do WPPConnect: as respostas dos pacientes ("1", "2", "SAIR") e os alertas param de chegar
-> (o webhook passa a responder 403). Depois de trocar qualquer uma delas, reinicie os dois serviços:
-> `sudo systemctl restart wppconnect nutriacao`.
-
-### 12.3 Conectar o seu número
-
-1. No sistema, abra a tela **"WhatsApp automático"**.
-2. Clique para conectar; vai aparecer um **QR code**.
+1. No sistema, abra **Conversas › Conexão e regras** e escolha **QR code**.
+2. Ligue a conexão; aparece um **QR code**.
 3. No celular: WhatsApp > **Aparelhos conectados** > **Conectar um aparelho**
    e aponte para o QR code.
-4. A sessão fica salva em `/opt/nutriacao/wppconnect` e sobrevive a
-   reinícios. Se desconectar, repita o QR code.
+4. A sessão fica salva em `/opt/nutriacao/data/whatsapp/sessoes/` (pasta 700)
+   e volta sozinha depois de reiniciar o app. Desconectar pela tela apaga a
+   sessão; para conectar de novo, repita o QR code.
 
-**Nunca** libere a porta 21465 no firewall — ela dá controle total do seu
-WhatsApp a quem tiver o segredo.
+A pasta de sessão dá **acesso total ao número** do consultório: não copie,
+não envie e não coloque no Git. A mídia recebida fica em
+`/opt/nutriacao/data/whatsapp/midia/` (também 700) e só é entregue a quem
+está logado. As duas ficam dentro de `data/`, fora do Git. O backup diário
+cobre só o banco: as conversas (texto) estão nele, mas os arquivos de mídia
+e as sessões, não.
+
+### 12.3 Limites (opcionais, no `.env`)
+
+| Variável | Padrão | O que faz |
+|---|---|---|
+| `WA_MAX_SESSOES` | `30` | Máximo de números conectados por QR code neste servidor. Ao chegar nele, a tela avisa que é preciso falar com o suporte. |
+| `WA_LIMITE_DIA` | `150` | Máximo de mensagens por conta por dia (lembretes, envios avulsos e em lista). Respostas a quem escreveu não contam. |
+
+Sem essas linhas, valem os padrões. Depois de mudar: `sudo systemctl restart nutriacao`.
+
+Contas desligadas, bloqueadas, vencidas ou excluídas têm a conexão fechada
+sozinha, e as pastas de sessão e de mídia de contas excluídas são apagadas.
+
+**Memória:** sem navegador, o app inteiro ocupa perto de 100 MB. Cada número
+conectado por QR code soma um pouco mais; acompanhe com
+`systemctl status nutriacao` (linha *Memory*) quando os primeiros
+consultórios conectarem.
 
 ---
 
@@ -606,8 +618,8 @@ A partir daí, todo backup diário também é copiado para a nuvem.
 > Restaurar **substitui** os dados atuais pelos do backup. Faça com calma.
 
 ```bash
-# 1) pare o app (e o WhatsApp, se usar)
-sudo systemctl stop nutriacao wppconnect
+# 1) pare o app (o WhatsApp para junto, porque roda dentro dele)
+sudo systemctl stop nutriacao
 
 # 2) por segurança, faça um backup do estado atual antes de restaurar
 sudo systemctl start nutriacao-backup
@@ -624,8 +636,7 @@ sudo -u postgres pg_restore --no-owner --role=nutriacao --single-transaction \
   --dbname=nutriacao "$ARQ"
 
 # 5) ligue de novo
-sudo systemctl start nutriacao
-sudo systemctl start wppconnect      # só se usar WhatsApp
+sudo systemctl start nutriacao      # os números conectados por QR code voltam sozinhos
 ```
 
 Para restaurar um backup que está na nuvem, traga-o antes:
@@ -658,7 +669,8 @@ sudo bash /opt/nutriacao/deploy/atualizar.sh
 - Se o app foi instalado com **git**, o script faz o `git pull` sozinho.
 - Se você envia arquivos à mão (opção B da seção 6), **envie os arquivos
   novos antes** e depois rode o script.
-- Para atualizar também o WPPConnect: `sudo bash /opt/nutriacao/deploy/atualizar.sh --wpp`
+- O WhatsApp (Baileys) é atualizado junto, pelo `npm ci`, na versão fixada no
+  `package-lock.json`. Não há serviço do WhatsApp para atualizar à parte.
 
 O equivalente manual é:
 
@@ -683,7 +695,7 @@ pedir (`sudo reboot`) — os serviços voltam automaticamente.
 | App, ao vivo              | `journalctl -u nutriacao -f`                    |
 | App, últimas 200 linhas   | `journalctl -u nutriacao -n 200 --no-pager`     |
 | App, desde hoje cedo      | `journalctl -u nutriacao --since today`         |
-| WhatsApp                  | `journalctl -u wppconnect -f`                   |
+| WhatsApp (dentro do app)  | `journalctl -u nutriacao -f \| grep WhatsApp`    |
 | Backup                    | `journalctl -u nutriacao-backup -n 50`          |
 | Caddy (HTTPS/proxy)       | `journalctl -u caddy -f`                        |
 | Acessos ao site           | `sudo tail -f /var/log/caddy/nutriacao-acessos.log` |
@@ -744,18 +756,19 @@ sudo -u postgres psql -c "\du nutriacao"
 A coluna de atributos **não** pode mostrar `Superuser` nem `Bypass RLS`. Se
 mostrar: `sudo -u postgres psql -c "ALTER ROLE nutriacao NOSUPERUSER NOBYPASSRLS;"`.
 
-**WhatsApp: o serviço `wppconnect` cai ou o QR code não aparece**
-- Veja `journalctl -u wppconnect -n 100`.
-- `error while loading shared libraries: libXXX.so` → falta biblioteca do
-  Chromium; rode o `instalar-vps.sh` de novo ou instale o pacote indicado.
-- `No usable sandbox` → o Ubuntu 24.04 restringe o *sandbox* do Chromium.
-  O Chromium precisa ser iniciado com a opção `--no-sandbox` (configurada no
-  WPPConnect, em `src/config.ts`, na lista de argumentos do navegador);
-  depois recompile (`corepack yarn build`) e reinicie o serviço.
-- Falta de memória (`Killed`, `out of memory`) → VPS com menos de 4 GB de
-  RAM; aumente o plano ou confira o swap com `free -h`.
-- O app não recebe mensagens: confira se `WPP_URL` no `.env` é
-  `http://127.0.0.1:21465` e se o app está rodando na porta 3000.
+**WhatsApp: o QR code não aparece ou a conexão cai**
+- Veja as mensagens do app: `journalctl -u nutriacao -n 200 | grep WhatsApp`.
+- `Cannot find package 'baileys'` → as dependências não foram instaladas:
+  `cd /opt/nutriacao && sudo -u nutriacao -H npm ci --omit=dev` e reinicie.
+- `permission denied` em `data/whatsapp` → a pasta precisa ser do usuário do
+  app: `sudo chown -R nutriacao:nutriacao /opt/nutriacao/data`.
+- A tela diz que o limite de números foi atingido → aumente `WA_MAX_SESSOES`
+  no `.env` (veja a seção 12.3) e reinicie, se a memória do servidor permitir.
+- O número foi desconectado pelo celular → na tela **Conversas › Conexão e
+  regras**, conecte de novo pelo QR code.
+- **Gateway ou Meta não entregam mensagens:** confira se o endereço de
+  entrada cadastrado no gateway/Meta é o que a tela mostra (com `https://` e o
+  seu domínio) e se o site abre por HTTPS de fora.
 
 ---
 
@@ -769,7 +782,9 @@ não substitui orientação jurídica.
 **Servidor**
 - [ ] Login SSH só por chave; senha e root desligados (seção 4.4).
 - [ ] Firewall com apenas SSH, 80 e 443 abertos (`sudo ufw status`).
-- [ ] Portas 3000, 5432 e 21465 **não** acessíveis de fora.
+- [ ] Portas 3000 e 5432 **não** acessíveis de fora.
+- [ ] Pasta `/opt/nutriacao/data/whatsapp` com permissão 700 e fora do git
+      (as sessões dão acesso total ao número do consultório).
 - [ ] Atualizações automáticas de segurança ativas.
 - [ ] Senhas do painel do provedor e do registro do domínio fortes e com
       verificação em duas etapas (2FA).
@@ -816,7 +831,6 @@ não substitui orientação jurídica.
 | `atualizar.sh`              | atualiza o app (backup + git pull + migrações)     | —                                          |
 | `env.exemplo`               | modelo comentado do `.env`                         | referência para `/opt/nutriacao/.env`      |
 | `nutriacao.service`         | serviço systemd do app                             | `/etc/systemd/system/`                     |
-| `wppconnect.service`        | serviço systemd do WhatsApp (opcional)             | `/etc/systemd/system/`                     |
 | `Caddyfile`                 | HTTPS e proxy reverso                              | `/etc/caddy/Caddyfile`                     |
 | `backup-postgres.sh`        | script de backup do banco                          | `/usr/local/bin/nutriacao-backup-postgres.sh` |
 | `nutriacao-backup.service`  | executa o backup                                   | `/etc/systemd/system/`                     |

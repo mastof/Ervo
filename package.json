@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "description": "Ervo — gestão de consultórios de nutrição",
+  "license": "AGPL-3.0-only",
+  "author": "mastof (https://x.com/Rakiidan)",
   "type": "module",
   "engines": {
     "node": ">=22.13"

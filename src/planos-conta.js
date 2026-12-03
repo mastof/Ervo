@@ -12,7 +12,7 @@
 //   POST /api/assinatura/vagas    → { quantidade, previa? } vagas de nutricionista a mais no plano Clínica (total contratado)
 // Tudo só para a responsável pela conta. Quem muda a situação depois do pagamento é o webhook (src/stripe.js).
 import { pool, query } from './db.js';
-import { situacaoDa, buscarCupom, aplicarCupom, descreverCupom, lerRecursos, cupomValeParaPlano, somarDiasIso } from './assinatura.js';
+import { situacaoDa, buscarCupom, aplicarCupom, descreverCupom, lerRecursos, cupomValeParaPlano, somarDiasIso, ehCortesia } from './assinatura.js';
 import { bloqueado, registrarFalha, ipDe } from './auth.js';
 import * as stripe from './stripe.js';
 import { faseBeta } from './plataforma.js';
@@ -56,14 +56,14 @@ async function resposta(contaId) {
     cupom: c.cupom_id && !(await pool.query('SELECT 1 FROM assinatura_pagamentos WHERE conta_id = $1 LIMIT 1', [contaId])).rowCount
       ? { codigo: c.cupom_codigo, tipo: c.cupom_tipo, valor: c.cupom_valor, beneficio: descreverCupom({ tipo: c.cupom_tipo, valor: c.cupom_valor }) } : null,
     planos,
-    pode_escolher: !c.cortesia && !pagou && !noCartao && PODE_ESCOLHER.has(sit.situacao),
+    pode_escolher: !ehCortesia(c) && !pagou && !noCartao && PODE_ESCOLHER.has(sit.situacao),
     pagamento_online: online,
     formas: { cartao: online && formas.cartao, pix: online && formas.pix },
     // pagar: quem não tem a renovação automática no cartão (Pix renova pagando de novo); trocar: quem tem
     // fase BETA: gratuito para testes, sem pagamento novo (quem já paga segue normal)
     beta: faseBeta(),
     // fase BETA (decisão do usuário em 16/10/2026): continua gratuita e sem vencimento, mas quem quiser já pode pagar
-    pode_pagar: online && !c.cortesia && !!c.ativo && !noCartao,
+    pode_pagar: online && !ehCortesia(c) && !!c.ativo && !noCartao,
     pode_trocar: stripe.stripeLigado() && noCartao && ['trialing', 'active', 'past_due'].includes(c.stripe_status),
     // assinar no cartão agora: a primeira cobrança é no fim do que já vale (teste grátis ou período pago), como em
     // stripe.criarPagamento (a Stripe pede pelo menos 48 h); null = cobra ao assinar
@@ -71,7 +71,7 @@ async function resposta(contaId) {
     cartao: noCartao ? { status: c.stripe_status, cancela_no_fim: !!c.stripe_cancela_fim } : null,
     portal: stripe.stripeLigado() && !!c.stripe_cliente, // já pagou alguma vez: faturas e recibos no Portal da Stripe
     // Pix no meio do período pago: quanto custa SUBIR para cada plano mais caro agora (só a diferença dos dias que faltam)
-    diferencas: online && formas.pix && !noCartao && !c.cortesia ? Object.fromEntries(planos.map((p) => [p.id, diferencaPix(c, p)]).filter(([, v]) => v)) : {},
+    diferencas: online && formas.pix && !noCartao && !ehCortesia(c) ? Object.fromEntries(planos.map((p) => [p.id, diferencaPix(c, p)]).filter(([, v]) => v)) : {},
     vagas: await resumoVagas(c, { online, formas }),
     suporte: SUPORTE,
   };
@@ -106,7 +106,7 @@ async function resumoVagas(c, { online, formas }) {
     preco_periodo: await stripe.valorVaga(plano), periodo: Number(c.plano_dias) >= 360 ? 'ano' : 'mês',
     // fase BETA: vaga liberada sem custo (não se contrata); cortesia: combina com o suporte
     // no cartão: pela Stripe; no Pix com período pago: um Pix das vagas novas; sem período pago: valem já e vão na 1ª cobrança
-    pode_contratar: !faseBeta() && !c.cortesia && !!c.ativo
+    pode_contratar: !faseBeta() && !ehCortesia(c) && !!c.ativo
       && (c.stripe_assinatura ? stripe.stripeLigado() : c.pago_ate && c.pago_ate >= hojeBR() ? !!(online && formas?.pix) : true),
   };
 }
@@ -298,12 +298,12 @@ export async function apiAssinatura(req, res, partes, { enviar, lerJson, usuario
       }
 
       // pagar
-      if (!atual.pagamento_online && !conta.cortesia) return enviar(res, 409, { erro: 'A Stripe ainda está liberando os pagamentos online. Volte em breve.' });
+      if (!atual.pagamento_online && !ehCortesia(conta)) return enviar(res, 409, { erro: 'A Stripe ainda está liberando os pagamentos online. Volte em breve.' });
       if (atual.pode_pagar && !atual.formas[b.forma]) {
         return enviar(res, 409, { erro: b.forma === 'pix' ? 'O Pix ainda está sendo liberado pela Stripe. Tente o cartão, ou volte em breve.' : 'O cartão ainda está sendo liberado pela Stripe. Tente o Pix, ou volte em breve.' });
       }
       if (!atual.pode_pagar) {
-        return enviar(res, 409, { erro: conta.cortesia ? 'Sua conta é cortesia: não há o que pagar.' : 'Esta conta já paga no cartão com renovação automática. Para trocar de plano, use "Trocar de plano".' });
+        return enviar(res, 409, { erro: ehCortesia(conta) ? 'Sua conta é cortesia: não há o que pagar.' : 'Esta conta já paga no cartão com renovação automática. Para trocar de plano, use "Trocar de plano".' });
       }
       const codigo = String(b.cupom || '').trim();
       if (codigo) {
@@ -344,7 +344,7 @@ export async function apiAssinatura(req, res, partes, { enviar, lerJson, usuario
       registrarFalha(chave, 10);
     }
     const c = await lerConta(usuario.conta_id);
-    if (c.cortesia) return enviar(res, 409, { erro: 'Sua conta é cortesia: as vagas são combinadas com o suporte.' });
+    if (ehCortesia(c)) return enviar(res, 409, { erro: 'Sua conta é cortesia: as vagas são combinadas com o suporte.' });
     if (c.plano_nutris_inclusas == null) return enviar(res, 409, { erro: 'O seu plano não tem vagas de nutricionista a mais: elas são do plano Clínica.' });
     const plano = (await pool.query('SELECT * FROM planos_assinatura WHERE id = $1', [c.plano_id])).rows[0];
     const preco = await stripe.valorVaga(plano);

@@ -3,7 +3,7 @@
 // e secretaria (agenda, cadastro, financeiro e WhatsApp — sem dados clínicos).
 import crypto from 'node:crypto';
 import { pool, query, transacao, comConta } from './db.js';
-import { faseBeta } from './plataforma.js';
+import { faseBeta, modoGratuito } from './plataforma.js';
 import { situacaoDa, DIAS_TESTE, buscarCupom, aplicarCupom, descreverCupom, lerRecursos, recursosDaConta } from './assinatura.js';
 import { enviarEmail, enderecoPublico, descreverAparelho } from './email.js';
 import { tentarLogin, tentarSenhaAtual, liberarEmail } from './limite-login.js';
@@ -269,7 +269,7 @@ export async function apiAuth(req, res, partes, { enviar, lerJson, aoCriarConta 
 
   // no endereço de um consultório não há cadastro de consultório novo (só no endereço principal)
   const contaHost = await contaDoHost(req);
-  if (acao === 'config' && req.method === 'GET') return enviar(res, 200, { cadastro_aberto: process.env.CADASTRO_ABERTO !== '0' && !contaHost, dias_teste: DIAS_TESTE, beta: faseBeta(), suporte: SUPORTE });
+  if (acao === 'config' && req.method === 'GET') return enviar(res, 200, { cadastro_aberto: process.env.CADASTRO_ABERTO !== '0' && !contaHost, dias_teste: DIAS_TESTE, beta: faseBeta(), gratuito: modoGratuito(), suporte: SUPORTE });
 
   // planos à venda, para a página de apresentação e o checkout (só os ativos; nada interno)
   if (acao === 'planos' && req.method === 'GET') {

@@ -1700,6 +1700,11 @@ dd .valor-campo { white-space: pre-wrap; }
 .entrada-wa { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
 .entrada-wa .rotulo-campo { flex-basis: 100%; }
 .entrada-wa code { flex: 1 1 260px; min-width: 0; padding: 7px 10px; border-radius: 8px; background: var(--cartao-2); border: 1px solid var(--borda); font-size: .78rem; overflow-wrap: anywhere; }
+/* Pedágio (public/pedagio.js): chave Pix com botão de copiar, no mesmo jeito do endereço de entrada acima */
+.pedagio-cartao h2 { display: flex; align-items: center; gap: 8px; }
+.pedagio-pix { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+.pedagio-pix .rotulo-campo { flex-basis: 100%; }
+.pedagio-pix code { flex: 1 1 260px; min-width: 0; padding: 9px 12px; border-radius: 8px; background: var(--cartao-2); border: 1px solid var(--borda); font-size: .9rem; overflow-wrap: anywhere; user-select: all; }
 
 /* ---------- Conexão e regras (03/12/2026): painel de status, menu de seções e uma seção por vez ---------- */
 .painel-wa {

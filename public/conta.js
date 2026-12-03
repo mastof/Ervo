@@ -121,6 +121,9 @@ function cartaoAssinatura() {
   const a = SESSAO.assinatura;
   if (!a) return null;
   const linha = (r, v) => h('p', {}, h('span.sub', { texto: `${r}: ` }), h('b', { texto: v }));
+  // versão gratuita do Ervo (código aberto): nada a assinar
+  if (a.gratuito) return h('section.cartao', {}, h('h2', { texto: 'Assinatura' }), linha('Situação', 'Gratuita'),
+    h('p.sub.mini', { texto: 'Esta instalação do Ervo é gratuita: todos os recursos liberados, sem prazo e sem limite de equipe.' }));
   return h('section.cartao', {},
     h('h2', { texto: 'Assinatura' }),
     linha('Situação', a.situacao === 'carencia' ? 'Vencida (período de tolerância)' : { teste: 'Teste grátis', ativa: 'Ativa', cortesia: 'Cortesia', vencida: 'Vencida', cancelada: 'Cancelada' }[a.situacao] || a.situacao),

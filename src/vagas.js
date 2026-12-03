@@ -6,7 +6,7 @@
 // Sempre chamado dentro de uma transação: a linha da conta fica travada (FOR UPDATE) até o INSERT/UPDATE do usuário,
 // então dois cadastros ao mesmo tempo não passam juntos do limite.
 import { query } from './db.js';
-import { faseBeta } from './plataforma.js';
+import { faseBeta, modoGratuito } from './plataforma.js';
 
 const ehNutri = (papel) => papel === 'dono' || papel === 'nutricionista';
 
@@ -34,6 +34,7 @@ export async function situacaoVagas(contaId, { travar = false } = {}) {
 
 // cabe mais uma pessoa ativa com este papel? Devolve null (cabe) ou { erro, precisa_vaga? }
 export async function conferirVaga(contaId, papel, { travar = true } = {}) {
+  if (modoGratuito()) return null; // versão gratuita: equipe sem limite
   const v = await situacaoVagas(contaId, { travar });
   if (!v.por_vaga) {
     if (v.acessos_max == null || v.nutris + v.secretarias < v.acessos_max) return null;

@@ -204,6 +204,8 @@ function aplicarConfig() {
   document.documentElement.classList.toggle('sem-whatsapp', !ativo('whatsapp'));
   document.documentElement.classList.toggle('sem-sino', !ativo('sino'));
   for (const el of document.querySelectorAll('[data-config]')) el.hidden = !ativo(el.dataset.config);
+  // versão gratuita (sem COBRANCA=1 no servidor): não há plano para escolher
+  if (SESSAO?.assinatura?.gratuito) for (const a of document.querySelectorAll('[data-menu="planos"]')) (a.closest('li') || a).hidden = true;
   for (const [aba, chave] of Object.entries(CONFIG_DA_ABA)) {
     for (const a of document.querySelectorAll(`.abas [data-aba="${aba}"]`)) a.hidden = !ativo(chave);
   }

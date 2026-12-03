@@ -4,8 +4,8 @@
 # ---------------------------------------------------------------------
 #  Como usar (como root, ou com sudo):
 #      sudo bash /opt/nutriacao/deploy/atualizar.sh
-#  (o WhatsApp por QR code agora é o Baileys, dentro do app: não há mais
-#   WPPConnect separado para atualizar)
+#  (o WhatsApp roda dentro do app, pelo Baileys, e é atualizado junto no
+#   passo 3: não há serviço separado para atualizar)
 #
 #  Passos:
 #   1. faz um backup do banco antes de mexer em qualquer coisa
@@ -35,7 +35,7 @@ erro() { printf '\033[31mERRO:\033[0m %s\n' "$*" >&2; exit 1; }
 como_app() {
   local pasta="$1"; shift
   runuser -u "$APP_USUARIO" -- env -C "$pasta" \
-    HOME="/var/lib/$APP_USUARIO" COREPACK_ENABLE_DOWNLOAD_PROMPT=0 "$@"
+    HOME="/var/lib/$APP_USUARIO" "$@"
 }
 
 [[ "${EUID}" -eq 0 ]] || erro "execute como root:  sudo bash $0"

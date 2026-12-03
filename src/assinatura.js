@@ -1,6 +1,6 @@
 // Assinatura das contas: situação (teste, ativa, carência, vencida…), dias restantes e cupons.
 import { query } from './db.js';
-import { faseBeta } from './plataforma.js';
+import { faseBeta, modoGratuito } from './plataforma.js';
 
 export const DIAS_TESTE = Math.max(0, Number(process.env.DIAS_TESTE ?? 14));
 export const DIAS_CARENCIA = Math.max(0, Number(process.env.DIAS_CARENCIA ?? 3));
@@ -31,14 +31,19 @@ export function lerRecursos(json) {
   const r = (() => { try { return typeof json === 'string' ? JSON.parse(json || '{}') : (json || {}); } catch { return {}; } })();
   return Object.fromEntries(Object.keys(RECURSOS_PLANO).map((k) => [k, r[k] === true]));
 }
-// a conta tem o recurso? conta: { cortesia, recursos (JSON do plano) }. Cortesia libera tudo.
+// conta que não paga: cortesia dada no painel ou o Ervo inteiro no modo gratuito (src/plataforma.js)
+export const ehCortesia = (conta) => !!conta && (!!conta.cortesia || modoGratuito());
+// a conta tem o recurso? conta: { cortesia, recursos (JSON do plano) }. Cortesia (e o modo gratuito) libera tudo.
 // Não olha vencimento: quem precisa fechar com a conta vencida/bloqueada confere situacaoDa() à parte.
-export const temRecurso = (conta, chave) => !!conta && (!!conta.cortesia || lerRecursos(conta.recursos)[chave] === true);
+export const temRecurso = (conta, chave) => !!conta && (ehCortesia(conta) || lerRecursos(conta.recursos)[chave] === true);
 // todos os recursos com o valor efetivo da conta (cortesia libera todos): é o que o front usa para mostrar/esconder
 export const recursosDaConta = (conta) => Object.fromEntries(Object.keys(RECURSOS_PLANO).map((k) => [k, temRecurso(conta, k)]));
 
 // conta: { ativo, cortesia, teste_ate, pago_ate, cancelada_em, plano_nome?, recursos? }
-export function situacaoDa(conta) {
+export function situacaoDa(contaOriginal) {
+  // modo gratuito: a conta é tratada como cortesia (sem prazo, tudo liberado); o rótulo diz "Gratuita"
+  const gratuito = modoGratuito();
+  const conta = gratuito ? { ...contaOriginal, cortesia: 1 } : contaOriginal;
   const hoje = hojeIso();
   const pago = conta.pago_ate || null, teste = conta.teste_ate || null;
   const vence = [pago, teste].filter(Boolean).sort().pop() || null;
@@ -56,7 +61,7 @@ export function situacaoDa(conta) {
   else if (dias < 0) situacao = 'carencia';
   else situacao = emTeste ? 'teste' : 'ativa';
   return {
-    situacao, rotulo: SITUACOES[situacao], vence_em: conta.cortesia || beta ? null : vence, dias_restantes: conta.cortesia || beta ? null : dias,
+    situacao, rotulo: gratuito && situacao === 'cortesia' ? 'Gratuita' : SITUACOES[situacao], gratuito, vence_em: conta.cortesia || beta ? null : vence, dias_restantes: conta.cortesia || beta ? null : dias,
     em_teste: !conta.cortesia && emTeste, beta, plano: conta.plano_nome || null,
     recursos: Object.fromEntries(Object.keys(RECURSOS_PLANO).map((k) => [k, temRecurso(conta, k)])),
     // vencida/cancelada: a conta continua vendo os dados, mas não grava nada novo

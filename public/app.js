@@ -536,7 +536,7 @@ async function telaForm(id) {
 // ---------- Roteador ----------
 
 function marcarMenu(hash) {
-  const fixos = { '#/': 'inicio', '#/novo': 'novo', '#/backup': 'configuracoes', '#/consultorio': 'configuracoes', '#/minha-pagina': 'configuracoes', '#/planos': 'planos', '#/modelos': 'modelos', '#/agenda': 'agenda', '#/financeiro': 'financeiro', '#/orientacoes': 'modelos', '#/receitas': 'modelos', '#/modelo-anamnese': 'modelos', '#/configuracoes': 'configuracoes', '#/whatsapp': 'whatsapp', '#/conversas': 'whatsapp', '#/funil': 'whatsapp', '#/equipe': 'equipe', '#/conta': 'conta' };
+  const fixos = { '#/': 'inicio', '#/novo': 'novo', '#/backup': 'configuracoes', '#/consultorio': 'configuracoes', '#/minha-pagina': 'configuracoes', '#/planos': 'planos', '#/modelos': 'modelos', '#/agenda': 'agenda', '#/financeiro': 'financeiro', '#/orientacoes': 'modelos', '#/receitas': 'modelos', '#/modelo-anamnese': 'modelos', '#/configuracoes': 'configuracoes', '#/whatsapp': 'whatsapp', '#/conversas': 'whatsapp', '#/funil': 'whatsapp', '#/equipe': 'equipe', '#/conta': 'conta', '#/pedagio': 'pedagio' };
   const atual = fixos[hash] || (hash.startsWith('#/modelo/') || hash.startsWith('#/receita/') ? 'modelos' : hash.startsWith('#/recibo/') ? 'financeiro' : 'pacientes');
   for (const a of document.querySelectorAll('[data-menu]')) a.classList.toggle('ativo', a.dataset.menu === atual);
   desenharSubnav(hash);
@@ -599,6 +599,7 @@ async function rotear() {
     if (h === '#/whatsapp') return await telaWhatsApp();
     if (h === '#/conversas') return await telaConversas();
     if (h === '#/funil') return await telaFunil();
+    if (h === '#/pedagio') return await telaPedagio();
     if (h === '#/modelos') return await telaModelos();
     if (h === '#/agenda') return await telaAgenda();
     if (h === '#/financeiro') return await telaFinanceiro();

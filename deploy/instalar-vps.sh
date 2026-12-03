@@ -11,7 +11,9 @@
 #
 #  O que este script faz:
 #   - instala Node.js 22 (repositório NodeSource), git, PostgreSQL 16,
-#     Caddy (repositório oficial), bibliotecas do Chromium e firewall (ufw)
+#     Caddy (repositório oficial) e firewall (ufw)
+#     (o WhatsApp roda dentro do app, pelo Baileys: não precisa de navegador
+#      nem de bibliotecas extras)
 #   - cria o usuário de sistema "nutriacao" e as pastas
 #     /opt/nutriacao, /opt/nutriacao/data e /var/backups/nutriacao
 #   - cria o usuário e o banco "nutriacao" no PostgreSQL (sem superusuário)
@@ -26,7 +28,7 @@ set -euo pipefail
 # ---------- configurações ----------
 APP_USUARIO="nutriacao"
 APP_DIR="/opt/nutriacao"
-APP_HOME="/var/lib/nutriacao"          # "home" do usuário (caches do npm/Chromium)
+APP_HOME="/var/lib/nutriacao"          # "home" do usuário (cache do npm)
 BACKUP_DIR="/var/backups/nutriacao"
 PG_USUARIO="nutriacao"
 PG_BANCO="nutriacao"
@@ -127,20 +129,7 @@ if ! command -v caddy > /dev/null 2>&1; then
 fi
 ok "Caddy $(caddy version | awk '{print $1}') instalado"
 
-# ---------- 5. Bibliotecas do Chromium (para o WhatsApp/WPPConnect) ----------
-# Ubuntu 24.04 ("noble") renomeou vários pacotes com o sufixo t64.
-info "Instalando bibliotecas que o Chromium (WPPConnect) precisa"
-apt-get install -y \
-  fonts-liberation fonts-noto-color-emoji \
-  libasound2t64 libatk-bridge2.0-0t64 libatk1.0-0t64 libcairo2 libcups2t64 \
-  libdbus-1-3 libdrm2 libexpat1 libfontconfig1 libgbm1 libglib2.0-0t64 \
-  libgtk-3-0t64 libnspr4 libnss3 libpango-1.0-0 libpangocairo-1.0-0 \
-  libx11-6 libx11-xcb1 libxcb1 libxcomposite1 libxcursor1 libxdamage1 \
-  libxext6 libxfixes3 libxi6 libxkbcommon0 libxrandr2 libxrender1 \
-  libxshmfence1 libxss1 libxtst6 xdg-utils
-ok "bibliotecas do Chromium instaladas"
-
-# ---------- 6. Memória swap (ajuda o Chromium em VPS pequenos) ----------
+# ---------- 5. Memória swap (evita travamentos em picos, em VPS pequenos) ----------
 info "Verificando memória swap"
 if [[ -z "$(swapon --noheadings --show)" ]]; then
   if fallocate -l 2G /swapfile 2> /dev/null || dd if=/dev/zero of=/swapfile bs=1M count=2048 status=none; then
@@ -156,7 +145,7 @@ else
   ok "swap já existe"
 fi
 
-# ---------- 7. Firewall (ufw) ----------
+# ---------- 6. Firewall (ufw) ----------
 info "Configurando o firewall: só SSH, HTTP (80) e HTTPS (443)"
 ufw default deny incoming > /dev/null
 ufw default allow outgoing > /dev/null
@@ -170,9 +159,9 @@ fi
 ufw allow 80/tcp > /dev/null
 ufw allow 443 > /dev/null          # tcp + udp (HTTP/3)
 ufw --force enable > /dev/null
-ok "firewall ativo (as portas 3000, 5432 e 21465 ficam fechadas para a internet)"
+ok "firewall ativo (as portas 3000 e 5432 ficam fechadas para a internet)"
 
-# ---------- 8. Usuário de sistema e pastas ----------
+# ---------- 7. Usuário de sistema e pastas ----------
 info "Criando o usuário de sistema '$APP_USUARIO' e as pastas"
 if ! id -u "$APP_USUARIO" > /dev/null 2>&1; then
   useradd --system --user-group --home-dir "$APP_HOME" --create-home \
@@ -184,12 +173,16 @@ fi
 install -d -m 0750 -o "$APP_USUARIO" -g "$APP_USUARIO" "$APP_HOME"
 install -d -m 0750 -o "$APP_USUARIO" -g "$APP_USUARIO" "$APP_DIR"
 install -d -m 0750 -o "$APP_USUARIO" -g "$APP_USUARIO" "$APP_DIR/data"
+# WhatsApp: sessões do QR code (dão acesso total ao número) e mídia recebida, só para o usuário do app
+install -d -m 0700 -o "$APP_USUARIO" -g "$APP_USUARIO" "$APP_DIR/data/whatsapp"
+install -d -m 0700 -o "$APP_USUARIO" -g "$APP_USUARIO" "$APP_DIR/data/whatsapp/sessoes"
+install -d -m 0700 -o "$APP_USUARIO" -g "$APP_USUARIO" "$APP_DIR/data/whatsapp/midia"
 install -d -m 0700 -o postgres -g postgres "$BACKUP_DIR"
 # Se já existirem arquivos do app enviados como root, devolve ao usuário certo.
 chown -R "$APP_USUARIO:$APP_USUARIO" "$APP_DIR"
-ok "pastas prontas: $APP_DIR, $APP_DIR/data, $BACKUP_DIR"
+ok "pastas prontas: $APP_DIR, $APP_DIR/data (com data/whatsapp), $BACKUP_DIR"
 
-# ---------- 9. Usuário e banco no PostgreSQL ----------
+# ---------- 8. Usuário e banco no PostgreSQL ----------
 info "Configurando o banco de dados PostgreSQL"
 ENV_ARQ="$APP_DIR/.env"
 pg_senha=""
@@ -239,7 +232,7 @@ else
 fi
 psql_admin -d "$PG_BANCO" -c "REVOKE ALL ON DATABASE ${PG_BANCO} FROM PUBLIC;" > /dev/null
 
-# ---------- 10. Arquivo .env ----------
+# ---------- 9. Arquivo .env ----------
 if [[ "$env_novo" -eq 1 ]]; then
   info "Criando $ENV_ARQ com senhas aleatórias"
   umask_antigo="$(umask)"
@@ -275,13 +268,12 @@ SMTP_USUARIO=
 SMTP_SENHA=
 SMTP_REMETENTE=Ervo <nao-responda@${DOMINIO:-seu-dominio.com.br}>
 
-# WhatsApp automático: desligado por padrão (ligue só depois de instalar o WPPConnect)
-WPP_GERENCIAR=0
-WPP_URL=http://127.0.0.1:21465
-WPP_SECRET=$(openssl rand -hex 24)
-WPP_WEBHOOK_KEY=$(openssl rand -hex 16)
-WPP_MAX_SESSOES=10
-WPP_LIMITE_DIA=150
+# WhatsApp (Conversas e Funil): roda dentro do app; cada consultório conecta o número na tela
+# Conversas > Conexão e regras (QR code, gateway ou API oficial da Meta). Limites deste servidor:
+# máximo de números conectados por QR code
+WA_MAX_SESSOES=30
+# mensagens por conta por dia (lembretes e envios; respostas a quem escreveu não contam)
+WA_LIMITE_DIA=150
 EOF
   umask "$umask_antigo"
   ok ".env criado"
@@ -290,10 +282,10 @@ chown "$APP_USUARIO:$APP_USUARIO" "$ENV_ARQ"
 chmod 600 "$ENV_ARQ"
 ok "permissões do .env: somente o usuário $APP_USUARIO pode ler (600)"
 
-# ---------- 11. Serviços do systemd e backup ----------
+# ---------- 10. Serviços do systemd e backup ----------
 info "Instalando serviços do systemd e o backup diário"
 faltando=()
-for arq in nutriacao.service wppconnect.service nutriacao-backup.service \
+for arq in nutriacao.service nutriacao-backup.service \
            nutriacao-backup.timer backup-postgres.sh; do
   [[ -f "$SCRIPT_DIR/$arq" ]] || faltando+=("$arq")
 done
@@ -303,7 +295,6 @@ if [[ ${#faltando[@]} -gt 0 ]]; then
   aviso "copie a pasta deploy inteira para o servidor e rode o script de novo."
 else
   install -m 0644 "$SCRIPT_DIR/nutriacao.service"        /etc/systemd/system/nutriacao.service
-  install -m 0644 "$SCRIPT_DIR/wppconnect.service"       /etc/systemd/system/wppconnect.service
   install -m 0644 "$SCRIPT_DIR/nutriacao-backup.service" /etc/systemd/system/nutriacao-backup.service
   install -m 0644 "$SCRIPT_DIR/nutriacao-backup.timer"   /etc/systemd/system/nutriacao-backup.timer
   install -m 0755 "$SCRIPT_DIR/backup-postgres.sh"       /usr/local/bin/nutriacao-backup-postgres.sh
@@ -326,10 +317,9 @@ EOF
   systemctl enable --now nutriacao-backup.timer > /dev/null 2>&1
   ok "nutriacao.service habilitado (será iniciado depois que o app for enviado)"
   ok "backup diário agendado para 03:15 (nutriacao-backup.timer)"
-  ok "wppconnect.service instalado, mas desligado (opcional, veja o README)"
 fi
 
-# ---------- 12. Caddy ----------
+# ---------- 11. Caddy ----------
 if [[ -n "$DOMINIO" ]]; then
   info "Configurando o Caddy para https://$DOMINIO"
   if [[ -f "$SCRIPT_DIR/Caddyfile" ]]; then
@@ -355,7 +345,7 @@ if [[ -n "$DOMINIO" ]]; then
   fi
 fi
 
-# ---------- 13. Atualizações automáticas de segurança ----------
+# ---------- 12. Atualizações automáticas de segurança ----------
 info "Ativando atualizações automáticas de segurança do Ubuntu"
 cat > /etc/apt/apt.conf.d/20auto-upgrades <<'EOF'
 APT::Periodic::Update-Package-Lists "1";
@@ -402,7 +392,8 @@ cat <<EOF
     Depois, se quiser fechar o cadastro: CADASTRO_ABERTO=0 no $ENV_ARQ
     e  sudo systemctl restart nutriacao
 
- 6) (Opcional) WhatsApp automático: veja a seção "WhatsApp" do README.
+ 6) (Opcional) WhatsApp: não há nada a instalar. Cada consultório conecta
+    o número na tela Conversas > Conexão e regras (seção 12 do README).
 
  Senhas geradas ficam em $ENV_ARQ (leia com: sudo cat $ENV_ARQ).
 =====================================================================
