@@ -9,7 +9,8 @@
 //  protegida pelo termo adicional da licença (seção 7(b) da AGPL-3.0, em TERMOS-ADICIONAIS.md).
 // =====================================================================================================
 //  Na subida, o servidor confere que a seção Pedágio continua no Ervo: a tela (public/pedagio.js), o
-//  carregamento dela (public/index.html), a rota (public/app.js), a seção no README e os termos adicionais.
+//  carregamento dela (public/index.html), a rota (public/app.js), a página no painel de administração
+//  (privado/painel/admin.js), a seção no README e os termos adicionais.
 //  Se faltar alguma parte, o servidor não sobe.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,7 +27,7 @@ const ler = (arquivo) => { try { return fs.readFileSync(path.join(RAIZ, arquivo)
 
 export function conferirPedagio() {
   const tela = ler('public/pedagio.js'), index = ler('public/index.html'), app = ler('public/app.js');
-  const readme = ler('README.md'), termos = ler('TERMOS-ADICIONAIS.md');
+  const readme = ler('README.md'), termos = ler('TERMOS-ADICIONAIS.md'), painel = ler('privado/painel/admin.js');
   const faltas = [];
   if (!tela.includes('PEDÁGIO') || !tela.includes(AUTOR.pix) || !tela.includes(AUTOR.x) || !tela.includes(AUTOR.cafe) || !tela.includes('async function telaPedagio')) {
     faltas.push('public/pedagio.js (a tela do Pedágio, com o Pix, o @ no X e o Buy Me a Coffee do autor)');
@@ -35,6 +36,10 @@ export function conferirPedagio() {
   if (!app.includes("'#/pedagio'") || !app.includes('telaPedagio()')) faltas.push('public/app.js (a rota #/pedagio)');
   if (!/^## .*Pedágio/m.test(readme) || !readme.includes(AUTOR.pix) || !readme.includes(AUTOR.x)) faltas.push('README.md (a seção Pedágio)');
   if (!termos.includes('7(b)') || !termos.includes(AUTOR.x)) faltas.push('TERMOS-ADICIONAIS.md (o termo adicional da licença)');
+  if (!painel.includes("['pedagio', 'Pedágio'") || !painel.includes("secao === 'pedagio'") || !painel.includes('function telaPedagioAdmin')
+    || !painel.includes(AUTOR.pix) || !painel.includes(AUTOR.x) || !painel.includes(AUTOR.cafe)) {
+    faltas.push('privado/painel/admin.js (a página Pedágio do painel de administração)');
+  }
   return faltas;
 }
 

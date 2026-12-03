@@ -55,7 +55,7 @@ consultório e você quiser apoiar o desenvolvimento, deixe um pedágio de qualq
 
 **Novidades, dúvidas e sugestões:** me siga no X, [@Rakiidan](https://x.com/Rakiidan).
 
-O Pedágio também aparece dentro do sistema, no item **Pedágio** do menu. Ele é a atribuição do autor exigida
+O Pedágio também aparece dentro do sistema e no painel de administração, no item **Pedágio** do menu. Ele é a atribuição do autor exigida
 pelo termo adicional da licença ([`TERMOS-ADICIONAIS.md`](TERMOS-ADICIONAIS.md), AGPL-3.0 seção 7(b)): toda
 cópia do Ervo precisa manter esta seção, e o servidor confere isso na subida.
 

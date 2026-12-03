@@ -1705,6 +1705,11 @@ dd .valor-campo { white-space: pre-wrap; }
 .pedagio-pix { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
 .pedagio-pix .rotulo-campo { flex-basis: 100%; }
 .pedagio-pix code { flex: 1 1 260px; min-width: 0; padding: 9px 12px; border-radius: 8px; background: var(--cartao-2); border: 1px solid var(--borda); font-size: .9rem; overflow-wrap: anywhere; user-select: all; }
+/* Pedágio no painel de administração: dados do autor em linhas rótulo + valor */
+.adm-pedagio-linha { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--borda); }
+.adm-pedagio-linha:last-of-type { border-bottom: 0; }
+.adm-pedagio-linha .rotulo-campo { flex: 0 0 150px; }
+.adm-pedagio-linha code { overflow-wrap: anywhere; user-select: all; }
 
 /* ---------- Conexão e regras (03/12/2026): painel de status, menu de seções e uma seção por vez ---------- */
 .painel-wa {
