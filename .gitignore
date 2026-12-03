@@ -1,0 +1,13 @@
+# segredos e dados (nunca versionar: contêm senhas e dados de saúde)
+.env
+data/
+.postgres/
+_versoes/
+CONTAS-TESTE.md
+
+# dependências e programas de terceiros
+node_modules/
+wppconnect/
+
+# registros locais
+*.log

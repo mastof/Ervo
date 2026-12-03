@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ervo · Sistema para nutricionistas: prontuário, plano alimentar e agenda</title>
+<meta name="description" content="Anamnese, antropometria, exames, gasto energético e plano alimentar com a TACO num só lugar, com PDF da sua marca. Teste grátis.">
+<link rel="canonical" href="https://ervo.com.br/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2f7464">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Ervo">
+<meta property="og:title" content="Ervo · Sistema para nutricionistas">
+<meta property="og:description" content="Prontuário, plano alimentar com a TACO, agenda e PDFs com a marca do seu consultório. Teste grátis de 14 dias.">
+<meta property="og:url" content="https://ervo.com.br/">
+<meta property="og:image" content="https://ervo.com.br/img/og-ervo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ervo, sistema para nutricionistas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ervo · Sistema para nutricionistas">
+<meta name="twitter:description" content="Prontuário, plano alimentar com a TACO, agenda e PDFs com a marca do seu consultório. Teste grátis de 14 dias.">
+<meta name="twitter:image" content="https://ervo.com.br/img/og-ervo.jpg">
+<!-- schema.org: quem é o Ervo, o que ele é e as perguntas frequentes (o script não roda: só é lido pelos buscadores) -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://ervo.com.br/#org","name":"Ervo","url":"https://ervo.com.br/","logo":"https://ervo.com.br/favicon.svg"},
+{"@type":"SoftwareApplication","name":"Ervo","url":"https://ervo.com.br/","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":"pt-BR","publisher":{"@id":"https://ervo.com.br/#org"},"description":"Sistema para nutricionistas: anamnese, antropometria, exames, gasto energético, plano alimentar com a tabela TACO, agenda, financeiro, PDFs com a marca do consultório e página do consultório com endereço próprio.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL","description":"Teste grátis de 14 dias, sem cartão"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Preciso de internet para usar?","acceptedAnswer":{"@type":"Answer","text":"Sim. O Ervo funciona pela internet: você acessa pelo navegador e precisa estar conectada para atender, salvar os dados e gerar os PDFs."}},
+{"@type":"Question","name":"Os valores dos alimentos são confiáveis?","acceptedAnswer":{"@type":"Answer","text":"Os alimentos vêm da TACO 4ª edição (NEPA/UNICAMP), a tabela brasileira de referência. Alimentos que não estão nela podem ser lançados com os valores do rótulo."}},
+{"@type":"Question","name":"Consigo usar minha própria logo nos PDFs?","acceptedAnswer":{"@type":"Answer","text":"Sim. Você envia a logo, escolhe a cor e preenche nome, CRN e contatos. O sistema recorta a margem branca da imagem sozinho."}},
+{"@type":"Question","name":"Dá para usar no celular?","acceptedAnswer":{"@type":"Answer","text":"A versão para celular está em desenvolvimento. Por enquanto, use o Ervo pelo computador. Os PDFs gerados podem ser enviados ao paciente pelo celular normalmente."}},
+{"@type":"Question","name":"O que acontece quando o teste de 14 dias acaba?","acceptedAnswer":{"@type":"Answer","text":"Você escolhe um plano para continuar. Se não escolher, seus dados continuam guardados e você pode consultá-los no sistema. Exportar o backup fica disponível com a assinatura ativa."}},
+{"@type":"Question","name":"Como funciona o pagamento?","acceptedAnswer":{"@type":"Answer","text":"Pelo próprio sistema, em Planos: no cartão de crédito a assinatura renova sozinha; no Pix você paga o mês ou o ano e recebe um aviso antes de vencer. O pagamento online está sendo liberado; até lá, a nossa equipe combina o pagamento com você."}},
+{"@type":"Question","name":"Meu consultório ganha um endereço próprio?","acceptedAnswer":{"@type":"Answer","text":"Sim. Cada conta ganha um endereço como seunome.ervo.com.br, com uma página pronta montada com os dados do consultório: contatos, horários e o botão do WhatsApp. A sua equipe entra no sistema pelo mesmo endereço."}},
+{"@type":"Question","name":"Posso adaptar a anamnese ao meu jeito?","acceptedAnswer":{"@type":"Answer","text":"Sim. Em Modelos › Anamnese você renomeia seções e campos, troca as opções das listas, muda a ordem, esconde o que não usa e cria perguntas próprias. As fichas já preenchidas não perdem nada."}}
+]}]}
+</script>
+<style>
+/* Layout: hero em faixa inteira com gradiente lima→sálvia e grade de pontos; conteúdo em coluna de 1180px; cartões brancos arredondados; chamada final em bloco petróleo. Versão clara por escolha. */
+:root {
+  --lima: #DCFCAD;
+  --lima-2: #D3F1A4;
+  --folha: #ADD493;
+  --salvia: #78B8A0;
+  --petroleo: #439481;
+  --petroleo-escuro: #2f7464;
+  --fundo: #f8fcf3;
+  --superficie: #ffffff;
+  --tinta: #13392f;
+  --tinta-2: #4b6a62;
+  --linha: #dcebd1;
+  --sombra: 0 1px 2px rgba(19, 57, 47, 0.06), 0 24px 48px -28px rgba(19, 57, 47, 0.28);
+  --fonte: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif;
+  --dado: "Cascadia Mono", Consolas, ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 16px/1.65 var(--fonte); padding-inline: 20px; overflow-x: hidden; }
+a { color: inherit; }
+.wrap { max-width: 1180px; margin-inline: auto; }
+h1, h2, h3 { margin: 0; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; font-weight: 800; }
+h2 { font-size: clamp(30px, 4vw, 46px); }
+h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+p { margin: 0; }
+em.ac { font-style: italic; color: var(--petroleo); }
+.lead { font-size: 17.5px; color: var(--tinta-2); max-width: 56ch; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; font: 700 15px var(--fonte); padding: 14px 24px; border-radius: 999px; text-decoration: none; border: 1.5px solid var(--linha); background: var(--superficie); color: var(--tinta); cursor: pointer; transition: transform .15s, box-shadow .15s, background .15s; }
+.btn:hover { transform: translateY(-1px); }
+.btn.cheio { background: var(--petroleo); border-color: var(--petroleo); color: #ffffff; box-shadow: 0 12px 24px -12px var(--petroleo); }
+.btn.cheio:hover { background: var(--petroleo-escuro); }
+.btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+.num { font-family: var(--dado); font-variant-numeric: tabular-nums; }
+.icone { width: 46px; height: 46px; border-radius: 14px; background: color-mix(in srgb, var(--lima) 75%, white); color: var(--petroleo-escuro); display: grid; place-items: center; flex: none; }
+.icone svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- topo ---------- */
+.topo { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; margin-inline: -20px; padding: 14px 20px; background: color-mix(in srgb, var(--fundo) 86%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid color-mix(in srgb, var(--linha) 60%, transparent); }
+.topo .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.marca { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+.marca .icone { width: 40px; height: 40px; border-radius: 12px; background: var(--petroleo); color: #fff; }
+.marca .icone svg { width: 20px; height: 20px; }
+.marca b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+.marca small { display: block; font-family: var(--dado); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tinta-2); }
+.nav { display: flex; gap: 30px; font-size: 15px; font-weight: 500; }
+.nav a { text-decoration: none; color: var(--tinta-2); }
+.nav a:hover { color: var(--tinta); }
+.topo-acoes { display: flex; align-items: center; gap: 10px; }
+.chip-offline { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--tinta-2); border: 1px solid var(--linha); background: var(--superficie); border-radius: 99px; padding: 7px 13px; }
+.chip-offline i { width: 8px; height: 8px; border-radius: 99px; background: var(--petroleo); box-shadow: 0 0 0 3px color-mix(in srgb, var(--salvia) 35%, transparent); }
+.topo .btn { padding: 10px 18px; font-size: 14px; }
+
+/* ---------- hero ---------- */
+.hero-faixa { margin-inline: -20px; padding-inline: 20px; background:
+  radial-gradient(900px 500px at 8% 0%, color-mix(in srgb, var(--lima) 85%, transparent), transparent 60%),
+  radial-gradient(800px 520px at 100% 30%, color-mix(in srgb, var(--salvia) 32%, transparent), transparent 62%),
+  var(--fundo); position: relative; }
+.hero-faixa::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(color-mix(in srgb, var(--petroleo) 22%, transparent) 1px, transparent 1.2px); background-size: 24px 24px; mask-image: linear-gradient(to bottom, #000 30%, transparent 95%); -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 95%); pointer-events: none; }
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 60px; align-items: center; padding-block: 64px 44px; }
+.hero h1 { font-size: clamp(42px, 5.8vw, 72px); margin: 0 0 20px; }
+.hero .acoes { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+.vantagens { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; font-size: 14px; color: var(--tinta-2); }
+.vantagens span { display: inline-flex; align-items: center; gap: 7px; }
+.vantagens span::before { content: "✓"; width: 18px; height: 18px; border-radius: 99px; background: var(--lima-2); color: var(--petroleo-escuro); display: grid; place-items: center; font-size: 10px; font-weight: 800; }
+
+.como { margin-top: 34px; }
+.como .titulo-como { font-family: var(--dado); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tinta-2); margin-bottom: 10px; display: block; }
+.passos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.passo { background: var(--superficie); border: 1px solid var(--linha); border-radius: 18px; padding: 14px; display: flex; gap: 12px; align-items: center; min-width: 0; box-shadow: 0 1px 2px rgba(19,57,47,0.04); }
+.passo .icone { width: 40px; height: 40px; border-radius: 12px; }
+.passo .icone svg { width: 19px; height: 19px; }
+.passo b { display: block; font-size: 15px; }
+.passo small { display: block; color: var(--tinta-2); font-size: 12px; line-height: 1.35; }
+
+/* cartão do app */
+.palco { position: relative; padding: 18px 10px; }
+.app { background: color-mix(in srgb, var(--superficie) 92%, var(--lima)); border: 1px solid var(--linha); border-radius: 30px; padding: 24px; box-shadow: var(--sombra); display: grid; gap: 16px; min-width: 0; }
+.app-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.app-topo b { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+.app-topo small { display: block; color: var(--tinta-2); font-size: 13px; }
+.app-topo .icone { width: 40px; height: 40px; border-radius: 12px; }
+.zona { border: 1.5px dashed var(--folha); border-radius: 20px; padding: 16px; background: var(--superficie); display: grid; gap: 12px; }
+.zona-topo { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 700; }
+.zona-topo span { font-family: var(--dado); font-weight: 400; font-size: 12px; color: var(--tinta-2); }
+.barras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: end; height: 110px; }
+.barra { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+.barra .p { font-family: var(--dado); font-size: 11px; text-align: center; margin-bottom: 3px; color: var(--tinta-2); }
+.barra .g { background: var(--salvia); border-radius: 6px 6px 0 0; }
+.barra .m { background: var(--petroleo); border-radius: 0 0 4px 4px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.chip { font-family: var(--dado); font-size: 11px; color: var(--petroleo-escuro); background: color-mix(in srgb, var(--lima) 65%, white); border: 1px solid var(--lima-2); border-radius: 99px; padding: 4px 10px; }
+.app .btn { width: 100%; }
+.resultado { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; background: color-mix(in srgb, var(--lima) 45%, white); border: 1px solid var(--lima-2); border-radius: 18px; padding: 14px 16px; }
+.resultado small { display: block; font-family: var(--dado); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tinta-2); }
+.resultado b { font-size: 26px; font-weight: 800; color: var(--petroleo); letter-spacing: -0.02em; }
+.resultado b span { font-size: 13px; color: var(--tinta-2); font-weight: 600; }
+.resultado ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 12.5px; color: var(--tinta-2); }
+.resultado li::before { content: "✓ "; color: var(--petroleo); font-weight: 800; }
+.flutuante { position: absolute; display: flex; align-items: center; gap: 10px; background: var(--superficie); border: 1px solid var(--linha); border-radius: 16px; padding: 10px 14px; box-shadow: var(--sombra); font-size: 13px; }
+.flutuante b { display: block; font-size: 13.5px; }
+.flutuante small { color: var(--tinta-2); font-size: 11.5px; }
+.flutuante .icone { width: 34px; height: 34px; border-radius: 10px; }
+.flutuante .icone svg { width: 17px; height: 17px; }
+.f1 { left: -28px; top: 72px; }
+.f2 { right: -18px; bottom: 26px; }
+.exemplo { text-align: center; font-size: 11.5px; color: var(--tinta-2); margin-top: -6px; }
+
+.dica { position: relative; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between; background: color-mix(in srgb, var(--superficie) 80%, transparent); border: 1px solid var(--linha); border-radius: 18px; padding: 12px 18px; margin-bottom: 40px; font-size: 14px; color: var(--tinta-2); }
+.dica b { color: var(--tinta); }
+.dica .ic-dica { width: 26px; height: 26px; border-radius: 99px; background: var(--lima-2); color: var(--petroleo-escuro); display: inline-grid; place-items: center; font-weight: 800; font-size: 13px; margin-right: 8px; }
+.refs { display: flex; align-items: center; gap: 10px; }
+.refs .bolas { display: flex; }
+.refs .bolas i { width: 26px; height: 26px; border-radius: 99px; border: 2px solid var(--superficie); margin-left: -8px; display: grid; place-items: center; font-style: normal; font-size: 9px; font-weight: 800; color: #fff; }
+.refs .bolas i:first-child { margin-left: 0; }
+
+section.bloco { padding-block: 100px 0; }
+.cabeca { display: grid; gap: 16px; justify-items: center; text-align: center; margin: 0 auto 48px; max-width: 760px; }
+.cabeca .lead { margin-inline: auto; }
+
+/* ---------- recursos ---------- */
+/* carrossel: rolagem e encaixe pelo próprio CSS (arrastar no celular/touchpad funciona sem script); site-recursos.js põe setas e pontos */
+.carrossel { position: relative; }
+.recursos { --vistos: 3; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - (var(--vistos) - 1) * 18px) / var(--vistos)); gap: 18px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 8px 2px 22px; margin: -8px -2px 0; outline: none; }
+.recursos::-webkit-scrollbar { display: none; }
+.recursos:focus-visible { outline: 2px solid var(--tinta); outline-offset: 4px; border-radius: 26px; }
+.recursos.arrastando { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.recursos.arrastando .recurso { pointer-events: none; }
+.recurso { scroll-snap-align: start; }
+.carrossel-controles { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 10px; }
+.carrossel-seta { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--linha); background: var(--superficie); color: var(--tinta); cursor: pointer; transition: background .15s, border-color .15s, opacity .15s, transform .15s; }
+.carrossel-seta:hover:not(:disabled) { border-color: var(--petroleo); background: color-mix(in srgb, var(--lima) 45%, white); transform: translateY(-1px); }
+.carrossel-seta:disabled { opacity: .4; cursor: default; }
+.carrossel-seta svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.carrossel-seta.voltar svg { transform: scaleX(-1); }
+.carrossel-pontos { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.carrossel-pontos button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.carrossel-pontos button::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: var(--linha); transition: width .2s, background .2s; }
+.carrossel-pontos button[aria-current="true"]::before { width: 22px; background: var(--petroleo); }
+.recurso { background: var(--superficie); border: 1px solid var(--linha); border-radius: 24px; padding: 26px; display: grid; gap: 14px; align-content: start; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.recurso:hover { transform: translateY(-3px); box-shadow: var(--sombra); border-color: var(--folha); }
+.recurso-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.etiqueta { font-size: 11px; font-weight: 700; color: var(--petroleo-escuro); background: color-mix(in srgb, var(--lima) 60%, white); border-radius: 99px; padding: 4px 10px; white-space: nowrap; }
+.etiqueta.forte { background: var(--petroleo); color: #fff; }
+.recurso p { color: var(--tinta-2); font-size: 15px; }
+.recurso .detalhe { font-family: var(--dado); font-size: 12px; color: var(--tinta-2); border-top: 1px dashed var(--linha); padding-top: 12px; }
+
+/* ---------- vantagens + destaque ---------- */
+.vantagem { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; align-items: center; }
+.vantagem h2 { margin: 0 0 16px; }
+.checks { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 14px; }
+.checks li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; color: var(--tinta-2); }
+.checks li::before { content: "✓"; width: 28px; height: 28px; border-radius: 99px; background: var(--lima-2); color: var(--petroleo-escuro); display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.checks b { color: var(--tinta); font-weight: 700; }
+.painel-destaque { position: relative; background: linear-gradient(150deg, color-mix(in srgb, var(--lima) 70%, white), color-mix(in srgb, var(--salvia) 30%, white)); border: 1px solid var(--lima-2); border-radius: 30px; padding: 34px; display: grid; gap: 22px; overflow: hidden; }
+.painel-destaque .grande { display: flex; align-items: baseline; gap: 10px; }
+.painel-destaque .grande b { font-size: 76px; font-weight: 800; letter-spacing: -0.05em; color: var(--petroleo); line-height: 0.9; }
+.painel-destaque .grande span { font-size: 15px; color: var(--tinta-2); max-width: 22ch; }
+.tabela-wrap { overflow-x: auto; background: var(--superficie); border: 1px solid var(--linha); border-radius: 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 440px; }
+caption { text-align: left; padding: 14px 18px 4px; font-weight: 800; font-size: 15px; }
+th { text-align: left; font-family: var(--dado); font-weight: 400; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); padding: 8px 18px; border-bottom: 1px solid var(--linha); }
+td { padding: 10px 18px; border-bottom: 1px solid var(--linha); }
+td small { display: block; color: var(--tinta-2); font-size: 11px; }
+td.num, th.num { text-align: right; }
+tfoot td { border-bottom: 0; font-weight: 800; color: var(--petroleo-escuro); }
+
+/* ---------- pdf ---------- */
+.pdf-faixa { background: var(--superficie); border: 1px solid var(--linha); border-radius: 32px; padding: 52px; display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 56px; align-items: center; }
+.pdf { background: #ffffff; color: #22282a; border-radius: 10px; padding: 24px 26px; box-shadow: 0 2px 0 rgba(0,0,0,0.04), 0 28px 50px -26px rgba(19, 57, 47, 0.45); display: grid; gap: 13px; max-width: 420px; width: 100%; justify-self: center; transform: rotate(-1.5deg); border: 1px solid #eef3ea; }
+.pdf-topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 2px solid var(--petroleo); padding-bottom: 11px; }
+.pdf-logo { width: 94px; height: 32px; border: 1.5px dashed var(--folha); border-radius: 6px; display: grid; place-items: center; font-size: 11px; color: var(--tinta-2); }
+.pdf-crn { font-size: 11.5px; text-align: right; color: #555; }
+.pdf-crn b { color: var(--petroleo-escuro); }
+.pdf .pdf-titulo { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--tinta); letter-spacing: -0.02em; }
+.pdf-cx { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pdf-cx div { background: color-mix(in srgb, var(--lima) 35%, white); border-radius: 8px; padding: 8px 10px; font-size: 11px; color: #5d6b63; }
+.pdf-cx b { display: block; color: var(--tinta); font-size: 14.5px; }
+.pdf-meta { display: grid; gap: 5px; font-size: 11.5px; color: #555; }
+.pdf-meta div { height: 6px; border-radius: 99px; background: #e8efe3; overflow: hidden; }
+.pdf-meta div span { display: block; height: 100%; background: var(--petroleo); }
+.pdf-ass { display: flex; justify-content: flex-end; }
+.pdf-ass div { border-top: 1px solid #333; padding-top: 4px; width: 170px; text-align: center; font-size: 11.5px; }
+.pdf-ass small { display: block; color: #777; font-size: 10px; }
+
+/* ---------- para quem ---------- */
+.perfis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.perfil { background: var(--superficie); border: 1px solid var(--linha); border-radius: 24px; padding: 28px; display: grid; gap: 12px; align-content: start; }
+.perfil .local { font-family: var(--dado); font-size: 12px; color: var(--petroleo-escuro); }
+.perfil p { color: var(--tinta-2); font-size: 15px; }
+
+/* ---------- planos ---------- */
+.planos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 18px; align-items: stretch; }
+.plano { background: var(--superficie); border: 1px solid var(--linha); border-radius: 28px; padding: 30px 28px; display: flex; flex-direction: column; gap: 18px; min-width: 0; position: relative; }
+.plano.destaque { border: 2px solid var(--petroleo); box-shadow: var(--sombra); background: linear-gradient(180deg, color-mix(in srgb, var(--lima) 40%, white), var(--superficie) 45%); }
+.selo-plano { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; background: var(--petroleo); color: #fff; padding: 6px 14px; border-radius: 99px; white-space: nowrap; }
+.plano header { display: grid; gap: 6px; }
+.plano header .icone { margin-bottom: 6px; }
+.plano header p { color: var(--tinta-2); font-size: 14.5px; min-height: 46px; }
+.preco { display: flex; align-items: baseline; gap: 6px; }
+.preco .rs { font-family: var(--dado); font-size: 15px; color: var(--tinta-2); }
+.preco b { font-size: 50px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.preco .mes { color: var(--tinta-2); font-size: 14.5px; }
+.cobranca { font-size: 13px; color: var(--tinta-2); margin-top: -10px; min-height: 20px; }
+.plano ul { list-style: none; padding: 18px 0 0; margin: 0; display: grid; gap: 11px; font-size: 14.5px; flex: 1; border-top: 1px solid var(--linha); }
+.plano li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; }
+.plano li::before { content: "✓"; width: 22px; height: 22px; border-radius: 99px; background: var(--lima-2); color: var(--petroleo-escuro); display: grid; place-items: center; font-size: 11px; font-weight: 800; }
+.plano li.extra { font-weight: 700; }
+.plano li.extra::before { content: "★"; background: var(--petroleo, #439481); color: #fff; }
+.plano.em-breve { border-style: dashed; background: color-mix(in srgb, var(--lima-1, #dcfcad) 22%, var(--superficie, #fff)); }
+.plano.em-breve .selo-plano { background: #fde68a; color: #5c4400; }
+.plano .preco b.breve { font-size: 2rem; letter-spacing: -0.01em; }
+.plano .btn.desativado { opacity: .6; cursor: not-allowed; pointer-events: none; text-align: center; }
+.vazio-planos { grid-column: 1 / -1; text-align: center; color: var(--tinta-2); padding: 30px; }
+.economia { display: inline-block; margin-left: 6px; font-family: var(--dado); font-size: 11px; color: var(--petroleo-escuro); background: var(--lima-2); border-radius: 99px; padding: 2px 8px; }
+.garantia-planos { display: flex; justify-content: center; gap: 10px 26px; flex-wrap: wrap; margin-top: 26px; font-size: 14px; color: var(--tinta-2); }
+.garantia-planos span { display: inline-flex; align-items: center; gap: 7px; }
+.garantia-planos span::before { content: "✓"; color: var(--petroleo); font-weight: 800; }
+.pagamento { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.pagamento span { font-family: var(--dado); font-size: 11.5px; border: 1px solid var(--linha); background: var(--superficie); border-radius: 8px; padding: 5px 10px; color: var(--tinta-2); }
+
+/* ---------- dados ---------- */
+.garantias { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.garantia { background: var(--superficie); border: 1px solid var(--linha); border-radius: 24px; padding: 26px; display: grid; gap: 12px; align-content: start; }
+.garantia p { color: var(--tinta-2); font-size: 15px; }
+
+/* ---------- perguntas ---------- */
+.perguntas { display: grid; gap: 12px; max-width: 840px; margin-inline: auto; }
+
+/* ---------- chamada final ---------- */
+.final { position: relative; margin-top: 100px; background: var(--petroleo); color: #ffffff; border-radius: 36px; padding: 72px 48px; text-align: center; overflow: hidden; display: grid; justify-items: center; gap: 18px; }
+.final::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.16) 1px, transparent 1.3px); background-size: 22px 22px; pointer-events: none; }
+.final::after { content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--lima) 45%, transparent), transparent 65%); top: -260px; right: -160px; pointer-events: none; }
+.final > * { position: relative; z-index: 1; }
+.final h2 { color: #fff; max-width: 18ch; }
+.final h2 em { font-style: italic; color: var(--lima); }
+.final > p { color: rgba(255,255,255,0.85); font-size: 17px; max-width: 54ch; }
+.final .acoes { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+.final .btn.cheio { background: #ffffff; border-color: #ffffff; color: var(--petroleo-escuro); box-shadow: none; }
+.final .btn.contorno { background: transparent; border-color: rgba(255,255,255,0.55); color: #fff; }
+.final .vantagens { justify-content: center; color: rgba(255,255,255,0.85); }
+.final .vantagens span::before { background: rgba(255,255,255,0.18); color: #fff; }
+
+/* ---------- rodapé ---------- */
+.rodape { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 36px; padding-block: 64px 28px; }
+.rodape p { color: var(--tinta-2); font-size: 14.5px; margin-top: 14px; max-width: 36ch; }
+.rodape h3 { margin: 0 0 14px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-2); font-weight: 700; }
+.rodape ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; font-size: 14.5px; }
+.rodape ul a { text-decoration: none; }
+.rodape ul a:hover { color: var(--petroleo); }
+.rodape .btn-contato { margin-top: 16px; padding: 11px 20px; font-size: 14px; }
+/* "Entre em contato": janela com o formulário (site-contato.js); vira um ticket respondido por e-mail */
+.contato-dialogo { width: min(600px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--linha); border-radius: 28px; background: var(--superficie); color: var(--tinta); box-shadow: 0 40px 90px -30px rgba(19, 57, 47, 0.5); overflow: auto; overscroll-behavior: contain; }
+.contato-dialogo::backdrop { background: rgba(19, 57, 47, 0.45); backdrop-filter: blur(3px); }
+.contato-dialogo[open] { animation: contato-surgir .22s ease-out both; }
+@keyframes contato-surgir { from { opacity: 0; transform: translateY(14px) scale(.985); } }
+.contato-form, .contato-ok { display: grid; gap: 18px; padding: 30px; }
+.contato-form header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.contato-form h2, .contato-ok h2 { font-size: 28px; }
+.contato-form header p { margin-top: 8px; color: var(--tinta-2); font-size: 15px; max-width: 44ch; }
+.contato-fechar { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta-2); cursor: pointer; }
+.contato-fechar:hover { color: var(--tinta); border-color: var(--folha); }
+.contato-fechar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.contato-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.contato-campos label { display: grid; gap: 6px; align-content: start; font-size: 13.5px; font-weight: 700; }
+.contato-campos label small { font-weight: 400; color: var(--tinta-2); }
+.contato-campos .largo { grid-column: 1 / -1; }
+.contato-campos input, .contato-campos select, .contato-campos textarea { width: 100%; min-width: 0; font: 400 15px/1.4 var(--fonte); color: var(--tinta); background: var(--fundo); border: 1.5px solid var(--linha); border-radius: 14px; padding: 11px 14px; transition: border-color .15s, box-shadow .15s; }
+.contato-campos textarea { min-height: 128px; resize: vertical; line-height: 1.5; }
+.contato-campos :is(input, select, textarea):focus { outline: none; border-color: var(--petroleo); box-shadow: 0 0 0 3px color-mix(in srgb, var(--petroleo) 22%, transparent); }
+.contato-campos [aria-invalid="true"] { border-color: #c2412d; }
+.contato-conta { justify-self: end; font: 400 11.5px var(--dado); color: var(--tinta-2); }
+.contato-captcha { display: grid; gap: 10px; padding: 14px 16px; border: 1.5px dashed var(--linha); border-radius: 18px; background: color-mix(in srgb, var(--fundo) 55%, white); }
+.contato-captcha-rotulo { font-size: 13.5px; font-weight: 700; }
+.contato-captcha-linha { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.contato-captcha-img { display: block; width: 230px; height: 76px; border-radius: 12px; border: 1px solid var(--linha); background: #f3f8ef; }
+.contato-captcha-outra { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta-2); cursor: pointer; }
+.contato-captcha-outra:hover { color: var(--tinta); border-color: var(--folha); }
+.contato-captcha-outra svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.contato-captcha-outra.girando svg { animation: captcha-girar .5s linear; }
+@keyframes captcha-girar { to { transform: rotate(360deg); } }
+.contato-captcha .contato-captcha-linha input { flex: 1 1 130px; width: auto; font: 700 20px var(--dado); letter-spacing: .3em; text-align: center; }
+.contato-captcha .contato-captcha-linha input::placeholder { font: 400 15px var(--fonte); letter-spacing: normal; }
+.contato-isca { position: absolute !important; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.contato-erro { padding: 10px 14px; border-radius: 12px; background: #fdeee9; color: #a3321f; font-size: 14px; }
+.contato-acoes { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.contato-lgpd { max-width: 34ch; font-size: 12.5px; color: var(--tinta-2); }
+.contato-acoes .btn:disabled { opacity: .65; cursor: progress; transform: none; }
+.contato-ok { justify-items: center; text-align: center; padding-block: 44px 34px; }
+.contato-ok .icone { width: 64px; height: 64px; border-radius: 20px; }
+.contato-ok .icone svg { width: 30px; height: 30px; }
+.contato-ok p { max-width: 42ch; color: var(--tinta-2); }
+.contato-ok p b { color: var(--tinta); overflow-wrap: anywhere; }
+.base-rodape { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--linha); padding-block: 22px 32px; color: var(--tinta-2); font-size: 13.5px; }
+.base-rodape a { color: inherit; }
+.base-rodape a:hover { color: var(--petroleo-escuro); }
+
+/* página do consultório: miniatura de um site no endereço próprio */
+.site-mock { background: var(--superficie); border: 1px solid var(--linha); border-radius: 26px; overflow: hidden; box-shadow: var(--sombra); }
+.site-mock-barra { display: flex; align-items: center; gap: 6px; padding: 11px 16px; background: color-mix(in srgb, var(--lima) 35%, white); border-bottom: 1px solid var(--linha); }
+.site-mock-barra i { width: 9px; height: 9px; border-radius: 50%; background: var(--folha); }
+.site-mock-barra span { margin-left: 8px; padding: 4px 12px; border-radius: 99px; background: var(--superficie); border: 1px solid var(--linha); font-family: var(--dado); font-size: 12px; color: var(--tinta-2); }
+.site-mock-corpo { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: center; padding: 28px 28px 20px; }
+.site-mock-corpo small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--petroleo); }
+.site-mock-corpo strong { display: block; margin: 8px 0 6px; font-size: 25px; line-height: 1.12; letter-spacing: -0.02em; color: var(--tinta); }
+.site-mock-corpo p { font-size: 13.5px; color: var(--tinta-2); }
+.site-mock-botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.site-mock-botoes span { padding: 7px 13px; border-radius: 99px; font-size: 12px; font-weight: 700; background: var(--petroleo); color: #fff; }
+.site-mock-botoes span + span { background: var(--superficie); color: var(--petroleo-escuro); border: 1px solid var(--linha); }
+.site-mock-foto { aspect-ratio: 4 / 5; border-radius: 999px 999px 20px 20px; background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--salvia) 55%, white) 0 22%, transparent 23%), radial-gradient(ellipse at 50% 100%, var(--salvia) 0 45%, transparent 46%), linear-gradient(170deg, var(--lima), color-mix(in srgb, var(--folha) 70%, white)); }
+.site-mock-dados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 0 28px 24px; }
+.site-mock-dados div { border: 1px solid var(--linha); border-radius: 14px; padding: 10px 12px; font-size: 12px; color: var(--tinta-2); }
+.site-mock-dados b { display: block; font-size: 12.5px; color: var(--tinta); }
+.site-mock .exemplo { padding: 0 28px 18px; font-size: 11.5px; color: var(--tinta-2); }
+
+/* ===== Ritmo da página: os blocos alternam entre esquerda e direita (nada de tudo centralizado) ===== */
+/* cabeçalho em duas colunas: título à esquerda, texto de apoio à direita, alinhados pela base */
+.cabeca.lado { max-width: none; margin: 0 0 44px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: end; justify-items: start; text-align: left; gap: 18px 64px; }
+.cabeca.lado h2 { max-width: 20ch; }
+.cabeca.lado .lead { margin: 0; padding-bottom: 6px; }
+/* cabeçalho só alinhado à esquerda */
+.cabeca.esquerda { margin: 0 0 40px; max-width: 720px; justify-items: start; text-align: left; }
+.cabeca.esquerda .lead { margin: 0; }
+#planos .garantia-planos, #planos .pagamento { justify-content: flex-start; }
+
+/* perfis em escada: cada fase um degrau acima e mais à direita (recém-formada → consultório → clínica) */
+.trilha { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; align-items: center; }
+.trilha-texto { display: grid; gap: 18px; align-content: start; }
+.trilha-texto h2 { max-width: 12ch; }
+.perfis.escada { grid-template-columns: minmax(0, 1fr); gap: 14px; position: relative; }
+.perfis.escada::before { content: ""; position: absolute; left: 50px; top: 40px; bottom: 40px; width: 2px; background: repeating-linear-gradient(to bottom, var(--folha) 0 6px, transparent 6px 12px); }
+.escada .perfil { grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; row-gap: 4px; align-items: start; position: relative; padding: 22px 26px; }
+.escada .perfil .icone { grid-row: span 3; }
+.escada .perfil:nth-child(2) { margin-left: 9%; }
+.escada .perfil:nth-child(3) { margin-left: 18%; border-color: var(--salvia); box-shadow: var(--sombra); }
+
+/* faixas de fundo de ponta a ponta: quebram o fundo de uma cor só, alternando branco, lima e petróleo */
+.faixa { position: relative; isolation: isolate; padding-block: 96px !important; margin-top: 100px; }
+.faixa::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); }
+.faixa-branca::before { background: var(--superficie); border-block: 1px solid var(--linha); }
+.faixa-lima::before { background: linear-gradient(115deg, color-mix(in srgb, var(--lima) 70%, var(--fundo)) 0%, color-mix(in srgb, var(--folha) 35%, var(--fundo)) 100%); }
+.faixa-escura::before { background: radial-gradient(ellipse at 85% 0%, color-mix(in srgb, var(--salvia) 45%, transparent), transparent 55%), linear-gradient(160deg, var(--petroleo-escuro), #17463b); }
+.faixa + .faixa { margin-top: 0; }
+#planos.faixa-branca::before { background: radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--lima) 55%, transparent), transparent 45%), var(--superficie); }
+
+/* dados (faixa escura): título à esquerda, as três garantias numa lista com divisórias à direita */
+.dados-painel { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
+.dados-texto { display: grid; gap: 18px; align-content: start; }
+.faixa-escura h2 { color: #fff; }
+.faixa-escura h2 em.ac { color: var(--lima); }
+.faixa-escura .lead { color: rgba(255, 255, 255, 0.82); }
+.dados-painel .garantias { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.dados-painel .garantia { grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; row-gap: 4px; padding: 22px 0; background: none; border: 0; border-radius: 0; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+.dados-painel .garantia:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+.dados-painel .garantia .icone { grid-row: span 2; background: rgba(220, 252, 173, 0.14); color: var(--lima); }
+.dados-painel .garantia h3 { color: #fff; }
+.dados-painel .garantia p { color: rgba(255, 255, 255, 0.76); }
+
+/* perguntas: cabeçalho em duas colunas e as perguntas em duas colunas de 4 */
+/* título e apoio na mesma linha, centralizados um com o outro; o apoio (texto + botão) também em linha */
+#perguntas .cabeca.lado { align-items: center; }
+.perguntas-apoio { display: flex; align-items: center; gap: 20px 24px; justify-content: flex-end; flex-wrap: wrap; }
+.perguntas-apoio .lead { flex: 1 1 220px; max-width: 30ch; padding: 0; }
+.perguntas-apoio .btn { flex: none; }
+/* nas duas colunas o item aberto não sobe 2px (desalinhava o topo das colunas) */
+.perguntas-colunas .u044-it.open { transform: none; }
+.perguntas-colunas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; align-items: start; }
+.perguntas-colunas .perguntas { max-width: none; margin: 0; }
+
+/* chamada final: texto à esquerda, botões à direita */
+.final { grid-template-columns: minmax(0, 1fr) auto; justify-items: start; text-align: left; column-gap: 48px; align-items: center; padding-inline: 64px; }
+.final > h2, .final > p, .final > .vantagens { grid-column: 1; }
+.final > .acoes { grid-column: 2; grid-row: 1 / span 3; flex-direction: column; align-items: stretch; margin-top: 0; }
+.final .vantagens { justify-content: flex-start; }
+
+@media (max-width: 1000px) {
+  .cabeca.lado, .trilha, .dados-painel, .perguntas-colunas { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .perguntas-colunas { gap: 8px; }
+  .perguntas-apoio { justify-content: flex-start; }
+  .faixa { padding-block: 64px !important; margin-top: 76px; }
+  .cabeca.lado h2, .trilha-texto h2 { max-width: none; }
+  .escada .perfil:nth-child(n) { margin-left: 0; }
+  .perfis.escada::before { display: none; }
+  .final { grid-template-columns: minmax(0, 1fr); padding-inline: 22px; }
+  .final > .acoes { grid-column: 1; grid-row: auto; flex-direction: row; }
+}
+@media (max-width: 1000px) {
+  .nav, .chip-offline { display: none; }
+  .hero, .vantagem, .pdf-faixa { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .hero { padding-block: 40px 36px; }
+  .planos, .garantias, .perfis { grid-template-columns: minmax(0, 1fr); }
+  .recursos { --vistos: 2; }
+  .pdf-faixa { padding: 34px 22px; }
+  .final { padding: 52px 22px; }
+  section.bloco { padding-block: 76px 0; }
+  .rodape { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plano header p { min-height: 0; }
+  .f1 { left: 0; top: -6px; }
+  .f2 { right: 0; bottom: -6px; }
+  .planos { gap: 30px; }
+}
+@media (max-width: 560px) {
+  .passos { grid-template-columns: minmax(0, 1fr); }
+  .topo .btn { display: none; }
+  .rodape { grid-template-columns: minmax(0, 1fr); }
+  .flutuante { position: static; margin-top: 10px; }
+  .palco { padding: 0; }
+  .painel-destaque { padding: 24px; }
+  .painel-destaque .grande b { font-size: 58px; }
+  .site-mock-corpo { grid-template-columns: minmax(0, 1fr); }
+  .site-mock-foto { display: none; }
+  .site-mock-dados { grid-template-columns: minmax(0, 1fr); }
+  /* celular: um cartão por vez, com a beirada do próximo aparecendo; o trilho vai de borda a borda da tela */
+  .recursos { grid-auto-columns: 84%; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; }
+  .carrossel-seta { width: 42px; height: 42px; }
+  .carrossel-controles { gap: 10px; }
+  .carrossel-pontos { flex-wrap: nowrap; gap: 0; }
+  .carrossel-pontos button { width: 16px; }
+  .carrossel-pontos button::before { width: 6px; height: 6px; }
+  .carrossel-pontos button[aria-current="true"]::before { width: 14px; }
+  .contato-campos { grid-template-columns: minmax(0, 1fr); }
+  .contato-form, .contato-ok { padding: 22px 18px; }
+  .contato-acoes .btn { width: 100%; }
+}
+</style>
+<link rel="stylesheet" href="site-faq.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-folha" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c3-4 6-7 10-9"/></symbol>
+  <symbol id="i-ficha" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 11h7M8.5 15h5"/></symbol>
+  <symbol id="i-regua" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 8v3M11 8v4M15 8v3M19 8v2"/></symbol>
+  <symbol id="i-tubo" viewBox="0 0 24 24"><path d="M9 3h6M10 3v11a2 2 0 0 0 4 0V3M10 10h4"/></symbol>
+  <symbol id="i-chama" viewBox="0 0 24 24"><path d="M12 21c-4 0-6-3-6-6 0-4 4-6 4-10 3 2 4 4 4 6 1-1 2-2 2-3 2 2 2 4 2 7 0 3-2 6-6 6z"/></symbol>
+  <symbol id="i-prato" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="i-grafico" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-copia" viewBox="0 0 24 24"><path d="M4 7v13h13"/><rect x="8" y="3" width="12" height="13" rx="2"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-pessoa" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+  <symbol id="i-casa" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="i-grupo" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.8-3.5 3.2-5 6-5s5.2 1.5 6 5M15 15.2c3 .1 5 1.6 6 4.8"/></symbol>
+  <symbol id="i-agenda" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></symbol>
+  <symbol id="i-carteira" viewBox="0 0 24 24"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7l11-3v3M16 13h2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></symbol>
+  <symbol id="i-lista" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-livro" viewBox="0 0 24 24"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/></symbol>
+  <symbol id="i-globo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
+</svg>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Ervo, início">
+      <span class="icone"><svg><use href="#i-folha"/></svg></span>
+      <span><b>Ervo</b><small>Gestão para nutricionistas</small></span>
+    </a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#recursos">Recursos</a>
+      <a href="#vantagens">Plano alimentar</a>
+      <a href="#planos">Planos</a>
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+    <div class="topo-acoes">
+      <span class="chip-offline"><i></i>App para celular em breve</span>
+      <a class="btn" href="/entrar.html">Entrar</a>
+      <a class="btn cheio" href="/entrar.html#criar">Testar grátis</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero-faixa" id="inicio">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Sua consulta inteira, <em class="ac">num só lugar</em>.</h1>
+        <p class="lead">Anamnese, dobras cutâneas, exames, gasto energético e plano alimentar com a tabela TACO. No fim, o paciente leva um PDF com a sua marca e o seu CRN.</p>
+        <div class="acoes">
+          <a class="btn cheio" href="/entrar.html#criar">Começar teste grátis <svg><use href="#i-seta"/></svg></a>
+          <a class="btn" href="#recursos">Ver como funciona</a>
+        </div>
+        <div class="vantagens"><span>14 dias grátis</span><span>Sem cartão de crédito</span><span>Backup automático diário</span></div>
+        <div class="como">
+          <span class="titulo-como">Como funciona</span>
+          <div class="passos">
+            <div class="passo"><span class="icone"><svg><use href="#i-regua"/></svg></span><div><b>Avalie</b><small>Medidas, dobras e exames</small></div></div>
+            <div class="passo"><span class="icone"><svg><use href="#i-chama"/></svg></span><div><b>Calcule</b><small>Meta calórica e macros</small></div></div>
+            <div class="passo"><span class="icone"><svg><use href="#i-pdf"/></svg></span><div><b>Entregue</b><small>Plano e relatório em PDF</small></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="palco">
+        <figure class="app" aria-label="Exemplo da tela de avaliação no Ervo" style="margin:0">
+          <div class="app-topo">
+            <div><b>Composição corporal</b><small>Marina, 34 anos · 4 avaliações</small></div>
+            <span class="icone"><svg><use href="#i-grafico"/></svg></span>
+          </div>
+          <div class="zona">
+            <div class="zona-topo">Peso por avaliação <span>massa magra + gorda</span></div>
+            <div class="barras" aria-hidden="true">
+              <div class="barra"><span class="p">82,4</span><span class="g" style="height:40%"></span><span class="m" style="height:46%"></span></div>
+              <div class="barra"><span class="p">79,1</span><span class="g" style="height:34%"></span><span class="m" style="height:47%"></span></div>
+              <div class="barra"><span class="p">76,3</span><span class="g" style="height:30%"></span><span class="m" style="height:48%"></span></div>
+              <div class="barra"><span class="p">74,2</span><span class="g" style="height:26%"></span><span class="m" style="height:49%"></span></div>
+            </div>
+            <div class="chips"><span class="chip">Jackson &amp; Pollock 3</span><span class="chip">Durnin</span><span class="chip">Faulkner</span></div>
+          </div>
+          <span class="btn cheio" aria-hidden="true">Gerar plano alimentar</span>
+          <div class="resultado">
+            <div><small>Meta calórica</small><b>1.483 <span>kcal/dia</span></b></div>
+            <ul><li>Proteína 1,6 g/kg</li><li>Fibras acima de 25 g</li><li>Sódio abaixo de 2 g</li></ul>
+          </div>
+          <p class="exemplo">Tela de exemplo · dados ilustrativos</p>
+        </figure>
+        <div class="flutuante f1"><span class="icone"><svg><use href="#i-pdf"/></svg></span><div><b>PDF pronto</b><small>com seu CRN</small></div></div>
+        <div class="flutuante f2"><span class="icone"><svg><use href="#i-check"/></svg></span><div><b>−4,9 p.p.</b><small>de gordura em 5 meses</small></div></div>
+      </div>
+    </section>
+
+    <div class="dica">
+      <span><span class="ic-dica">i</span><b>Dica:</b> comece por um modelo de plano pronto e ajuste as porções à meta do paciente em um clique.</span>
+      <span class="refs"><span class="bolas"><i style="background:var(--petroleo)">T</i><i style="background:var(--salvia)">O</i><i style="background:var(--folha);color:var(--tinta)">L</i></span>Baseado em TACO, OMS e Lohman</span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="bloco" id="recursos" style="padding-top:72px">
+    <div class="cabeca lado">
+      <h2>Tudo o que a consulta pede, <em class="ac">conectado</em>.</h2>
+      <p class="lead">O peso da avaliação vai para o gasto energético, a meta vai para o plano, e tudo aparece na evolução e no relatório. Você não digita nada duas vezes.</p>
+    </div>
+    <div class="carrossel" data-carrossel>
+      <div class="recursos" id="lista-recursos" role="region" aria-roledescription="carrossel" aria-label="Recursos do Ervo" tabindex="0">
+        <article class="recurso"><div class="recurso-topo"><span class="icone"><svg><use href="#i-ficha"/></svg></span><span class="etiqueta">Salva sozinha</span></div><h3>Anamnese completa</h3><p>Rotina, sono, hidratação, intestino, sintomas, recordatório 24 h e frequência alimentar. E o modelo é seu: renomeie campos, troque opções e crie perguntas próprias.</p><span class="detalhe">Escala de Bristol · QFA · modelo editável</span></article>
+        <article class="recurso"><div class="recurso-topo"><span class="icone"><svg><use href="#i-regua"/></svg></span><span class="etiqueta forte">Popular</span></div><h3>Antropometria e composição</h3><p>IMC, circunferências, dobras, % de gordura, massa magra e risco cardiometabólico, com gráficos.</p><span class="detalhe">JP3 · JP7 · Durnin · Faulkner</span></article>
+        <article class="recurso"><div class="recurso-topo"><span class="icone"><svg><use href="#i-tubo"/></svg></span><span class="etiqueta">Profissional</span></div><h3>Exames com interpretação</h3><p>Cada valor fica verde, amarelo ou vermelho pela faixa ideal, com comparação entre datas.</p><span class="detalhe">111 marcadores · HOMA-IR calculado</span></article>
+        <article class="recurso"><div class="recurso-topo"><span class="icone"><svg><use href="#i-chama"/></svg></span><span class="etiqueta">Profissional</span></div><h3>Gasto energético</h3><p>Compare as fórmulas lado a lado, aplique fator de atividade e objetivo e distribua os macros.</p><span class="detalhe">Mifflin · Harris-Benedict · Cunningham</span></article>
+        <article class="recurso"><div class="recurso-topo"><span class="icone"><svg><use href="#i-prato"/></svg></span><span class="etiqueta forte">Popular</span></div><h3>Plano alimentar com TACO</h3><p>Medidas caseiras, substituições e totais comparados com a meta enquanto você monta.</p><span class="detalhe">597 alimentos · modelos prontos</span></article>
+        <article class="recurso"><div class="recurso-topo"><span class="icone"><svg><use href="#i-grafico"/></svg></span><span class="etiqueta">Profissional</span></div><h3>Evolução e metas</h3><p>Atendimentos, avaliações, exames e planos numa linha do tempo, com o progresso de cada meta.</p><span class="detalhe">Peso · gordura · cintura</span></article>
+        <article class="recurso"><div class="recurso-topo"><span class="icone"><svg><use href="#i-agenda"/></svg></span><span class="etiqueta">Organização</span></div><h3>Agenda de consultas</h3><p>Consultas do dia e da semana num lugar só, com horário, situação e valor de cada atendimento.</p><span class="detalhe">Dia · semana · horários do consultório</span></article>
+        <article class="recurso"><div class="recurso-topo"><span class="icone"><svg><use href="#i-carteira"/></svg></span><span class="etiqueta">Consultório</span></div><h3>Financeiro</h3><p>Pagamentos das consultas e despesas do consultório no mesmo sistema dos atendimentos.</p><span class="detalhe">Recebimentos · despesas · saldo</span></article>
+        <article class="recurso"><div class="recurso-topo"><span class="icone"><svg><use href="#i-grupo"/></svg></span><span class="etiqueta">Equipe</span></div><h3>Acesso para a secretária</h3><p>A secretária cuida da agenda e do financeiro sem ver os dados clínicos dos pacientes.</p><span class="detalhe">Nutricionistas · secretária</span></article>
+        <article class="recurso"><div class="recurso-topo"><span class="icone"><svg><use href="#i-lista"/></svg></span><span class="etiqueta forte">Novo</span></div><h3>Questionários validados</h3><p>Aplique na consulta e veja a pontuação na hora, guardada no histórico do paciente.</p><span class="detalhe">Bristol · SCOFF · SARC-F · fome e saciedade</span></article>
+        <article class="recurso"><div class="recurso-topo"><span class="icone"><svg><use href="#i-livro"/></svg></span><span class="etiqueta">Biblioteca</span></div><h3>Receitas e orientações</h3><p>Receitas com ingredientes da TACO e valores por porção, e orientações prontas para o plano e o relatório.</p><span class="detalhe">Use no plano · edite à vontade</span></article>
+        <article class="recurso"><div class="recurso-topo"><span class="icone"><svg><use href="#i-globo"/></svg></span><span class="etiqueta forte">Novo</span></div><h3>Página do consultório</h3><p>Seu consultório ganha um endereço próprio, com uma página pronta: contatos, horários e o botão do WhatsApp.</p><span class="detalhe">seunome.ervo.com.br</span></article>
+      </div>
+      <div class="carrossel-controles" hidden>
+        <button type="button" class="carrossel-seta voltar" aria-controls="lista-recursos" aria-label="Recursos anteriores"><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+        <div class="carrossel-pontos" role="group" aria-label="Ir para um grupo de recursos"></div>
+        <button type="button" class="carrossel-seta avancar" aria-controls="lista-recursos" aria-label="Próximos recursos"><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco vantagem faixa faixa-branca" id="vantagens">
+    <div>
+      <h2>Você escolhe o alimento. <em class="ac">A conta é nossa.</em></h2>
+      <p class="lead">Digite "feijão" e escolha na lista da TACO. Calorias, proteína, carboidrato, fibras e sódio somam por refeição e no dia.</p>
+      <ul class="checks">
+        <li><span><b>Nome que o paciente entende:</b> "Pão integral de forma" no lugar de "Pão, trigo, forma, integral".</span></li>
+        <li><span><b>Modelos prontos</b> de 1.400 a 2.500 kcal, com ajuste das porções à meta em um clique.</span></li>
+        <li><span><b>Seus próprios modelos:</b> salve um plano e reaproveite com outros pacientes.</span></li>
+        <li><span><b>Alerta de meta:</b> as barras mostram na hora se o plano passou ou ficou abaixo.</span></li>
+      </ul>
+    </div>
+    <div class="painel-destaque">
+      <div class="grande"><b>597</b><span>alimentos da TACO 4ª edição, já com calorias e macros</span></div>
+      <div class="tabela-wrap">
+        <table>
+          <caption>Almoço · 12:30</caption>
+          <thead><tr><th>Alimento</th><th>Medida</th><th class="num">kcal</th><th class="num">P (g)</th></tr></thead>
+          <tbody>
+            <tr><td>Arroz integral<small>TACO: Arroz, integral, cozido</small></td><td>4 col. sopa</td><td class="num">149</td><td class="num">3,1</td></tr>
+            <tr><td>Feijão carioca<small>TACO: Feijão, carioca, cozido</small></td><td>1 concha</td><td class="num">106</td><td class="num">6,7</td></tr>
+            <tr><td>Peito de frango grelhado<small>TACO: Frango, peito, sem pele, grelhado</small></td><td>1 filé médio</td><td class="num">191</td><td class="num">38,4</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="2">Total parcial</td><td class="num">446</td><td class="num">48,2</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <div class="pdf-faixa">
+      <div class="pdf" aria-label="Exemplo de relatório em PDF">
+        <div class="pdf-topo"><span class="pdf-logo">sua logo</span><span class="pdf-crn">Nutricionista<br><b>CRN-0 00000</b></span></div>
+        <p class="pdf-titulo">Relatório de acompanhamento nutricional</p>
+        <div class="pdf-cx">
+          <div>Peso<b>74,2 kg</b>▼ 8,2 kg</div>
+          <div>Gordura<b>32,8%</b>▼ 4,9 p.p.</div>
+          <div>Cintura<b>85 cm</b>▼ 11 cm</div>
+        </div>
+        <div class="pdf-meta"><span>Meta de peso: 68 kg · 57%</span><div><span style="width:57%"></span></div></div>
+        <div class="pdf-ass"><div>Seu nome<small>Nutricionista · CRN</small></div></div>
+      </div>
+      <div>
+        <h2 style="margin:0 0 16px">O paciente leva a <em class="ac">evolução</em> para casa.</h2>
+        <p class="lead">Um clique gera o relatório de acompanhamento ou o plano alimentar em A4, com sua logo, sua cor e a assinatura com o CRN.</p>
+        <ul class="checks">
+          <li><span>Escolha as seções: evolução, composição corporal, metas, risco cardiometabólico e exames fora do ideal.</span></li>
+          <li><span>As orientações vêm da conduta do último atendimento, e você edita antes de gerar.</span></li>
+          <li><span>Salve em PDF para mandar pelo WhatsApp ou imprima na hora.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco vantagem faixa faixa-lima" id="pagina">
+    <div>
+      <h2>Seu consultório com <em class="ac">endereço próprio</em>.</h2>
+      <p class="lead">Cada conta ganha um endereço como <b>seunome.ervo.com.br</b>, com uma página pronta, montada com os dados que você já cadastrou. A sua equipe entra no sistema pelo mesmo endereço.</p>
+      <ul class="checks">
+        <li><span><b>Pronta desde o cadastro:</b> nome, especialização, CRN, horários e contatos, sem montar nada.</span></li>
+        <li><span><b>Botão do WhatsApp</b> com a mensagem de agendamento já escrita, e o endereço com o mapa.</span></li>
+        <li><span><b>Em breve, no plano Clínica:</b> monte a página num editor visual, com modelos prontos, fotos, cores e formas, e abra a Área do paciente.</span></li>
+      </ul>
+    </div>
+    <figure class="site-mock" aria-label="Exemplo da página de um consultório no endereço próprio" style="margin:0">
+      <div class="site-mock-barra" aria-hidden="true"><i></i><i></i><i></i><span>seunome.ervo.com.br</span></div>
+      <div class="site-mock-corpo">
+        <div>
+          <small>Nutrição clínica</small>
+          <strong>Ana Souza, nutricionista</strong>
+          <p>Atendimento presencial e online. Plano alimentar feito para a sua rotina.</p>
+          <div class="site-mock-botoes" aria-hidden="true"><span>Agendar pelo WhatsApp</span><span>Ver no mapa</span></div>
+        </div>
+        <div class="site-mock-foto" aria-hidden="true"></div>
+      </div>
+      <div class="site-mock-dados">
+        <div><b>Horários</b>Segunda a sexta, 8h às 18h</div>
+        <div><b>Endereço</b>Centro · sua cidade</div>
+        <div><b>Contato</b>WhatsApp e Instagram</div>
+      </div>
+      <p class="exemplo">Página de exemplo · dados ilustrativos</p>
+    </figure>
+  </section>
+
+  <section class="bloco trilha">
+    <div class="trilha-texto">
+      <h2>Do primeiro paciente à <em class="ac">clínica</em>.</h2>
+      <p class="lead">Comece atendendo sozinha e abra acessos para a equipe quando o consultório crescer, sem trocar de sistema nem perder o histórico.</p>
+    </div>
+    <div class="perfis escada">
+      <article class="perfil"><span class="icone"><svg><use href="#i-pessoa"/></svg></span><span class="local">Começando a atender</span><h3>Nutricionista recém-formada</h3><p>Saia das planilhas desde o primeiro paciente e entregue um material com cara de consultório.</p></article>
+      <article class="perfil"><span class="icone"><svg><use href="#i-casa"/></svg></span><span class="local">Consultório próprio</span><h3>Agenda cheia</h3><p>Ganhe tempo em cada consulta com modelos, cálculos automáticos e PDF em um clique.</p></article>
+      <article class="perfil"><span class="icone"><svg><use href="#i-grupo"/></svg></span><span class="local">Mais de uma pessoa</span><h3>Clínicas e equipes</h3><p>Vários acessos na mesma conta: nutricionistas e secretária, cada um vendo só o que precisa.</p></article>
+    </div>
+  </section>
+
+  <section class="bloco faixa faixa-branca" id="planos">
+    <div class="cabeca esquerda">
+      <h2>Comece com <em class="ac">14 dias grátis</em>.</h2>
+      <p class="lead">Básico para quem atende sozinha; Plus com acesso para a secretária e PDF com a cor do consultório, sem a marca do Ervo. No anual, 2 meses saem de graça.</p>
+    </div>
+    <div class="planos" id="planos-lista" aria-live="polite"><p class="vazio-planos">Carregando os planos…</p></div>
+    <div class="garantia-planos"><span>14 dias grátis</span><span>Sem cartão para testar</span><span>Cancele quando quiser</span></div>
+    <div class="pagamento" aria-label="Formas de pagamento"><span>Pix</span><span>Cartão de crédito</span><span>Pagamento online em breve</span></div>
+  </section>
+
+  <section class="bloco faixa faixa-escura" id="dados">
+    <div class="dados-painel">
+    <div class="dados-texto">
+      <h2>Prontuário de saúde pede <em class="ac">cuidado</em>.</h2>
+      <p class="lead">Dados de saúde são sensíveis pela LGPD, e o Ervo trata cada um assim: do cadastro do paciente ao backup.</p>
+    </div>
+    <div class="garantias">
+      <div class="garantia"><span class="icone"><svg><use href="#i-escudo"/></svg></span><h3>Seus dados são seus</h3><p>Os dados dos pacientes ficam guardados na sua conta. Com a assinatura ativa, você exporta um backup completo quando quiser.</p></div>
+      <div class="garantia"><span class="icone"><svg><use href="#i-copia"/></svg></span><h3>Backup todo dia</h3><p>Uma cópia de segurança é feita automaticamente todos os dias. Com a assinatura ativa, você também baixa um backup com um clique para guardar fora.</p></div>
+      <div class="garantia"><span class="icone"><svg><use href="#i-pessoa"/></svg></span><h3>Cada um vê o que precisa</h3><p>A secretária cuida da agenda e do financeiro sem acesso aos dados clínicos dos pacientes.</p></div>
+    </div>
+    </div>
+  </section>
+
+  <section class="bloco" id="perguntas">
+    <div class="cabeca lado">
+      <h2>Antes de <em class="ac">testar</em></h2>
+      <div class="perguntas-apoio">
+        <p class="lead">As dúvidas mais comuns de quem está chegando. Não achou a sua?</p>
+        <button class="btn contorno" type="button" data-contato>Entre em contato</button>
+      </div>
+    </div>
+    <div class="perguntas-colunas">
+    <!-- perguntas: site-faq.css + site-faq.js (Lucian UX/UI Prompt #044) -->
+    <div class="perguntas u044">
+      <div class="u044-it open">
+        <button class="u044-q" type="button" aria-expanded="true"><span class="u044-n">01</span><span class="u044-t">Preciso de internet para usar?</span><span class="u044-pm" aria-hidden="true"></span></button>
+        <div class="u044-body" role="region"><div><div class="u044-a"><p>Sim. O Ervo funciona pela internet: você acessa pelo navegador e precisa estar conectada para atender, salvar os dados e gerar os PDFs.</p></div></div></div>
+      </div>
+      <div class="u044-it">
+        <button class="u044-q" type="button" aria-expanded="false"><span class="u044-n">02</span><span class="u044-t">Os valores dos alimentos são confiáveis?</span><span class="u044-pm" aria-hidden="true"></span></button>
+        <div class="u044-body" role="region"><div><div class="u044-a"><p>Os alimentos vêm da TACO 4ª edição (NEPA/UNICAMP), a tabela brasileira de referência. Alimentos que não estão nela podem ser lançados com os valores do rótulo.</p><a href="#recursos">Conhecer os recursos <i aria-hidden="true">→</i></a></div></div></div>
+      </div>
+      <div class="u044-it">
+        <button class="u044-q" type="button" aria-expanded="false"><span class="u044-n">03</span><span class="u044-t">Consigo usar minha própria logo nos PDFs?</span><span class="u044-pm" aria-hidden="true"></span></button>
+        <div class="u044-body" role="region"><div><div class="u044-a"><p>Sim. Você envia a logo, escolhe a cor e preenche nome, CRN e contatos. O sistema recorta a margem branca da imagem sozinho.</p></div></div></div>
+      </div>
+      <div class="u044-it">
+        <button class="u044-q" type="button" aria-expanded="false"><span class="u044-n">04</span><span class="u044-t">Dá para usar no celular?</span><span class="u044-pm" aria-hidden="true"></span></button>
+        <div class="u044-body" role="region"><div><div class="u044-a"><p>A versão para celular está em desenvolvimento. Por enquanto, use o Ervo pelo computador. Os PDFs gerados podem ser enviados ao paciente pelo celular normalmente.</p></div></div></div>
+      </div>
+    </div>
+    <div class="perguntas u044">
+      <div class="u044-it">
+        <button class="u044-q" type="button" aria-expanded="false"><span class="u044-n">05</span><span class="u044-t">O que acontece quando o teste de 14 dias acaba?</span><span class="u044-pm" aria-hidden="true"></span></button>
+        <div class="u044-body" role="region"><div><div class="u044-a"><p>Você escolhe um plano para continuar. Se não escolher, seus dados continuam guardados e você pode consultá-los no sistema. Exportar o backup fica disponível com a assinatura ativa.</p><a href="#planos">Ver os planos <i aria-hidden="true">→</i></a></div></div></div>
+      </div>
+      <div class="u044-it">
+        <button class="u044-q" type="button" aria-expanded="false"><span class="u044-n">06</span><span class="u044-t">Como funciona o pagamento?</span><span class="u044-pm" aria-hidden="true"></span></button>
+        <div class="u044-body" role="region"><div><div class="u044-a"><p>Pelo próprio sistema, em Planos: no cartão de crédito a assinatura renova sozinha; no Pix você paga o mês ou o ano e recebe um aviso antes de vencer. O pagamento online está sendo liberado; até lá, a nossa equipe combina o pagamento com você.</p></div></div></div>
+      </div>
+      <div class="u044-it">
+        <button class="u044-q" type="button" aria-expanded="false"><span class="u044-n">07</span><span class="u044-t">Meu consultório ganha um endereço próprio?</span><span class="u044-pm" aria-hidden="true"></span></button>
+        <div class="u044-body" role="region"><div><div class="u044-a"><p>Sim. Cada conta ganha um endereço como seunome.ervo.com.br, com uma página pronta montada com os dados do consultório: contatos, horários e o botão do WhatsApp. A sua equipe entra no sistema pelo mesmo endereço.</p></div></div></div>
+      </div>
+      <div class="u044-it">
+        <button class="u044-q" type="button" aria-expanded="false"><span class="u044-n">08</span><span class="u044-t">Posso adaptar a anamnese ao meu jeito?</span><span class="u044-pm" aria-hidden="true"></span></button>
+        <div class="u044-body" role="region"><div><div class="u044-a"><p>Sim. Em Modelos › Anamnese você renomeia seções e campos, troca as opções das listas, muda a ordem, esconde o que não usa e cria perguntas próprias. As fichas já preenchidas não perdem nada.</p></div></div></div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="final" id="contato">
+    <h2>Faça a próxima consulta no <em>Ervo</em>.</h2>
+    <p>Crie sua conta e teste por 14 dias, sem cartão. Em poucos minutos sua logo já está nos PDFs.</p>
+    <div class="acoes">
+      <a class="btn cheio" href="/entrar.html#criar">Começar teste grátis</a>
+      <button class="btn contorno" type="button" data-contato>Entre em contato</button>
+    </div>
+    <div class="vantagens"><span>14 dias grátis</span><span>Sua logo nos PDFs</span><span>Sem fidelidade</span></div>
+  </section>
+
+  <footer id="rodape">
+    <div class="rodape">
+      <div>
+        <a class="marca" href="#inicio" aria-label="Ervo, início">
+          <span class="icone"><svg><use href="#i-folha"/></svg></span>
+          <span><b>Ervo</b><small>Gestão para nutricionistas</small></span>
+        </a>
+        <p>Da anamnese ao plano alimentar, com cálculos automáticos e relatórios com a sua marca.</p>
+      </div>
+      <div>
+        <h3>Produto</h3>
+        <ul><li><a href="#recursos">Recursos</a></li><li><a href="#vantagens">Plano alimentar</a></li><li><a href="#pagina">Página do consultório</a></li><li><a href="#planos">Planos</a></li><li><a href="#perguntas">Perguntas</a></li></ul>
+      </div>
+      <div>
+        <h3>Referências</h3>
+        <ul><li>TACO 4ª ed. (NEPA/UNICAMP)</li><li>OMS · IMC e cintura</li><li>Lohman · % de gordura</li></ul>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <p>Dúvidas, ajuda com a conta ou uma conversa sobre os planos. A resposta chega no seu e-mail.</p>
+        <button class="btn btn-contato" type="button" data-contato>Entre em contato</button>
+      </div>
+    </div>
+    <div class="base-rodape"><span>© 2026 Ervo</span><span><a href="/termos">Termos de uso</a> · <a href="/privacidade">Privacidade</a></span><span>Gestão para nutricionistas</span></div>
+  </footer>
+</main>
+
+<dialog class="contato-dialogo" id="contato-dialogo" aria-labelledby="contato-titulo">
+  <form class="contato-form" id="contato-form" novalidate>
+    <header>
+      <div>
+        <h2 id="contato-titulo">Entre em contato</h2>
+        <p>Dúvidas, ajuda com a conta ou uma conversa sobre os planos. A resposta chega no e-mail que você informar.</p>
+      </div>
+      <button type="button" class="contato-fechar" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="contato-campos">
+      <label>Seu nome<input name="nome" autocomplete="name" maxlength="120" required></label>
+      <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+      <label class="largo">Mensagem<textarea name="mensagem" rows="5" maxlength="2000" required></textarea><small class="contato-conta" aria-hidden="true">0 / 2000</small></label>
+      <div class="contato-captcha largo" role="group" aria-labelledby="captcha-rotulo">
+        <span class="contato-captcha-rotulo" id="captcha-rotulo">Para confirmar que você não é um robô, digite os números da imagem</span>
+        <div class="contato-captcha-linha">
+          <img class="contato-captcha-img" width="230" height="76" alt="Imagem com 5 números para digitar. Se não conseguir ler, peça outra imagem.">
+          <button type="button" class="contato-captcha-outra" aria-label="Outra imagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.6L4 8.5"/><path d="M4 3.5v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.6l1.7-2.1"/><path d="M20 20.5v-5h-5"/></svg></button>
+          <input name="captcha" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="5 números" aria-labelledby="captcha-rotulo" required>
+        </div>
+        <input type="hidden" name="desafio">
+      </div>
+      <label class="contato-isca" aria-hidden="true">Deixe em branco<input name="site" tabindex="-1" autocomplete="off"></label>
+    </div>
+    <p class="contato-erro" role="alert" hidden></p>
+    <div class="contato-acoes">
+      <p class="contato-lgpd">Usamos estes dados só para responder o seu contato. <a href="/termos">Termos de uso</a> e <a href="/privacidade">privacidade</a></p>
+      <button class="btn cheio" type="submit">Enviar mensagem <svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+    </div>
+  </form>
+  <div class="contato-ok" hidden>
+    <span class="icone"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+    <h2 tabindex="-1">Mensagem enviada!</h2>
+    <p>Obrigado pelo contato. A resposta chega no e-mail <b class="contato-email"></b>.</p>
+    <button class="btn" type="button" data-fechar>Fechar</button>
+  </div>
+</dialog>
+
+<script src="site.js"></script>
+<script src="site-faq.js"></script>
+<script src="ancoras.js"></script>
+<script src="site-recursos.js"></script>
+<script src="site-contato.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+/* Modelos › Anamnese (modelo-anamnese.js): editor do modelo. Carregado só quando a tela abre. */
+.ma-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 8px; }
+.ma-barra .espaco { flex: 1; }
+.ma-dica { margin: 0 0 12px; }
+.ma-secoes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; } /* a coluna não cresce com o título mais largo (celular) */
+.ma-secao { padding: 0; }
+.ma-secao > summary { display: flex; align-items: center; gap: 10px; padding: 12px 16px; cursor: pointer; list-style: none; }
+.ma-secao > summary::-webkit-details-marker { display: none; }
+.ma-secao > summary::after { content: "▸"; margin-left: 4px; color: var(--suave); }
+.ma-secao[open] > summary::after { content: "▾"; }
+.ma-secao > summary b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ma-selo, .ma-selo-proprio { flex: none; padding: 2px 9px; border-radius: 99px; background: var(--cartao-2); color: var(--suave); font-size: .72rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+.ma-secao-propria .ma-selo, .ma-selo-proprio { background: var(--primaria-suave); color: var(--primaria-escura); }
+.ma-corpo { display: grid; gap: 10px; padding: 0 16px 16px; border-top: 1px solid var(--borda-suave); }
+.ma-topo { display: flex; align-items: center; gap: 8px; padding-top: 12px; }
+.ma-titulo { flex: 1; min-width: 0; font-weight: 700; }
+.ma-campos { display: grid; gap: 6px; }
+.ma-setas { display: inline-flex; flex: none; gap: 2px; }
+.ma-mini { width: 28px; height: 28px; padding: 0; font-size: .9rem; }
+.ma-mini:disabled { opacity: .3; cursor: default; }
+.ma-linha { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding: 8px; border: 1px solid var(--borda-suave); border-radius: 10px; }
+.ma-propria { grid-template-columns: auto auto minmax(0, 1fr) 150px auto; background: color-mix(in srgb, var(--primaria) 4%, transparent); }
+.ma-linha.ma-oculto > :not(.ma-setas):not(.chave-config) { opacity: .45; }
+.ma-tipo { color: var(--suave); font-size: .78rem; font-weight: 600; white-space: nowrap; }
+.ma-linha > .ma-campo-opcoes { grid-column: 3 / -1; }
+.ma-campo-opcoes { display: grid; gap: 4px; color: var(--suave); font-size: .78rem; font-weight: 600; }
+.ma-campo-opcoes[hidden] { display: none; }
+.ma-opcoes { width: 100%; font-size: .88rem; line-height: 1.45; resize: vertical; color: var(--texto); font-weight: 400; }
+@media (max-width: 700px) {
+  .ma-linha, .ma-propria { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .ma-linha > input, .ma-linha > select { grid-column: 1 / -1; }
+  .ma-linha > .ma-tipo { grid-column: 2; }
+  .ma-linha > .ma-campo-opcoes { grid-column: 1 / -1; }
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR" data-tema-fixo="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar · Ervo</title>
+  <meta name="description" content="Sistema para consultórios de nutrição: pacientes, avaliações, planos alimentares, agenda e financeiro.">
+  <script src="tema-inicial.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="entrar-cartao.css">
+  <link rel="stylesheet" href="abas-entrar.css">
+  <link rel="stylesheet" href="senha-forca.css">
+  <link rel="stylesheet" href="codigo-email.css">
+  <link rel="stylesheet" href="entrar-novo.css">
+</head>
+<body class="pagina-entrar">
+  <main class="entrar">
+    <section class="entrar-marca">
+      <div class="entrar-logo"><span class="entrar-selo" aria-hidden="true"><span data-ic="folha"></span></span><span class="entrar-nome">Ervo</span></div>
+      <h2 class="entrar-titulo"><span>Seu consultório,</span> <b>organizado.</b></h2>
+      <p class="entrar-frase">Pacientes, avaliações, planos alimentares, agenda e financeiro num só lugar.</p>
+      <a class="entrar-saiba" href="/">Conhecer o Ervo <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h37M32 1l5 5-5 5"/></svg></a>
+      <span class="entrar-pontos" aria-hidden="true"><i></i><i></i><i></i></span>
+    </section>
+
+    <section class="entrar-cartao">
+      <div class="entrar-logo so-celular"><span data-ic="folha"></span> Ervo</div>
+      <div class="u039 u039-tabs entrar-abas" role="tablist" aria-label="Entrar ou criar conta" id="abas" hidden>
+        <span class="u039-pill" aria-hidden="true"></span>
+        <button class="u039-tab" type="button" role="tab" id="aba-entrar" aria-selected="true" aria-controls="cartao-entrar">Entrar</button>
+        <button class="u039-tab" type="button" role="tab" id="aba-criar" aria-selected="false" aria-controls="form-criar" tabindex="-1">Criar conta</button>
+      </div>
+      <div class="u039-panel" id="paineis-entrar">
+
+      <div class="u062" id="cartao-entrar" role="tabpanel" aria-labelledby="aba-entrar">
+        <form class="u062-pane u062-login" id="form-entrar" novalidate>
+          <span class="u062-logo" aria-hidden="true"><span data-ic="folha"></span></span>
+          <h3>Olá!</h3>
+          <p>Entre com a sua conta do Ervo para continuar o atendimento.</p>
+          <div class="u062-f"><label>E-mail</label><div class="u062-box"><input name="email" type="email" autocomplete="username" placeholder="seu@email.com" required autofocus></div></div>
+          <div class="u062-f u062-pw"><label>Senha</label><span class="u062-caps" aria-live="polite">Caps Lock ativado</span><div class="u062-box"><input name="senha" type="password" placeholder="Digite a senha" autocomplete="current-password" required><button class="u062-eye" type="button" aria-pressed="false" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="u062-lid"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></g><path class="u062-slash" d="M4 4l16 16"/></svg></button></div><div class="u062-err"><span role="alert"></span></div></div>
+          <div class="u062-row"><a href="#esqueci">Esqueceu a senha?</a></div>
+          <button class="u062-go" type="submit"><span>Entrar</span><i aria-hidden="true"></i><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 13.5l4.5 4.5L20 8.5"/></svg></button>
+        </form>
+        <div class="u062-pane u062-hi" aria-hidden="true">
+          <span class="u062-av" aria-hidden="true"></span>
+          <h3></h3>
+          <p></p>
+          <button type="button" tabindex="-1">Entrar com outra conta</button>
+        </div>
+      </div>
+
+      <form id="form-criar" class="entrar-form" role="tabpanel" aria-labelledby="aba-criar" novalidate hidden>
+        <h1>Criar conta do consultório</h1>
+        <p class="sub" id="info-teste" hidden></p>
+        <label>Nome do consultório
+          <input name="consultorio" autocomplete="organization" required maxlength="120" placeholder="Ex.: Consultório Ana Souza">
+        </label>
+        <label class="campo-endereco" data-endereco hidden><span class="rotulo-ajuda">Endereço Ervo
+            <span class="ajuda-campo" tabindex="0" aria-label="O que é o Endereço Ervo?" aria-describedby="ajuda-endereco">!<span class="ajuda-balao" id="ajuda-endereco" role="tooltip">É o link do seu consultório para os seus pacientes: por ele eles entram na área deles e veem a página do consultório. A sua equipe também entra por ele.</span></span></span>
+          <span class="endereco-dominio"><input name="endereco" aria-label="Endereço Ervo" autocomplete="off" spellcheck="false" maxlength="40" inputmode="url" pattern="[a-z0-9-]*"><span data-dominio></span></span>
+          <small class="sub" data-endereco-info aria-live="polite">Onde a sua equipe e os seus pacientes vão entrar.</small>
+        </label>
+        <label>Seu nome
+          <input name="nome" autocomplete="name" required maxlength="120">
+        </label>
+        <label>E-mail
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <div data-medidor-senha data-nome="senha" data-rotulo="Senha"></div>
+        <details class="cupom-cadastro" id="cupom-cadastro">
+          <summary>Tenho um cupom</summary>
+          <label>Cupom
+            <input name="cupom" maxlength="40" autocomplete="off" style="text-transform:uppercase">
+          </label>
+          <small class="sub" id="cupom-info" aria-live="polite"></small>
+        </details>
+        <label class="check">
+          <input type="checkbox" name="aceite" required>
+          <span>Li e aceito os <a href="/termos" target="_blank" rel="noopener">termos de uso</a> e a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a>.</span>
+        </label>
+        <p class="erro" role="alert" hidden></p>
+        <button class="btn primario largo" type="submit">Criar conta</button>
+        <p class="sub mini">Você será a responsável pela conta e poderá adicionar a secretária e outras nutricionistas depois.</p>
+      </form>
+      </div>
+
+      <form id="form-esqueci" class="entrar-form" novalidate hidden>
+        <h1>Esqueci minha senha</h1>
+        <p class="sub">Informe o e-mail que você usa para entrar. Vamos enviar um link para criar uma senha nova.</p>
+        <label>E-mail
+          <input name="email" type="email" autocomplete="username" required>
+        </label>
+        <p class="erro" role="alert" hidden></p>
+        <div class="aviso-sucesso" role="status" hidden></div>
+        <button class="btn primario largo" type="submit">Enviar link</button>
+        <p class="sub mini"><a href="#" data-voltar-entrar>← Voltar para entrar</a></p>
+      </form>
+
+      <form id="form-redefinir" class="entrar-form" novalidate hidden>
+        <h1>Criar senha nova</h1>
+        <p class="sub" data-para-quem>Conferindo o link…</p>
+        <div data-medidor-senha data-nome="senha" data-rotulo="Nova senha"></div>
+        <label>Repita a nova senha
+          <input name="repetir" type="password" autocomplete="new-password" required minlength="8">
+        </label>
+        <p class="erro" role="alert" hidden></p>
+        <button class="btn primario largo" type="submit">Salvar senha nova</button>
+        <p class="sub mini"><a href="#" data-voltar-entrar>← Voltar para entrar</a></p>
+      </form>
+    </section>
+  </main>
+  <script src="icones.js"></script>
+  <script src="senha-forca.js"></script>
+  <script src="abas-entrar.js"></script>
+  <script src="codigo-email.js"></script>
+  <script src="email-confirmado.js"></script>
+  <script src="entrar.js"></script>
+  <script src="entrar-cartao.js"></script>
+  <script src="entrar-senha.js"></script>
+  <script src="entrar-dominio.js"></script>
+</body>
+</html>

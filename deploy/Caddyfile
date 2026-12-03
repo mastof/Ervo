@@ -1,0 +1,107 @@
+# =====================================================================
+#  Ervo - Caddy (proxy reverso com HTTPS automático)
+#  Instalar em: /etc/caddy/Caddyfile
+#
+#  1) Troque "seu-dominio.com.br" pelo seu domínio de verdade.
+#     DNS: registro A de "seu-dominio.com.br" E registro A curinga "*"
+#     (*.seu-dominio.com.br) apontando para o IP do VPS.
+#  2) Teste a configuração:   caddy validate --config /etc/caddy/Caddyfile
+#  3) Aplique sem derrubar:   systemctl reload caddy
+#
+#  Cada consultório tem o próprio endereço: <slug>.seu-dominio.com.br.
+#  O certificado HTTPS de cada um é emitido na hora do primeiro acesso
+#  (on-demand TLS), e só para os endereços que existem: o Caddy pergunta
+#  ao Ervo antes (rota /api/tls/permitido). Não precisa de API do DNS.
+# =====================================================================
+
+{
+	# E-mail para avisos do Let's Encrypt (ex.: certificado perto de vencer).
+	# Opcional; descomente e preencha se quiser.
+	# email voce@exemplo.com.br
+
+	# Antes de emitir o certificado de um subdomínio, o Caddy confere se o
+	# consultório existe (evita certificados para endereços inventados).
+	on_demand_tls {
+		ask http://127.0.0.1:3000/api/tls/permitido
+	}
+
+	# Sem HTTP/3: nos pedidos HTTP/3 com conexão retomada (0-RTT) o IP do visitante não chegava ao app
+	# (vinha 127.0.0.1), e a passagem de login do endereço principal para o do consultório era recusada.
+	servers {
+		protocols h1 h2
+	}
+}
+
+# Configuração comum a todos os endereços
+(nutriacao) {
+	# Compacta as respostas (páginas carregam mais rápido).
+	encode zstd gzip
+
+	# Limite de tamanho de envio (fotos de pacientes, anexos).
+	request_body {
+		max_size 20MB
+	}
+
+	header {
+		# Força o navegador a usar sempre HTTPS neste domínio e nos subdomínios (1 ano).
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		# Impede o navegador de "adivinhar" o tipo de arquivo.
+		X-Content-Type-Options "nosniff"
+		# X-Frame-Options, Referrer-Policy e Permissions-Policy vêm do app (mais estritos; aqui eles os sobrescreviam)
+		# Não divulga qual servidor está sendo usado.
+		-Server
+	}
+
+	# A pergunta "posso emitir o certificado deste endereço?" é só do próprio Caddy, feita por dentro do
+	# servidor (127.0.0.1:3000). Visitantes não podem usá-la para descobrir quais consultórios existem.
+	respond /api/tls/* 404
+
+	# Encaminha tudo para o app, que escuta só em 127.0.0.1:3000 (o cabeçalho Host
+	# segue como veio: é por ele que o app sabe de qual consultório é o endereço).
+	# IMPORTANTE (segurança): substitui o X-Forwarded-For pelo IP real que o Caddy viu,
+	# descartando qualquer valor que o cliente tente forjar. Sem isto, um atacante poderia
+	# mandar um X-Forwarded-For falso e furar o limite de tentativas de login e a allowlist
+	# de IP do painel admin. O app lê esse IP quando TRUST_PROXY=1.
+	reverse_proxy 127.0.0.1:3000 {
+		header_up X-Forwarded-For {remote_host}
+	}
+
+	# Registro de acessos (rotacionado automaticamente pelo Caddy).
+	# O código de passagem do login (?t=…, uso único, 1 minuto) não fica gravado no registro.
+	log {
+		output file /var/log/caddy/nutriacao-acessos.log {
+			roll_size 20MiB
+			roll_keep 10
+		}
+		format filter {
+			wrap json
+			fields {
+				# a query inteira sai do log (buscas por nome/CPF, legendas de fotos, códigos): dado sensível (LGPD)
+				# e o token do documento enviado ao paciente (/d/<token>, abre dado de saúde) também
+				request>uri regexp ^/d/[A-Za-z0-9_-]+|\?.* "(removido)"
+			}
+		}
+	}
+}
+
+# Endereço principal: site, cadastro de consultórios, painel de administração.
+seu-dominio.com.br {
+	import nutriacao
+}
+
+# www → endereço principal. Fica sob demanda: com o curinga "*" abaixo na configuração, o Caddy não emite
+# certificado próprio para o www (acha que o curinga cobre), e o curinga aqui é sob demanda — sem isto o www não abre.
+www.seu-dominio.com.br {
+	tls {
+		on_demand
+	}
+	redir https://seu-dominio.com.br{uri} permanent
+}
+
+# Endereço de cada consultório: <slug>.seu-dominio.com.br
+*.seu-dominio.com.br {
+	tls {
+		on_demand
+	}
+	import nutriacao
+}

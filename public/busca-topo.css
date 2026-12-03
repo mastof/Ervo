@@ -1,0 +1,69 @@
+/* Lucian UX/UI Prompt #027 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#027 */
+/* Busca da barra superior: a lupa vira um campo que atravessa a barra enquanto os itens da direita se afastam.
+   Tokens --ux-* apontam para as variáveis de tema do Ervo (claro e escuro). */
+
+.u027 {
+  --ux-surface: var(--cartao);
+  --ux-surface-2: var(--cartao-2);
+  --ux-ink: var(--texto);
+  --ux-ink-2: var(--suave);
+  --ux-ink-3: var(--suave);
+  --ux-line: var(--borda);
+  --ux-accent: var(--primaria);
+  --ux-accent-soft: var(--primaria-suave);
+  --ux-shadow-strong: rgba(16, 40, 26, .3);
+  --ux-ease: cubic-bezier(.2, .8, .2, 1);
+  --ux-spring: cubic-bezier(.34, 1.45, .64, 1);
+}
+:root[data-tema="escuro"] .u027 { --ux-shadow-strong: rgba(0, 0, 0, .72); }
+
+.u027, .u027 *, .u027 *::before, .u027 *::after { box-sizing: border-box; }
+.u027 { position: relative; flex: 1; min-width: 0; color: var(--ux-ink); -webkit-font-smoothing: antialiased; letter-spacing: -.01em; -webkit-tap-highlight-color: transparent; }
+:where(.u027) :is(button, input) { font: inherit; color: inherit; }
+:where(.u027) button { cursor: pointer; }
+
+.u027-bar { position: relative; height: 44px; }
+/* itens da direita (data, avisos, tema, conta): saem de lado quando a busca abre */
+.u027-nav { position: absolute; right: 0; top: 50%; display: flex; align-items: center; gap: 12px; transform: translateY(-50%); transition: opacity .25s var(--ux-ease), transform .5s var(--ux-ease); }
+.u027.is-open .u027-nav { opacity: 0; transform: translate(-30px, -50%); pointer-events: none; visibility: hidden; transition: opacity .25s var(--ux-ease), transform .5s var(--ux-ease), visibility 0s .5s; }
+.u027-field { position: absolute; left: 0; top: 0; height: 44px; width: 44px; border-radius: 14px; background: var(--ux-surface-2); box-shadow: inset 0 0 0 1px var(--ux-line); overflow: hidden; transition: width .6s var(--ux-spring), background-color .3s, box-shadow .3s; z-index: 2; }
+.u027.is-open .u027-field { width: min(100%, 760px); background: var(--ux-surface); box-shadow: inset 0 0 0 2px var(--ux-accent); }
+.u027-go { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border: 0; padding: 0; border-radius: 14px; background: none; color: var(--ux-ink); display: grid; place-items: center; z-index: 1; }
+.u027-go:focus-visible { outline: 2px solid var(--ux-accent); outline-offset: 2px; }
+.u027-go svg, .u027-x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.u027 .u027-in { position: absolute; left: 44px; right: 44px; top: 0; width: auto; height: 44px; margin: 0; border: 0; border-radius: 0; outline: 0; background: none; box-shadow: none; padding: 0 4px; font-size: 15.5px; color: var(--ux-ink); opacity: 0; transition: opacity .3s var(--ux-ease) .15s; }
+.u027-in::placeholder { color: var(--ux-ink-3); }
+.u027-in:focus-visible { outline: none; }
+.u027.is-open .u027-in { opacity: 1; }
+.u027-x { position: absolute; right: 4px; top: 4px; width: 36px; height: 36px; border: 0; padding: 0; border-radius: 10px; background: var(--ux-surface-2); color: var(--ux-ink-2); display: grid; place-items: center; opacity: 0; transform: scale(.6) rotate(-90deg); transition: opacity .25s, transform .5s var(--ux-spring); }
+.u027.is-open .u027-x { opacity: 1; transform: none; }
+.u027-x:focus-visible { outline: 2px solid var(--ux-accent); outline-offset: 1px; }
+
+.u027-pop { position: absolute; left: 0; width: min(100%, 760px); top: 54px; z-index: 30; padding: 14px 10px 10px; border-radius: 20px; background: var(--ux-surface); box-shadow: 0 0 0 1px var(--ux-line), 0 30px 60px -30px var(--ux-shadow-strong);
+  transform-origin: 10% 0; opacity: 0; transform: translateY(-10px) scale(.96); pointer-events: none; visibility: hidden; transition: opacity .25s var(--ux-ease), transform .45s var(--ux-spring), visibility 0s .45s; }
+.u027.is-open .u027-pop { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .3s var(--ux-ease) .1s, transform .55s var(--ux-spring) .1s; }
+.u027-sec { margin: 0 8px 8px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ux-ink-3); }
+.u027-recent { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 6px 12px; }
+.u027-recent button { height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--ux-surface-2); font-size: 13px; font-weight: 620; color: var(--ux-ink-2); }
+.u027-recent button:hover { color: var(--ux-ink); }
+.u027-recent button:focus-visible { outline: 2px solid var(--ux-accent); outline-offset: 2px; }
+.u027-list { margin: 0; padding: 0; list-style: none; max-height: min(360px, 55vh); overflow-y: auto; }
+.u027-opt { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 12px; cursor: pointer; opacity: 0; transform: translateY(6px); transition: background-color .2s var(--ux-ease), opacity .3s var(--ux-ease), transform .45s var(--ux-spring); }
+.u027.is-open .u027-opt { opacity: 1; transform: none; }
+.u027-opt[aria-selected="true"] { background: var(--ux-surface-2); }
+.u027-opt > i { width: 34px; height: 34px; flex: none; border-radius: 10px; display: grid; place-items: center; background: var(--c, var(--ux-surface-2)); color: var(--ux-accent); }
+.u027-opt > i svg { width: 18px; height: 18px; }
+.u027-opt > span { min-width: 0; flex: 1; }
+.u027-opt b { display: block; font-size: 14.5px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.u027-opt b mark { background: none; color: var(--ux-accent); font-weight: 800; }
+.u027-opt small { display: block; font-size: 12px; color: var(--ux-ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.u027-opt em { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--ux-ink-3); }
+.u027-empty { padding: 30px 8px; text-align: center; font-size: 14px; color: var(--ux-ink-3); }
+
+@media (max-width: 767px) {
+  .u027-nav { gap: 6px; }
+  .u027-pop { position: fixed; left: 16px; right: 16px; width: auto; top: 66px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .u027, .u027 *, .u027 *::before, .u027 *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+}

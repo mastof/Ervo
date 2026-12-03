@@ -1,0 +1,76 @@
+[
+  {
+    "titulo": "Vitaminas e minerais (manutenção)",
+    "categoria": "Geral",
+    "itens": [
+      { "nome": "Vitamina D3 (colecalciferol)", "posologia": "1 cápsula ao dia, junto do almoço", "duracao": "90 dias" },
+      { "nome": "Vitamina B12 (metilcobalamina)", "posologia": "1 comprimido sublingual ao dia", "duracao": "60 dias" },
+      { "nome": "Magnésio dimalato", "posologia": "1 dose à noite", "duracao": "60 dias" }
+    ],
+    "observacoes": "Tomar os suplementos conforme orientado. Suspender e avisar em caso de desconforto."
+  },
+  {
+    "titulo": "Imunidade",
+    "categoria": "Geral",
+    "itens": [
+      { "nome": "Vitamina D3 (colecalciferol)", "posologia": "1 cápsula ao dia, junto do almoço", "duracao": "90 dias" },
+      { "nome": "Zinco quelato", "posologia": "1 cápsula ao dia, longe do ferro e do cálcio", "duracao": "60 dias" }
+    ],
+    "observacoes": "Tomar os suplementos conforme orientado. Suspender e avisar em caso de desconforto."
+  },
+  {
+    "titulo": "Ferro e vitamina B12",
+    "categoria": "Geral",
+    "itens": [
+      { "nome": "Ferro bisglicinato", "posologia": "1 cápsula em jejum, com fruta cítrica", "duracao": "90 dias" },
+      { "nome": "Vitamina B12 (metilcobalamina)", "posologia": "1 comprimido sublingual ao dia", "duracao": "60 dias" }
+    ],
+    "observacoes": "Tomar o ferro longe de café, chá, leite e derivados. Suspender e avisar em caso de desconforto."
+  },
+  {
+    "titulo": "Saúde intestinal",
+    "categoria": "Geral",
+    "itens": [
+      { "nome": "Probiótico", "posologia": "1 ao dia, em jejum", "duracao": "30 dias" },
+      { "nome": "Psyllium", "posologia": "1 colher de chá em 200 ml de água, 1x ao dia", "duracao": "30 dias" }
+    ],
+    "observacoes": "Aumentar a ingestão de água ao longo do dia junto com o psyllium. Suspender e avisar em caso de desconforto."
+  },
+  {
+    "titulo": "Saúde cardiovascular",
+    "categoria": "Geral",
+    "itens": [
+      { "nome": "Ômega 3 (EPA + DHA)", "posologia": "1 cápsula 2x ao dia, junto das refeições", "duracao": "90 dias" },
+      { "nome": "Coenzima Q10", "posologia": "1 cápsula ao dia, com refeição", "duracao": "60 dias" }
+    ],
+    "observacoes": "Tomar os suplementos conforme orientado. Suspender e avisar em caso de desconforto."
+  },
+  {
+    "titulo": "Desempenho e hipertrofia",
+    "categoria": "Esportiva",
+    "itens": [
+      { "nome": "Creatina monohidratada", "posologia": "1 dose ao dia, em qualquer horário", "duracao": "uso contínuo" },
+      { "nome": "Whey protein", "posologia": "1 dose após o treino", "duracao": "uso contínuo" }
+    ],
+    "observacoes": "Tomar a creatina todos os dias, inclusive nos dias sem treino. Suspender e avisar em caso de desconforto."
+  },
+  {
+    "titulo": "Vegetarianos e veganos",
+    "categoria": "Geral",
+    "itens": [
+      { "nome": "Vitamina B12 (metilcobalamina)", "posologia": "1 comprimido sublingual ao dia", "duracao": "uso contínuo" },
+      { "nome": "Vitamina D3 (colecalciferol)", "posologia": "1 cápsula ao dia, junto do almoço", "duracao": "90 dias" },
+      { "nome": "Ômega 3 de algas (DHA)", "posologia": "1 cápsula ao dia, junto de uma refeição", "duracao": "90 dias" }
+    ],
+    "observacoes": "Tomar os suplementos conforme orientado. Suspender e avisar em caso de desconforto."
+  },
+  {
+    "titulo": "Gestação",
+    "categoria": "Materno-infantil",
+    "itens": [
+      { "nome": "Ácido fólico", "posologia": "1 comprimido ao dia", "duracao": "" },
+      { "nome": "Ferro bisglicinato", "posologia": "1 cápsula em jejum, com fruta cítrica", "duracao": "" }
+    ],
+    "observacoes": "Tomar os suplementos conforme orientado, em conjunto com o acompanhamento pré-natal. Suspender e avisar em caso de desconforto."
+  }
+]

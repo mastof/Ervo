@@ -1,0 +1,82 @@
+[
+  {
+    "categoria": "Geral",
+    "titulo": "Hidratação",
+    "texto": "Beba água ao longo do dia, sem esperar sentir sede: a meta é de cerca de 35 ml por kg de peso (ex.: 70 kg → 2,5 L).\nTenha sempre uma garrafa por perto e use lembretes no celular se esquecer.\nA cor da urina é um bom termômetro: amarelo-claro indica boa hidratação.\nChás sem açúcar e água com rodelas de frutas também contam. Refrigerantes e sucos adoçados, não."
+  },
+  {
+    "categoria": "Geral",
+    "titulo": "Mastigação e ritmo das refeições",
+    "texto": "Coma sentado, sem telas, e reserve pelo menos 20 minutos para cada refeição principal.\nMastigue bem cada garfada e descanse os talheres entre uma e outra.\nO sinal de saciedade demora cerca de 20 minutos para chegar ao cérebro: comer devagar ajuda a comer o suficiente, sem exageros."
+  },
+  {
+    "categoria": "Geral",
+    "titulo": "Como ler rótulos",
+    "texto": "Os ingredientes aparecem em ordem decrescente de quantidade: desconfie quando açúcar, gordura ou farinha refinada estão entre os primeiros.\nVerifique a porção de referência antes de comparar valores.\nA lupa frontal indica alto teor de açúcar adicionado, gordura saturada ou sódio: prefira produtos sem a lupa.\nNomes que também significam açúcar: xarope de glicose, maltodextrina, açúcar invertido, dextrose, mel."
+  },
+  {
+    "categoria": "Geral",
+    "titulo": "Planejamento e preparo das refeições",
+    "texto": "Reserve um momento da semana para planejar o cardápio e fazer as compras com lista.\nCozinhe proteínas e grãos em maior quantidade e congele em porções.\nDeixe frutas lavadas e vegetais picados à vista na geladeira.\nLeve lanches prontos na bolsa para não ficar muitas horas sem comer."
+  },
+  {
+    "categoria": "Sintomas",
+    "titulo": "Constipação intestinal",
+    "texto": "Aumente o consumo de fibras aos poucos: frutas com casca e bagaço (mamão, ameixa, laranja com bagaço, kiwi), verduras, feijões e grãos integrais.\nAcompanhe as fibras com bastante água (pelo menos 2 L por dia), senão elas podem piorar o quadro.\nInclua 1 colher de sopa de linhaça ou aveia por dia.\nCrie uma rotina: tente ir ao banheiro sempre no mesmo horário, de preferência após o café da manhã.\nMovimente-se: caminhadas ajudam o intestino a funcionar."
+  },
+  {
+    "categoria": "Sintomas",
+    "titulo": "Azia e refluxo",
+    "texto": "Faça refeições menores e mais frequentes.\nEvite deitar nas 2 a 3 horas seguintes às refeições; eleve a cabeceira da cama.\nReduza café, chocolate, refrigerantes, bebidas alcoólicas, frituras, alimentos muito gordurosos e condimentados, se piorarem os sintomas.\nPrefira preparações cozidas, assadas ou grelhadas."
+  },
+  {
+    "categoria": "Sintomas",
+    "titulo": "Gases e distensão abdominal",
+    "texto": "Coma devagar e de boca fechada, evitando conversar enquanto mastiga.\nEvite bebidas gaseificadas, chicletes e canudos.\nDeixe os feijões de molho por 8 a 12 horas e descarte a água antes do cozimento.\nObserve se algum alimento específico piora os sintomas e anote para conversarmos no retorno."
+  },
+  {
+    "categoria": "Condições clínicas",
+    "titulo": "Hipertensão: redução de sódio",
+    "texto": "Use no máximo 1 colher de chá rasa de sal por dia, somando todas as preparações.\nTempere com alho, cebola, limão, ervas frescas e especiarias.\nEvite embutidos (presunto, salsicha, linguiça), enlatados, temperos prontos, caldos em tablete, salgadinhos e queijos amarelos.\nAumente frutas, verduras, legumes e laticínios magros: eles ajudam a controlar a pressão.\nRetire o saleiro da mesa."
+  },
+  {
+    "categoria": "Condições clínicas",
+    "titulo": "Controle da glicemia",
+    "texto": "Não pule refeições e mantenha horários regulares.\nMonte o prato com metade de vegetais, um quarto de proteína e um quarto de carboidratos integrais.\nCombine carboidratos com proteínas, gorduras boas ou fibras (ex.: fruta + castanhas).\nPrefira frutas inteiras aos sucos, e evite açúcar, mel, doces e bebidas adoçadas.\nCaminhar 10 a 15 minutos após as refeições ajuda a reduzir a glicemia."
+  },
+  {
+    "categoria": "Condições clínicas",
+    "titulo": "Colesterol e triglicerídeos",
+    "texto": "Prefira gorduras boas: azeite, abacate, castanhas, sementes e peixes (sardinha, salmão) 2 a 3 vezes por semana.\nReduza frituras, carnes gordurosas, embutidos, manteiga e produtos com gordura vegetal hidrogenada.\nAumente as fibras: aveia, feijões, frutas e verduras ajudam a reduzir o colesterol.\nTriglicerídeos sobem com açúcar e álcool: evite doces, refrigerantes e bebidas alcoólicas."
+  },
+  {
+    "categoria": "Condições clínicas",
+    "titulo": "Intolerância à lactose",
+    "texto": "Substitua leite e derivados comuns por versões zero lactose ou bebidas vegetais fortificadas com cálcio.\nQueijos curados (parmesão, por exemplo) costumam ter pouca lactose e podem ser tolerados em pequenas quantidades.\nLeia rótulos: lactose aparece como leite em pó, soro de leite, creme de leite e caseína.\nGaranta o cálcio com vegetais verde-escuros, sardinha, gergelim, tofu e bebidas fortificadas."
+  },
+  {
+    "categoria": "Condições clínicas",
+    "titulo": "Doença celíaca e dieta sem glúten",
+    "texto": "Evite trigo, centeio, cevada, malte e aveia que não seja certificada sem glúten.\nCuidado com a contaminação cruzada: use utensílios, tábuas e torradeira separados, e não frite alimentos no mesmo óleo de empanados.\nNos rótulos, procure a frase \"não contém glúten\".\nBases seguras: arroz, milho, mandioca, batatas, inhame, quinoa, feijões, carnes, ovos, frutas e verduras."
+  },
+  {
+    "categoria": "Comportamento",
+    "titulo": "Alimentação fora de casa",
+    "texto": "Em restaurantes por quilo, comece pelas saladas e monte o prato seguindo o modelo combinado.\nEscolha preparações grelhadas, assadas ou cozidas e evite frituras, molhos cremosos e empanados.\nPeça molhos à parte e prefira água ou bebidas sem açúcar.\nEm festas, coma uma refeição leve antes de sair e escolha com calma o que realmente vale a pena."
+  },
+  {
+    "categoria": "Comportamento",
+    "titulo": "Fome emocional",
+    "texto": "Antes de comer fora de hora, pergunte-se: é fome física ou vontade? A fome física vem aos poucos e aceita vários alimentos.\nAnote o que estava sentindo nos momentos de exagero: isso ajuda a identificar gatilhos.\nTenha alternativas para lidar com o estresse: caminhar, ligar para alguém, respirar fundo por alguns minutos, tomar um chá.\nSem culpa: um deslize não anula o progresso. Retome na próxima refeição."
+  },
+  {
+    "categoria": "Comportamento",
+    "titulo": "Sono e alimentação",
+    "texto": "Durma de 7 a 9 horas por noite: dormir pouco aumenta a fome e a vontade de doces no dia seguinte.\nEvite café, chá preto, chá-mate e energéticos depois das 16 h.\nFaça o jantar pelo menos 2 horas antes de deitar, com preparações leves.\nMantenha horários regulares para dormir e acordar, inclusive nos fins de semana."
+  },
+  {
+    "categoria": "Atividade física",
+    "titulo": "Alimentação e treino",
+    "texto": "Pré-treino (30 a 90 minutos antes): carboidrato de fácil digestão com um pouco de proteína, como banana com aveia ou pão com ovo.\nPós-treino (até 2 horas depois): refeição com proteína e carboidrato, como arroz, feijão e frango, ou iogurte com fruta.\nHidrate-se antes, durante e depois do treino.\nEvite treinar em jejum prolongado se sentir tontura ou queda de rendimento."
+  }
+]

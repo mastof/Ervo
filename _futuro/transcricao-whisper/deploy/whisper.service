@@ -1,0 +1,45 @@
+# =====================================================================
+#  Ervo - Whisper (transcrição da consulta) - OPCIONAL
+#  Instalar em: /etc/systemd/system/whisper.service
+#  O app funciona normalmente sem este serviço; ele só é necessário para
+#  o botão "Gravar consulta" (transcrição) na tela da consulta.
+#
+#  Pré-requisito: whisper.cpp compilado em /opt/whisper.cpp e o modelo baixado
+#  (veja o README-VPS.md, seção "Transcrição da consulta").
+#
+#  Escuta só em 127.0.0.1:8178 — NÃO abra esta porta no firewall.
+#  No .env do app: WHISPER_URL=http://127.0.0.1:8178
+# =====================================================================
+[Unit]
+Description=Whisper (whisper.cpp) para a transcrição de consultas do Ervo
+After=network.target
+
+[Service]
+Type=simple
+User=nutriacao
+Group=nutriacao
+WorkingDirectory=/opt/whisper.cpp
+# -t: núcleos usados (deixe 1 livre para o app e o banco). Troque o modelo aqui se escolher outro.
+ExecStart=/opt/whisper.cpp/build/bin/whisper-server -m /opt/whisper.cpp/models/ggml-large-v3-turbo-q5_0.bin -l pt -t 3 --host 127.0.0.1 --port 8178
+Restart=always
+RestartSec=10
+# o modelo turbo usa ~1,5 GB; o "small" ~1 GB
+MemoryHigh=2500M
+MemoryMax=3G
+# Rodar com prioridade menor que o site: a transcrição pode esperar, o atendimento não
+Nice=10
+
+# --- Proteções -------------------------------------------------------
+# O áudio chega pela rede local, é processado na memória e nada é gravado em disco.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadOnlyPaths=/opt/whisper.cpp
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

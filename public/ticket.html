@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Responder ao ticket · Ervo</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+/* Resposta a um ticket pelo botão do e-mail (src/tickets.js). Mesmo visual claro da página inicial. */
+:root {
+  --lima: #DCFCAD; --folha: #ADD493; --petroleo: #439481; --petroleo-escuro: #2f7464;
+  --fundo: #f8fcf3; --superficie: #ffffff; --tinta: #13392f; --tinta-2: #4b6a62; --linha: #dcebd1;
+  --sombra: 0 1px 2px rgba(19, 57, 47, 0.06), 0 24px 48px -28px rgba(19, 57, 47, 0.28);
+  --fonte: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif;
+  --dado: "Cascadia Mono", Consolas, ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; background: var(--fundo); color: var(--tinta); font: 16px/1.6 var(--fonte); padding: 0 16px 48px; }
+a { color: var(--petroleo-escuro); }
+h1 { margin: 0; line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; font-size: clamp(24px, 4vw, 30px); }
+p { margin: 0; }
+.topo { max-width: 720px; margin: 0 auto; padding: 22px 0 26px; }
+.marca { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--tinta); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+.marca span { width: 38px; height: 38px; border-radius: 12px; background: color-mix(in srgb, var(--lima) 75%, white); color: var(--petroleo-escuro); display: grid; place-items: center; }
+svg.ic { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.cartao { max-width: 720px; margin: 0 auto; background: var(--superficie); border: 1px solid var(--linha); border-radius: 28px; box-shadow: var(--sombra); padding: 30px; display: grid; gap: 20px; }
+.rotulo { font: 11.5px var(--dado); letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-2); }
+.cabeca p { color: var(--tinta-2); margin-top: 6px; }
+.resposta { display: grid; gap: 6px; }
+.resposta small { font-size: 12px; color: var(--tinta-2); }
+.balao { padding: 12px 16px; border-radius: 18px 18px 18px 6px; background: #f1f6ee; border: 1px solid var(--linha); }
+.balao p { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+form { display: grid; gap: 12px; padding-top: 18px; border-top: 1px dashed var(--linha); }
+label.titulo { font-weight: 700; font-size: 14px; }
+textarea { width: 100%; min-height: 130px; resize: vertical; font: 400 15px/1.5 var(--fonte); color: var(--tinta); background: var(--fundo); border: 1.5px solid var(--linha); border-radius: 16px; padding: 12px 14px; }
+textarea:focus { outline: none; border-color: var(--petroleo); box-shadow: 0 0 0 3px color-mix(in srgb, var(--petroleo) 22%, transparent); }
+.anexar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 700 15px var(--fonte); padding: 12px 20px; border-radius: 999px; border: 1.5px solid var(--petroleo); background: var(--petroleo); color: #fff; cursor: pointer; text-decoration: none; }
+.btn:hover { background: var(--petroleo-escuro); }
+.btn:disabled { opacity: .65; cursor: progress; }
+.btn.claro { background: var(--superficie); color: var(--tinta); border-color: var(--linha); font-size: 14px; padding: 9px 16px; }
+.btn.claro:hover { border-color: var(--folha); background: color-mix(in srgb, var(--lima) 30%, white); }
+.btn.gravando { background: #fdeee9; color: #a3321f; border-color: #e7b3a6; }
+.ponto { width: 9px; height: 9px; border-radius: 50%; background: #c2412d; animation: piscar 1s infinite; }
+@keyframes piscar { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .ponto { animation: none; } }
+.dica { font-size: 12.5px; color: var(--tinta-2); }
+.arquivos { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.arquivos li { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px; border: 1px solid var(--linha); border-radius: 12px; background: var(--fundo); font-size: 14px; min-width: 0; }
+.arquivos li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arquivos li small { color: var(--tinta-2); font-family: var(--dado); font-size: 12px; white-space: nowrap; }
+.arquivos li button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta-2); cursor: pointer; display: grid; place-items: center; flex: none; }
+.acoes { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.acoes p { font-size: 13px; color: var(--tinta-2); max-width: 42ch; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+.erro { padding: 10px 14px; border-radius: 12px; background: #fdeee9; color: #a3321f; font-size: 14px; }
+.status { font-size: 14px; color: var(--petroleo-escuro); }
+.vazio { text-align: center; justify-items: center; padding-block: 44px; }
+.vazio p { color: var(--tinta-2); max-width: 46ch; }
+.icone-ok { width: 64px; height: 64px; border-radius: 20px; background: color-mix(in srgb, var(--lima) 75%, white); color: var(--petroleo-escuro); display: grid; place-items: center; }
+.icone-ok svg { width: 30px; height: 30px; }
+.carregando { text-align: center; color: var(--tinta-2); padding: 40px 0; }
+@media (max-width: 560px) {
+  .cartao { padding: 22px 18px; border-radius: 22px; }
+  .acoes .btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="/"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15Z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>Ervo</a>
+  </header>
+
+  <main id="ticket" aria-live="polite">
+    <p class="carregando">Carregando o ticket…</p>
+  </main>
+
+  <script src="ticket.js"></script>
+</body>
+</html>

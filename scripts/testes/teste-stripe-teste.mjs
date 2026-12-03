@@ -1,0 +1,75 @@
+// Checkout de teste do painel (Testar pagamento): o modo de teste da Stripe usa só as chaves de TESTE, não cria conta,
+// não mexe em preços reais nem em pagamentos; o webhook de teste só anota no diário. Sem servidor: sobe um simulador (12112).
+import http from 'node:http';
+import crypto from 'node:crypto';
+import { Readable } from 'node:stream';
+process.loadEnvFile(new URL('../../.env', import.meta.url));
+process.env.STRIPE_SECRET_KEY = 'sk_live_naoUsar';
+process.env.STRIPE_WEBHOOK_SECRET = 'whsec_real';
+process.env.STRIPE_TEST_SECRET_KEY = 'sk_test_modoteste';
+process.env.STRIPE_TEST_WEBHOOK_SECRET = 'whsec_teste2';
+process.env.STRIPE_API_BASE = 'http://127.0.0.1:12112';
+process.env.STRIPE_CAPACIDADES_SEG = '0';
+let falhas = 0;
+const ok = (c, m) => { console.log(`${c ? 'OK    ' : 'FALHOU'} ${m}`); if (!c) falhas++; };
+const pedidos = []; let seq = 0;
+const sim = http.createServer((req, res) => {
+  let corpo = ''; req.on('data', (c) => { corpo += c; });
+  req.on('end', () => {
+    const dados = Object.fromEntries(new URLSearchParams(corpo));
+    pedidos.push({ metodo: req.method, caminho: req.url, dados, auth: req.headers.authorization || '' });
+    const r = (o) => { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(o)); };
+    if (req.url.startsWith('/v1/account')) return r({ id: 'acct_1', capabilities: { card_payments: 'active', pix_payments: 'active' } });
+    if (req.url === '/v1/customers') return r({ id: `cus_${++seq}` });
+    if (req.url.startsWith('/v1/prices') && req.method === 'POST') return r({ id: `price_${++seq}`, active: true });
+    if (req.url.startsWith('/v1/prices/')) return r({ id: req.url.split('/').pop(), active: true });
+    if (req.url === '/v1/checkout/sessions') return r({ id: `cs_${++seq}`, url: `https://checkout.stripe.test/${seq}` });
+    if (req.url === '/v1/billing_portal/sessions') return r({ id: `bps_${++seq}`, url: `https://portal.stripe.test/${seq}` });
+    r({});
+  });
+});
+await new Promise((r) => sim.listen(12112, '127.0.0.1', r));
+const { pool } = await import('../../src/db.js');
+const s = await import('../../src/stripe.js');
+const precosAntes = (await pool.query('SELECT id, stripe_preco FROM planos_assinatura ORDER BY id')).rows;
+const contasAntes = (await pool.query('SELECT count(*)::int n, count(stripe_cliente)::int c FROM contas')).rows[0];
+const pagAntes = (await pool.query('SELECT count(*)::int n FROM assinatura_pagamentos')).rows[0].n;
+ok(s.testeLigado(), 'com as duas variáveis de teste, o modo de teste liga');
+const plano = (await pool.query('SELECT * FROM planos_assinatura WHERE ativo = 1 ORDER BY id LIMIT 1')).rows[0];
+const r1 = await s.criarPagamentoTeste({ plano, forma: 'cartao', email: 'teste@ervo.test', retorno: 'http://localhost/painel?secao=stripe-teste' });
+ok(/^https:\/\/checkout\.stripe\.test\//.test(r1 || ''), 'cartão de teste: devolve o endereço do Checkout');
+ok(pedidos.length > 0 && pedidos.every((p) => p.auth === 'Bearer sk_test_modoteste'), 'toda chamada usa a chave de TESTE, nunca a real');
+const ses = pedidos.find((p) => p.caminho === '/v1/checkout/sessions');
+ok(ses && /secao=stripe-teste/.test(ses.dados.success_url || ''), 'volta para a tela Testar pagamento');
+const n1 = pedidos.filter((p) => p.caminho === '/v1/customers' || (p.caminho === '/v1/prices' && p.metodo === 'POST')).length;
+await s.criarPagamentoTeste({ plano, forma: 'cartao', email: 'teste@ervo.test', retorno: 'http://localhost/x' });
+const n2 = pedidos.filter((p) => p.caminho === '/v1/customers' || (p.caminho === '/v1/prices' && p.metodo === 'POST')).length;
+ok(n2 === n1, 'preço e cliente de teste reaproveitados na memória');
+const r3 = await s.criarPagamentoTeste({ plano, forma: 'pix', email: 'teste@ervo.test', retorno: 'http://localhost/x' });
+ok(/^https:/.test(r3), 'Pix de teste abre o Checkout');
+const rp = await s.criarPortalTeste('http://localhost/x');
+ok(/^https:/.test(rp), 'portal do cliente de teste abre');
+ok(JSON.stringify((await pool.query('SELECT id, stripe_preco FROM planos_assinatura ORDER BY id')).rows) === JSON.stringify(precosAntes), 'preços reais dos planos não mudaram');
+const contasDepois = (await pool.query('SELECT count(*)::int n, count(stripe_cliente)::int c FROM contas')).rows[0];
+ok(contasDepois.n === contasAntes.n && contasDepois.c === contasAntes.c, 'nenhuma conta criada ou ligada à Stripe');
+// webhook de teste
+const enviar = (res, st, o) => { res.st = st; res.o = o; };
+const lerBinario = async (req) => { const b = []; for await (const c of req) b.push(c); return Buffer.concat(b); };
+const assinar = (corpo, seg) => { const t = Math.floor(Date.now() / 1000); return `t=${t},v1=${crypto.createHmac('sha256', seg).update(`${t}.${corpo}`).digest('hex')}`; };
+const chamar = async (ev, seg) => { const corpo = JSON.stringify(ev); const req = Readable.from([Buffer.from(corpo)]); req.headers = { 'stripe-signature': assinar(corpo, seg) }; const res = {}; await s.webhookTeste(req, res, { enviar, lerBinario }); return res; };
+const idEv = `evt_modoteste_${Date.now()}`;
+const ev = { id: idEv, type: 'checkout.session.completed', livemode: false, data: { object: { id: 'cs_1', mode: 'subscription', metadata: { plano: String(plano.id) }, customer: 'cus_x' } } };
+ok((await chamar(ev, 'whsec_real')).st === 400, 'webhook de teste recusa assinatura com o segredo REAL');
+ok((await chamar(ev, 'whsec_teste2')).st === 200, 'webhook de teste aceita o segredo de teste');
+const log = (await pool.query('SELECT * FROM stripe_teste_log WHERE id = $1', [idEv])).rows[0];
+ok(!!log && log.resumo.length > 5, `anotado no diário: "${log?.resumo}"`);
+ok((await chamar({ ...ev, id: idEv + 'L', livemode: true }, 'whsec_teste2')).st === 400, 'evento de produção (livemode) é recusado');
+ok((await pool.query('SELECT count(*)::int n FROM assinatura_pagamentos')).rows[0].n === pagAntes, 'nenhum pagamento registrado');
+await pool.query("DELETE FROM stripe_teste_log WHERE id LIKE 'evt_modoteste_%'");
+// o webhook real continua pedindo o segredo real
+const corpoReal = JSON.stringify({ ...ev, id: idEv + 'R' }); const reqR = Readable.from([Buffer.from(corpoReal)]); reqR.headers = { 'stripe-signature': assinar(corpoReal, 'whsec_teste2') }; const resR = {};
+await s.webhook(reqR, resR, { enviar, lerBinario });
+ok(resR.st === 400, 'webhook REAL recusa evento assinado com o segredo de teste');
+sim.close(); await pool.end();
+console.log(falhas ? `\n${falhas} falha(s).` : '\nTudo certo.');
+process.exit(falhas ? 1 : 0);

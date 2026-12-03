@@ -1,0 +1,18 @@
+/* transcrição da consulta (Whisper) */
+.cartao-transcricao { margin-bottom: 16px; border-left: 4px solid var(--primaria); }
+.cartao-transcricao.gravando { border-left-color: var(--st-alto); }
+.cartao-transcricao h2 { font-size: 1.02rem; margin: 0; }
+.cartao-transcricao .topo-bloco { margin-bottom: 4px; }
+.status-transcricao { font-size: .86rem; color: var(--suave); font-weight: 600; }
+.cartao-transcricao.gravando .status-transcricao { color: var(--st-alto); }
+.controles-gravacao { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0; }
+.btn-gravar { display: inline-flex; align-items: center; gap: 8px; }
+.ponto-gravar { width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px rgba(255, 255, 255, .35); }
+.tempo-gravacao { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.05rem; }
+.nivel-gravacao { width: 110px; height: 8px; border-radius: 99px; background: var(--borda); overflow: hidden; }
+.nivel-gravacao i { display: block; height: 100%; width: 0; background: var(--primaria); transition: width .1s linear; }
+.cartao-transcricao.gravando .tempo-gravacao::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: var(--st-alto); animation: pulso-ditado 1.2s ease-in-out infinite; vertical-align: 1px; }
+.texto-transcricao { width: 100%; min-height: 120px; }
+.acoes-transcricao { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.acoes-transcricao .espaco { flex: 1; }
+

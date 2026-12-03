@@ -1,0 +1,11 @@
+# Ervo - dia 1º de cada mês, às 05:30 (depois do backup das 03:15)
+# Instalar em: /etc/systemd/system/ervo-teste-restauro.timer  →  systemctl enable --now ervo-teste-restauro.timer
+[Unit]
+Description=Ervo - teste mensal de restauração do backup
+
+[Timer]
+OnCalendar=*-*-01 05:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

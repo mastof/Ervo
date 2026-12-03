@@ -1,0 +1,2578 @@
+[
+  {
+    "titulo": "Emagrecimento · ~1.200 kcal",
+    "descricao": "Déficit maior para mulheres de baixa estatura ou pouco ativas. Alta saciedade: proteína em todas as refeições e muitos vegetais. 5 refeições.",
+    "observacoes": "Usar por tempo limitado e com reavaliação a cada 2–4 semanas. Beber 2 L de água/dia. Vegetais folhosos à vontade no almoço e no jantar.",
+    "refeicoes": [
+      {
+        "nome": "Café da manhã",
+        "horario": "07:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 52,
+            "nome": "Pão integral de forma",
+            "qtd": 25,
+            "medida": "1 fatia",
+            "subs": "1 fatia de pão de aveia ou 2 col. sopa de cuscuz"
+          },
+          {
+            "alimento_id": 488,
+            "nome": "Ovo cozido",
+            "qtd": 50,
+            "medida": "1 unidade",
+            "subs": "2 claras"
+          },
+          {
+            "alimento_id": 226,
+            "nome": "Mamão papaia",
+            "qtd": 150,
+            "medida": "1/2 unidade",
+            "subs": "1 fatia de melão"
+          },
+          {
+            "alimento_id": 471,
+            "nome": "Café",
+            "qtd": 100,
+            "medida": "1 xícara (sem açúcar)",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da manhã",
+        "horario": "10:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 239,
+            "nome": "Morango",
+            "qtd": 150,
+            "medida": "10 unidades",
+            "subs": "1 maçã pequena"
+          },
+          {
+            "alimento_id": 449,
+            "nome": "Iogurte natural desnatado",
+            "qtd": 170,
+            "medida": "1 pote",
+            "subs": ""
+          },
+          {
+            "alimento_id": 7,
+            "nome": "Aveia em flocos",
+            "qtd": 15,
+            "medida": "1 col. sopa",
+            "subs": "1 col. sopa de linhaça"
+          }
+        ]
+      },
+      {
+        "nome": "Almoço",
+        "horario": "12:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 78,
+            "nome": "Alface",
+            "qtd": 40,
+            "medida": "à vontade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 157,
+            "nome": "Tomate",
+            "qtd": 80,
+            "medida": "1/2 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 1,
+            "nome": "Arroz integral",
+            "qtd": 100,
+            "medida": "3 col. sopa cheias",
+            "subs": "1/2 batata-doce média"
+          },
+          {
+            "alimento_id": 561,
+            "nome": "Feijão carioca",
+            "qtd": 80,
+            "medida": "1/2 concha",
+            "subs": ""
+          },
+          {
+            "alimento_id": 410,
+            "nome": "Peito de frango grelhado",
+            "qtd": 100,
+            "medida": "1 filé pequeno",
+            "subs": "merluza assada (130 g)"
+          },
+          {
+            "alimento_id": 70,
+            "nome": "Abobrinha cozida",
+            "qtd": 80,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 4,
+            "medida": "1 col. chá rasa",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da tarde",
+        "horario": "16:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 222,
+            "nome": "Maçã",
+            "qtd": 130,
+            "medida": "1 unidade",
+            "subs": "1 pera ou 2 kiwis"
+          },
+          {
+            "alimento_id": 589,
+            "nome": "Castanha-do-Brasil",
+            "qtd": 8,
+            "medida": "2 unidades",
+            "subs": "10 amendoins"
+          }
+        ]
+      },
+      {
+        "nome": "Jantar",
+        "horario": "19:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 301,
+            "nome": "Merluza assada",
+            "qtd": 130,
+            "medida": "1 filé médio",
+            "subs": "frango grelhado (100 g)"
+          },
+          {
+            "alimento_id": 100,
+            "nome": "Brócolis cozido",
+            "qtd": 100,
+            "medida": "5 ramos",
+            "subs": "couve-flor ou abobrinha"
+          },
+          {
+            "alimento_id": 64,
+            "nome": "Abóbora cabotiá cozida",
+            "qtd": 100,
+            "medida": "3 pedaços",
+            "subs": "chuchu ou cenoura"
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 4,
+            "medida": "1 col. chá rasa",
+            "subs": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "titulo": "Emagrecimento masculino · ~1.700 kcal",
+    "descricao": "Déficit moderado para homens adultos ativos, com proteína alta para preservar massa magra. 5 refeições.",
+    "observacoes": "2,5 a 3 L de água/dia. Preferir temperos naturais. Evitar álcool, frituras e bebidas açucaradas.",
+    "refeicoes": [
+      {
+        "nome": "Café da manhã",
+        "horario": "07:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 53,
+            "nome": "Pão francês",
+            "qtd": 50,
+            "medida": "1 unidade",
+            "subs": "2 fatias de pão integral"
+          },
+          {
+            "alimento_id": 488,
+            "nome": "Ovo cozido",
+            "qtd": 100,
+            "medida": "2 unidades",
+            "subs": "1 ovo + 2 claras"
+          },
+          {
+            "alimento_id": 461,
+            "nome": "Queijo minas frescal",
+            "qtd": 30,
+            "medida": "1 fatia",
+            "subs": "1 col. sopa de ricota"
+          },
+          {
+            "alimento_id": 182,
+            "nome": "Banana-prata",
+            "qtd": 80,
+            "medida": "1 unidade",
+            "subs": "1/2 mamão papaia"
+          },
+          {
+            "alimento_id": 471,
+            "nome": "Café",
+            "qtd": 100,
+            "medida": "1 xícara (sem açúcar)",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da manhã",
+        "horario": "10:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 449,
+            "nome": "Iogurte natural desnatado",
+            "qtd": 170,
+            "medida": "1 pote",
+            "subs": ""
+          },
+          {
+            "alimento_id": 7,
+            "nome": "Aveia em flocos",
+            "qtd": 20,
+            "medida": "2 col. sopa",
+            "subs": "1 col. sopa de linhaça"
+          }
+        ]
+      },
+      {
+        "nome": "Almoço",
+        "horario": "12:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 78,
+            "nome": "Alface",
+            "qtd": 40,
+            "medida": "à vontade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 157,
+            "nome": "Tomate",
+            "qtd": 80,
+            "medida": "1/2 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 1,
+            "nome": "Arroz integral",
+            "qtd": 150,
+            "medida": "5 col. sopa",
+            "subs": "1 batata-doce média"
+          },
+          {
+            "alimento_id": 561,
+            "nome": "Feijão carioca",
+            "qtd": 100,
+            "medida": "1 concha pequena",
+            "subs": "lentilha ou feijão preto"
+          },
+          {
+            "alimento_id": 377,
+            "nome": "Patinho grelhado",
+            "qtd": 120,
+            "medida": "1 bife médio",
+            "subs": "peito de frango grelhado (130 g)"
+          },
+          {
+            "alimento_id": 109,
+            "nome": "Cenoura cozida",
+            "qtd": 60,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 5,
+            "medida": "1 col. chá",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da tarde",
+        "horario": "16:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 222,
+            "nome": "Maçã",
+            "qtd": 130,
+            "medida": "1 unidade",
+            "subs": "1 laranja"
+          },
+          {
+            "alimento_id": 557,
+            "nome": "Amendoim",
+            "qtd": 15,
+            "medida": "1 col. sopa",
+            "subs": "3 castanhas-do-Brasil"
+          }
+        ]
+      },
+      {
+        "nome": "Jantar",
+        "horario": "19:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 410,
+            "nome": "Peito de frango grelhado",
+            "qtd": 130,
+            "medida": "1 filé médio",
+            "subs": "merluza assada (160 g)"
+          },
+          {
+            "alimento_id": 88,
+            "nome": "Batata-doce cozida",
+            "qtd": 120,
+            "medida": "1 unidade pequena",
+            "subs": "4 col. sopa de arroz integral"
+          },
+          {
+            "alimento_id": 100,
+            "nome": "Brócolis cozido",
+            "qtd": 100,
+            "medida": "5 ramos",
+            "subs": "abobrinha ou couve-flor"
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 5,
+            "medida": "1 col. chá",
+            "subs": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "titulo": "Manutenção · ~2.000 kcal",
+    "descricao": "Alimentação equilibrada para manter o peso: arroz, feijão, proteína magra, frutas e vegetais. 5 refeições.",
+    "observacoes": "Variar as cores dos vegetais ao longo da semana. Fruta de sobremesa no almoço é bem-vinda.",
+    "refeicoes": [
+      {
+        "nome": "Café da manhã",
+        "horario": "07:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 52,
+            "nome": "Pão integral de forma",
+            "qtd": 50,
+            "medida": "2 fatias",
+            "subs": "1 pão francês"
+          },
+          {
+            "alimento_id": 488,
+            "nome": "Ovo cozido",
+            "qtd": 50,
+            "medida": "1 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 468,
+            "nome": "Requeijão cremoso",
+            "qtd": 15,
+            "medida": "1 col. sopa",
+            "subs": "1 fatia de queijo minas"
+          },
+          {
+            "alimento_id": 226,
+            "nome": "Mamão papaia",
+            "qtd": 150,
+            "medida": "1/2 unidade",
+            "subs": "1 banana"
+          },
+          {
+            "alimento_id": 471,
+            "nome": "Café",
+            "qtd": 100,
+            "medida": "1 xícara",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da manhã",
+        "horario": "10:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 448,
+            "nome": "Iogurte natural integral",
+            "qtd": 170,
+            "medida": "1 pote",
+            "subs": "iogurte desnatado"
+          },
+          {
+            "alimento_id": 7,
+            "nome": "Aveia em flocos",
+            "qtd": 30,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 507,
+            "nome": "Mel",
+            "qtd": 10,
+            "medida": "1 col. chá",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Almoço",
+        "horario": "12:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 78,
+            "nome": "Alface",
+            "qtd": 40,
+            "medida": "à vontade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 157,
+            "nome": "Tomate",
+            "qtd": 80,
+            "medida": "1/2 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 3,
+            "nome": "Arroz branco",
+            "qtd": 180,
+            "medida": "6 col. sopa",
+            "subs": "arroz integral"
+          },
+          {
+            "alimento_id": 561,
+            "nome": "Feijão carioca",
+            "qtd": 120,
+            "medida": "1 concha média",
+            "subs": ""
+          },
+          {
+            "alimento_id": 346,
+            "nome": "Contra-filé grelhado (sem gordura)",
+            "qtd": 120,
+            "medida": "1 bife médio",
+            "subs": "frango grelhado (130 g)"
+          },
+          {
+            "alimento_id": 97,
+            "nome": "Beterraba cozida",
+            "qtd": 60,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 8,
+            "medida": "2 col. chá",
+            "subs": ""
+          },
+          {
+            "alimento_id": 214,
+            "nome": "Laranja-pera",
+            "qtd": 130,
+            "medida": "1 unidade (sobremesa)",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da tarde",
+        "horario": "16:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 53,
+            "nome": "Pão francês",
+            "qtd": 50,
+            "medida": "1 unidade",
+            "subs": "2 fatias de pão integral"
+          },
+          {
+            "alimento_id": 461,
+            "nome": "Queijo minas frescal",
+            "qtd": 30,
+            "medida": "1 fatia",
+            "subs": ""
+          },
+          {
+            "alimento_id": 182,
+            "nome": "Banana-prata",
+            "qtd": 120,
+            "medida": "1 unidade grande",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Jantar",
+        "horario": "19:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 301,
+            "nome": "Merluza assada",
+            "qtd": 140,
+            "medida": "1 filé médio",
+            "subs": "frango ou omelete de 2 ovos"
+          },
+          {
+            "alimento_id": 91,
+            "nome": "Batata inglesa cozida",
+            "qtd": 150,
+            "medida": "1 unidade média",
+            "subs": "mandioca (100 g)"
+          },
+          {
+            "alimento_id": 116,
+            "nome": "Couve refogada",
+            "qtd": 60,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 109,
+            "nome": "Cenoura cozida",
+            "qtd": 60,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 8,
+            "medida": "2 col. chá",
+            "subs": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "titulo": "Hipertrofia · ~2.800 kcal",
+    "descricao": "Superávit leve com ~1,8–2 g de proteína/kg e carboidrato distribuído em torno do treino. 6 refeições.",
+    "observacoes": "Ajustar os horários do pré e pós-treino ao horário de treino do paciente. 3 L de água/dia.",
+    "refeicoes": [
+      {
+        "nome": "Café da manhã",
+        "horario": "07:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 53,
+            "nome": "Pão francês",
+            "qtd": 100,
+            "medida": "2 unidades",
+            "subs": "4 fatias de pão integral"
+          },
+          {
+            "alimento_id": 488,
+            "nome": "Ovo cozido",
+            "qtd": 150,
+            "medida": "3 unidades",
+            "subs": ""
+          },
+          {
+            "alimento_id": 463,
+            "nome": "Queijo muçarela",
+            "qtd": 30,
+            "medida": "2 fatias",
+            "subs": "2 fatias de queijo minas"
+          },
+          {
+            "alimento_id": 182,
+            "nome": "Banana-prata",
+            "qtd": 120,
+            "medida": "1 unidade grande",
+            "subs": ""
+          },
+          {
+            "alimento_id": 471,
+            "nome": "Café",
+            "qtd": 100,
+            "medida": "1 xícara",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da manhã",
+        "horario": "10:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 448,
+            "nome": "Iogurte natural integral",
+            "qtd": 170,
+            "medida": "1 pote",
+            "subs": ""
+          },
+          {
+            "alimento_id": 7,
+            "nome": "Aveia em flocos",
+            "qtd": 30,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 507,
+            "nome": "Mel",
+            "qtd": 10,
+            "medida": "1 col. chá",
+            "subs": ""
+          },
+          {
+            "alimento_id": 557,
+            "nome": "Amendoim",
+            "qtd": 20,
+            "medida": "1 col. sopa cheia",
+            "subs": "pasta de amendoim (1 col. sopa)"
+          }
+        ]
+      },
+      {
+        "nome": "Almoço",
+        "horario": "12:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 78,
+            "nome": "Alface",
+            "qtd": 40,
+            "medida": "à vontade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 157,
+            "nome": "Tomate",
+            "qtd": 80,
+            "medida": "1/2 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 3,
+            "nome": "Arroz branco",
+            "qtd": 200,
+            "medida": "7 col. sopa",
+            "subs": "macarrão (220 g cozido)"
+          },
+          {
+            "alimento_id": 561,
+            "nome": "Feijão carioca",
+            "qtd": 150,
+            "medida": "1 concha grande",
+            "subs": ""
+          },
+          {
+            "alimento_id": 377,
+            "nome": "Patinho grelhado",
+            "qtd": 150,
+            "medida": "1 bife grande",
+            "subs": "frango grelhado (170 g)"
+          },
+          {
+            "alimento_id": 109,
+            "nome": "Cenoura cozida",
+            "qtd": 60,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 10,
+            "medida": "1 col. sopa",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Pré-treino",
+        "horario": "15:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 179,
+            "nome": "Banana-nanica",
+            "qtd": 120,
+            "medida": "1 unidade grande",
+            "subs": "2 fatias de pão com mel"
+          },
+          {
+            "alimento_id": 7,
+            "nome": "Aveia em flocos",
+            "qtd": 30,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 507,
+            "nome": "Mel",
+            "qtd": 10,
+            "medida": "1 col. chá",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Pós-treino",
+        "horario": "18:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 448,
+            "nome": "Iogurte natural integral",
+            "qtd": 170,
+            "medida": "1 pote",
+            "subs": "whey protein (30 g) com leite"
+          },
+          {
+            "alimento_id": 182,
+            "nome": "Banana-prata",
+            "qtd": 80,
+            "medida": "1 unidade",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Jantar",
+        "horario": "20:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 410,
+            "nome": "Peito de frango grelhado",
+            "qtd": 160,
+            "medida": "1 filé grande",
+            "subs": "patinho grelhado (150 g)"
+          },
+          {
+            "alimento_id": 88,
+            "nome": "Batata-doce cozida",
+            "qtd": 200,
+            "medida": "1 unidade grande",
+            "subs": "arroz (5 col. sopa)"
+          },
+          {
+            "alimento_id": 100,
+            "nome": "Brócolis cozido",
+            "qtd": 100,
+            "medida": "5 ramos",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 10,
+            "medida": "1 col. sopa",
+            "subs": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "titulo": "Low carb moderado · ~1.500 kcal",
+    "descricao": "Carboidratos reduzidos (~25% do VET), sem cortar frutas e leguminosas. Para quem responde bem à redução de carboidratos. 4 refeições.",
+    "observacoes": "Sem pães e massas refinadas. Atenção à hidratação e às fibras (vegetais em todas as refeições principais).",
+    "refeicoes": [
+      {
+        "nome": "Café da manhã",
+        "horario": "07:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 488,
+            "nome": "Ovo cozido",
+            "qtd": 150,
+            "medida": "3 unidades (mexidos)",
+            "subs": "2 ovos + 1 fatia de queijo minas"
+          },
+          {
+            "alimento_id": 461,
+            "nome": "Queijo minas frescal",
+            "qtd": 30,
+            "medida": "1 fatia",
+            "subs": ""
+          },
+          {
+            "alimento_id": 239,
+            "nome": "Morango",
+            "qtd": 100,
+            "medida": "7 unidades",
+            "subs": "1/2 mamão papaia"
+          },
+          {
+            "alimento_id": 471,
+            "nome": "Café",
+            "qtd": 100,
+            "medida": "1 xícara",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Almoço",
+        "horario": "12:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 78,
+            "nome": "Alface",
+            "qtd": 50,
+            "medida": "à vontade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 157,
+            "nome": "Tomate",
+            "qtd": 100,
+            "medida": "1 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 142,
+            "nome": "Pepino",
+            "qtd": 80,
+            "medida": "1/2 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 577,
+            "nome": "Lentilha cozida",
+            "qtd": 80,
+            "medida": "3 col. sopa",
+            "subs": "feijão (1/2 concha)"
+          },
+          {
+            "alimento_id": 346,
+            "nome": "Contra-filé grelhado (sem gordura)",
+            "qtd": 140,
+            "medida": "1 bife médio",
+            "subs": "salmão grelhado (120 g)"
+          },
+          {
+            "alimento_id": 70,
+            "nome": "Abobrinha cozida",
+            "qtd": 100,
+            "medida": "4 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 10,
+            "medida": "1 col. sopa",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da tarde",
+        "horario": "16:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 448,
+            "nome": "Iogurte natural integral",
+            "qtd": 170,
+            "medida": "1 pote",
+            "subs": ""
+          },
+          {
+            "alimento_id": 597,
+            "nome": "Nozes",
+            "qtd": 20,
+            "medida": "4 unidades",
+            "subs": "10 amêndoas"
+          },
+          {
+            "alimento_id": 594,
+            "nome": "Linhaça",
+            "qtd": 10,
+            "medida": "1 col. sopa",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Jantar",
+        "horario": "19:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 410,
+            "nome": "Peito de frango grelhado",
+            "qtd": 140,
+            "medida": "1 filé médio",
+            "subs": "omelete de 2 ovos com legumes"
+          },
+          {
+            "alimento_id": 118,
+            "nome": "Couve-flor cozida",
+            "qtd": 100,
+            "medida": "4 ramos",
+            "subs": "brócolis"
+          },
+          {
+            "alimento_id": 64,
+            "nome": "Abóbora cabotiá cozida",
+            "qtd": 100,
+            "medida": "3 pedaços",
+            "subs": ""
+          },
+          {
+            "alimento_id": 163,
+            "nome": "Abacate",
+            "qtd": 70,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 5,
+            "medida": "1 col. chá",
+            "subs": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "titulo": "Controle glicêmico · ~1.600 kcal",
+    "descricao": "Para diabetes tipo 2 e resistência à insulina: carboidratos integrais e de baixo índice glicêmico, sempre acompanhados de proteína e fibra. 6 refeições.",
+    "observacoes": "Não pular refeições. Frutas inteiras (não sucos), de preferência com casca e junto de uma proteína ou gordura boa. Monitorar glicemia conforme orientação médica.",
+    "refeicoes": [
+      {
+        "nome": "Café da manhã",
+        "horario": "07:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 48,
+            "nome": "Pão de aveia",
+            "qtd": 50,
+            "medida": "2 fatias",
+            "subs": "2 fatias de pão integral"
+          },
+          {
+            "alimento_id": 488,
+            "nome": "Ovo cozido",
+            "qtd": 50,
+            "medida": "1 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 461,
+            "nome": "Queijo minas frescal",
+            "qtd": 30,
+            "medida": "1 fatia",
+            "subs": ""
+          },
+          {
+            "alimento_id": 471,
+            "nome": "Café",
+            "qtd": 100,
+            "medida": "1 xícara (sem açúcar)",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da manhã",
+        "horario": "10:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 222,
+            "nome": "Maçã",
+            "qtd": 130,
+            "medida": "1 unidade com casca",
+            "subs": "1 pera"
+          },
+          {
+            "alimento_id": 589,
+            "nome": "Castanha-do-Brasil",
+            "qtd": 4,
+            "medida": "1 unidade",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Almoço",
+        "horario": "12:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 78,
+            "nome": "Alface",
+            "qtd": 50,
+            "medida": "à vontade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 157,
+            "nome": "Tomate",
+            "qtd": 80,
+            "medida": "1/2 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 1,
+            "nome": "Arroz integral",
+            "qtd": 100,
+            "medida": "3 col. sopa",
+            "subs": "1/2 batata-doce média"
+          },
+          {
+            "alimento_id": 577,
+            "nome": "Lentilha cozida",
+            "qtd": 100,
+            "medida": "4 col. sopa",
+            "subs": "feijão (1 concha pequena)"
+          },
+          {
+            "alimento_id": 410,
+            "nome": "Peito de frango grelhado",
+            "qtd": 120,
+            "medida": "1 filé médio",
+            "subs": "peixe assado (150 g)"
+          },
+          {
+            "alimento_id": 100,
+            "nome": "Brócolis cozido",
+            "qtd": 80,
+            "medida": "4 ramos",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 5,
+            "medida": "1 col. chá",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da tarde",
+        "horario": "16:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 449,
+            "nome": "Iogurte natural desnatado",
+            "qtd": 170,
+            "medida": "1 pote",
+            "subs": ""
+          },
+          {
+            "alimento_id": 7,
+            "nome": "Aveia em flocos",
+            "qtd": 20,
+            "medida": "2 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 594,
+            "nome": "Linhaça",
+            "qtd": 10,
+            "medida": "1 col. sopa",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Jantar",
+        "horario": "19:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 318,
+            "nome": "Sardinha assada",
+            "qtd": 100,
+            "medida": "2 unidades pequenas",
+            "subs": "frango grelhado (110 g)"
+          },
+          {
+            "alimento_id": 129,
+            "nome": "Mandioca cozida",
+            "qtd": 80,
+            "medida": "1 pedaço pequeno",
+            "subs": "batata-doce (100 g)"
+          },
+          {
+            "alimento_id": 116,
+            "nome": "Couve refogada",
+            "qtd": 60,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 109,
+            "nome": "Cenoura cozida",
+            "qtd": 60,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 5,
+            "medida": "1 col. chá",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Ceia",
+        "horario": "22:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 449,
+            "nome": "Iogurte natural desnatado",
+            "qtd": 120,
+            "medida": "1/2 pote",
+            "subs": "1 fatia de queijo minas"
+          },
+          {
+            "alimento_id": 597,
+            "nome": "Nozes",
+            "qtd": 10,
+            "medida": "2 unidades",
+            "subs": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "titulo": "Hipertensão (DASH, baixo sódio) · ~1.800 kcal",
+    "descricao": "Padrão DASH: rico em frutas, vegetais, leguminosas, laticínios magros e oleaginosas; pobre em sódio e ultraprocessados. 5 refeições.",
+    "observacoes": "Sal: no máximo 1 colher de chá rasa por dia, no preparo. Temperar com alho, cebola, limão e ervas. Evitar embutidos, enlatados, temperos prontos e queijos amarelos.",
+    "refeicoes": [
+      {
+        "nome": "Café da manhã",
+        "horario": "07:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 7,
+            "nome": "Aveia em flocos",
+            "qtd": 40,
+            "medida": "4 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 449,
+            "nome": "Iogurte natural desnatado",
+            "qtd": 170,
+            "medida": "1 pote",
+            "subs": ""
+          },
+          {
+            "alimento_id": 182,
+            "nome": "Banana-prata",
+            "qtd": 80,
+            "medida": "1 unidade",
+            "subs": "1 fatia de mamão"
+          },
+          {
+            "alimento_id": 594,
+            "nome": "Linhaça",
+            "qtd": 10,
+            "medida": "1 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 471,
+            "nome": "Café",
+            "qtd": 100,
+            "medida": "1 xícara",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da manhã",
+        "horario": "10:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 214,
+            "nome": "Laranja-pera",
+            "qtd": 180,
+            "medida": "1 unidade grande",
+            "subs": "1 maçã"
+          },
+          {
+            "alimento_id": 597,
+            "nome": "Nozes",
+            "qtd": 15,
+            "medida": "3 unidades",
+            "subs": "2 castanhas-do-Brasil"
+          }
+        ]
+      },
+      {
+        "nome": "Almoço",
+        "horario": "12:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 78,
+            "nome": "Alface",
+            "qtd": 50,
+            "medida": "à vontade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 157,
+            "nome": "Tomate",
+            "qtd": 100,
+            "medida": "1 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 1,
+            "nome": "Arroz integral",
+            "qtd": 150,
+            "medida": "5 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 567,
+            "nome": "Feijão preto",
+            "qtd": 120,
+            "medida": "1 concha média",
+            "subs": "lentilha"
+          },
+          {
+            "alimento_id": 410,
+            "nome": "Peito de frango grelhado",
+            "qtd": 120,
+            "medida": "1 filé médio",
+            "subs": "peixe assado (150 g)"
+          },
+          {
+            "alimento_id": 120,
+            "nome": "Espinafre refogado",
+            "qtd": 60,
+            "medida": "3 col. sopa",
+            "subs": "couve refogada"
+          },
+          {
+            "alimento_id": 97,
+            "nome": "Beterraba cozida",
+            "qtd": 60,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 8,
+            "medida": "2 col. chá",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da tarde",
+        "horario": "16:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 235,
+            "nome": "Melancia",
+            "qtd": 200,
+            "medida": "1 fatia grande",
+            "subs": "1 banana"
+          },
+          {
+            "alimento_id": 449,
+            "nome": "Iogurte natural desnatado",
+            "qtd": 170,
+            "medida": "1 pote",
+            "subs": "200 ml de bebida de soja"
+          }
+        ]
+      },
+      {
+        "nome": "Jantar",
+        "horario": "19:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 317,
+            "nome": "Salmão grelhado",
+            "qtd": 100,
+            "medida": "1 posta pequena",
+            "subs": "sardinha assada (120 g)"
+          },
+          {
+            "alimento_id": 88,
+            "nome": "Batata-doce cozida",
+            "qtd": 200,
+            "medida": "1 unidade grande",
+            "subs": ""
+          },
+          {
+            "alimento_id": 100,
+            "nome": "Brócolis cozido",
+            "qtd": 100,
+            "medida": "5 ramos",
+            "subs": ""
+          },
+          {
+            "alimento_id": 109,
+            "nome": "Cenoura cozida",
+            "qtd": 60,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 8,
+            "medida": "2 col. chá",
+            "subs": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "titulo": "Sem lactose · ~1.600 kcal",
+    "descricao": "Para intolerância à lactose: sem leite, iogurte e queijos comuns. Cálcio vem de bebida de soja, vegetais verde-escuros, sardinha, gergelim e tofu. 5 refeições.",
+    "observacoes": "Ler rótulos: lactose aparece como soro de leite, leite em pó e caseína. Bebidas vegetais devem ser fortificadas com cálcio. Produtos \"zero lactose\" também podem ser usados.",
+    "refeicoes": [
+      {
+        "nome": "Café da manhã",
+        "horario": "07:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 52,
+            "nome": "Pão integral de forma",
+            "qtd": 50,
+            "medida": "2 fatias",
+            "subs": ""
+          },
+          {
+            "alimento_id": 488,
+            "nome": "Ovo cozido",
+            "qtd": 100,
+            "medida": "2 unidades",
+            "subs": ""
+          },
+          {
+            "alimento_id": 163,
+            "nome": "Abacate",
+            "qtd": 40,
+            "medida": "2 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 226,
+            "nome": "Mamão papaia",
+            "qtd": 150,
+            "medida": "1/2 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 471,
+            "nome": "Café",
+            "qtd": 100,
+            "medida": "1 xícara (sem leite)",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da manhã",
+        "horario": "10:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 582,
+            "nome": "Bebida de soja (extrato natural)",
+            "qtd": 200,
+            "medida": "1 copo (200 ml)",
+            "subs": "iogurte zero lactose"
+          },
+          {
+            "alimento_id": 182,
+            "nome": "Banana-prata",
+            "qtd": 80,
+            "medida": "1 unidade",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Almoço",
+        "horario": "12:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 115,
+            "nome": "Couve crua",
+            "qtd": 40,
+            "medida": "2 folhas picadas",
+            "subs": ""
+          },
+          {
+            "alimento_id": 157,
+            "nome": "Tomate",
+            "qtd": 80,
+            "medida": "1/2 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 1,
+            "nome": "Arroz integral",
+            "qtd": 120,
+            "medida": "4 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 561,
+            "nome": "Feijão carioca",
+            "qtd": 100,
+            "medida": "1 concha pequena",
+            "subs": ""
+          },
+          {
+            "alimento_id": 410,
+            "nome": "Peito de frango grelhado",
+            "qtd": 120,
+            "medida": "1 filé médio",
+            "subs": "patinho grelhado (110 g)"
+          },
+          {
+            "alimento_id": 120,
+            "nome": "Espinafre refogado",
+            "qtd": 60,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 593,
+            "nome": "Gergelim",
+            "qtd": 5,
+            "medida": "1 col. chá (sobre a salada)",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 8,
+            "medida": "2 col. chá",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da tarde",
+        "horario": "16:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 222,
+            "nome": "Maçã",
+            "qtd": 130,
+            "medida": "1 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 587,
+            "nome": "Amêndoas",
+            "qtd": 15,
+            "medida": "10 unidades",
+            "subs": "3 castanhas-do-Brasil"
+          }
+        ]
+      },
+      {
+        "nome": "Jantar",
+        "horario": "19:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 318,
+            "nome": "Sardinha assada",
+            "qtd": 120,
+            "medida": "2 unidades médias",
+            "subs": "tofu grelhado (150 g)"
+          },
+          {
+            "alimento_id": 88,
+            "nome": "Batata-doce cozida",
+            "qtd": 150,
+            "medida": "1 unidade média",
+            "subs": ""
+          },
+          {
+            "alimento_id": 100,
+            "nome": "Brócolis cozido",
+            "qtd": 100,
+            "medida": "5 ramos",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 5,
+            "medida": "1 col. chá",
+            "subs": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "titulo": "Sem glúten · ~1.700 kcal",
+    "descricao": "Para doença celíaca ou sensibilidade ao glúten: sem trigo, centeio, cevada e aveia comum. Base de arroz, mandioca, milho, batatas e tubérculos. 5 refeições.",
+    "observacoes": "Cuidado com contaminação cruzada (torradeira, tábuas, óleo de fritura). Aveia só se for certificada sem glúten. Ler rótulos: \"contém glúten\".",
+    "refeicoes": [
+      {
+        "nome": "Café da manhã",
+        "horario": "07:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 533,
+            "nome": "Cuscuz de milho",
+            "qtd": 120,
+            "medida": "1 fatia média",
+            "subs": "tapioca (2 col. sopa de goma)"
+          },
+          {
+            "alimento_id": 488,
+            "nome": "Ovo cozido",
+            "qtd": 100,
+            "medida": "2 unidades",
+            "subs": ""
+          },
+          {
+            "alimento_id": 225,
+            "nome": "Mamão formosa",
+            "qtd": 150,
+            "medida": "1 fatia",
+            "subs": "1 banana"
+          },
+          {
+            "alimento_id": 471,
+            "nome": "Café",
+            "qtd": 100,
+            "medida": "1 xícara",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da manhã",
+        "horario": "10:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 448,
+            "nome": "Iogurte natural integral",
+            "qtd": 170,
+            "medida": "1 pote",
+            "subs": ""
+          },
+          {
+            "alimento_id": 239,
+            "nome": "Morango",
+            "qtd": 100,
+            "medida": "7 unidades",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Almoço",
+        "horario": "12:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 78,
+            "nome": "Alface",
+            "qtd": 40,
+            "medida": "à vontade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 157,
+            "nome": "Tomate",
+            "qtd": 80,
+            "medida": "1/2 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 3,
+            "nome": "Arroz branco",
+            "qtd": 150,
+            "medida": "5 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 567,
+            "nome": "Feijão preto",
+            "qtd": 100,
+            "medida": "1 concha pequena",
+            "subs": ""
+          },
+          {
+            "alimento_id": 398,
+            "nome": "Coxa de frango sem pele, cozida",
+            "qtd": 120,
+            "medida": "2 coxas sem pele",
+            "subs": "patinho grelhado (110 g)"
+          },
+          {
+            "alimento_id": 64,
+            "nome": "Abóbora cabotiá cozida",
+            "qtd": 100,
+            "medida": "3 pedaços",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 8,
+            "medida": "2 col. chá",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da tarde",
+        "horario": "16:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 182,
+            "nome": "Banana-prata",
+            "qtd": 80,
+            "medida": "1 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 557,
+            "nome": "Amendoim",
+            "qtd": 15,
+            "medida": "1 col. sopa",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Jantar",
+        "horario": "19:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 301,
+            "nome": "Merluza assada",
+            "qtd": 140,
+            "medida": "1 filé médio",
+            "subs": "frango grelhado (120 g)"
+          },
+          {
+            "alimento_id": 129,
+            "nome": "Mandioca cozida",
+            "qtd": 100,
+            "medida": "1 pedaço médio",
+            "subs": "batata-baroa (150 g)"
+          },
+          {
+            "alimento_id": 116,
+            "nome": "Couve refogada",
+            "qtd": 60,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 109,
+            "nome": "Cenoura cozida",
+            "qtd": 60,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 8,
+            "medida": "2 col. chá",
+            "subs": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "titulo": "Vegano · ~1.800 kcal",
+    "descricao": "Sem nenhum alimento de origem animal. Proteína de leguminosas, tofu e oleaginosas, combinando cereais e leguminosas nas refeições principais. 5 refeições.",
+    "observacoes": "Suplementar vitamina B12 (obrigatório em dietas veganas). Consumir fonte de vitamina C junto das leguminosas para melhorar a absorção de ferro. Bebida vegetal fortificada com cálcio.",
+    "refeicoes": [
+      {
+        "nome": "Café da manhã",
+        "horario": "07:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 7,
+            "nome": "Aveia em flocos",
+            "qtd": 40,
+            "medida": "4 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 582,
+            "nome": "Bebida de soja (extrato natural)",
+            "qtd": 200,
+            "medida": "1 copo (200 ml)",
+            "subs": ""
+          },
+          {
+            "alimento_id": 182,
+            "nome": "Banana-prata",
+            "qtd": 80,
+            "medida": "1 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 594,
+            "nome": "Linhaça",
+            "qtd": 10,
+            "medida": "1 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 471,
+            "nome": "Café",
+            "qtd": 100,
+            "medida": "1 xícara",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da manhã",
+        "horario": "10:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 214,
+            "nome": "Laranja-pera",
+            "qtd": 180,
+            "medida": "1 unidade grande",
+            "subs": ""
+          },
+          {
+            "alimento_id": 557,
+            "nome": "Amendoim",
+            "qtd": 20,
+            "medida": "1 col. sopa cheia",
+            "subs": "2 castanhas-do-Brasil"
+          }
+        ]
+      },
+      {
+        "nome": "Almoço",
+        "horario": "12:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 78,
+            "nome": "Alface",
+            "qtd": 40,
+            "medida": "à vontade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 157,
+            "nome": "Tomate",
+            "qtd": 80,
+            "medida": "1/2 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 1,
+            "nome": "Arroz integral",
+            "qtd": 150,
+            "medida": "5 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 567,
+            "nome": "Feijão preto",
+            "qtd": 150,
+            "medida": "1 concha grande",
+            "subs": "lentilha ou grão-de-bico"
+          },
+          {
+            "alimento_id": 584,
+            "nome": "Tofu",
+            "qtd": 200,
+            "medida": "1 bloco médio grelhado",
+            "subs": "grão-de-bico (6 col. sopa)"
+          },
+          {
+            "alimento_id": 120,
+            "nome": "Espinafre refogado",
+            "qtd": 60,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 8,
+            "medida": "2 col. chá",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da tarde",
+        "horario": "16:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 52,
+            "nome": "Pão integral de forma",
+            "qtd": 50,
+            "medida": "2 fatias",
+            "subs": ""
+          },
+          {
+            "alimento_id": 163,
+            "nome": "Abacate",
+            "qtd": 50,
+            "medida": "2 col. sopa (amassado)",
+            "subs": "pasta de amendoim (1 col. sopa)"
+          },
+          {
+            "alimento_id": 157,
+            "nome": "Tomate",
+            "qtd": 50,
+            "medida": "4 rodelas",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Jantar",
+        "horario": "19:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 575,
+            "nome": "Grão-de-bico (peso cru)",
+            "qtd": 75,
+            "medida": "8 col. sopa (cozido)",
+            "subs": "lentilha (1 concha grande)"
+          },
+          {
+            "alimento_id": 88,
+            "nome": "Batata-doce cozida",
+            "qtd": 150,
+            "medida": "1 unidade média",
+            "subs": ""
+          },
+          {
+            "alimento_id": 100,
+            "nome": "Brócolis cozido",
+            "qtd": 100,
+            "medida": "5 ramos",
+            "subs": ""
+          },
+          {
+            "alimento_id": 593,
+            "nome": "Gergelim",
+            "qtd": 5,
+            "medida": "1 col. chá",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 8,
+            "medida": "2 col. chá",
+            "subs": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "titulo": "Gestante (2º–3º trimestre) · ~2.200 kcal",
+    "descricao": "Aporte extra de energia, proteína, cálcio, ferro e folato. Refeições menores e mais frequentes para reduzir náusea e azia. 6 refeições.",
+    "observacoes": "Evitar carnes e ovos malpassados, peixes crus, queijos não pasteurizados e álcool. Higienizar bem frutas e verduras. Suplementação conforme prescrição médica (ácido fólico, ferro).",
+    "refeicoes": [
+      {
+        "nome": "Café da manhã",
+        "horario": "07:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 52,
+            "nome": "Pão integral de forma",
+            "qtd": 50,
+            "medida": "2 fatias",
+            "subs": ""
+          },
+          {
+            "alimento_id": 488,
+            "nome": "Ovo cozido",
+            "qtd": 50,
+            "medida": "1 unidade (bem cozido)",
+            "subs": ""
+          },
+          {
+            "alimento_id": 461,
+            "nome": "Queijo minas frescal",
+            "qtd": 30,
+            "medida": "1 fatia",
+            "subs": ""
+          },
+          {
+            "alimento_id": 226,
+            "nome": "Mamão papaia",
+            "qtd": 150,
+            "medida": "1/2 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 448,
+            "nome": "Iogurte natural integral",
+            "qtd": 170,
+            "medida": "1 pote",
+            "subs": "1 copo de leite"
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da manhã",
+        "horario": "10:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 182,
+            "nome": "Banana-prata",
+            "qtd": 80,
+            "medida": "1 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 7,
+            "nome": "Aveia em flocos",
+            "qtd": 20,
+            "medida": "2 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 589,
+            "nome": "Castanha-do-Brasil",
+            "qtd": 8,
+            "medida": "2 unidades",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Almoço",
+        "horario": "12:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 78,
+            "nome": "Alface",
+            "qtd": 40,
+            "medida": "à vontade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 157,
+            "nome": "Tomate",
+            "qtd": 80,
+            "medida": "1/2 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 3,
+            "nome": "Arroz branco",
+            "qtd": 150,
+            "medida": "5 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 567,
+            "nome": "Feijão preto",
+            "qtd": 120,
+            "medida": "1 concha média",
+            "subs": ""
+          },
+          {
+            "alimento_id": 377,
+            "nome": "Patinho grelhado",
+            "qtd": 120,
+            "medida": "1 bife médio (bem passado)",
+            "subs": "frango (130 g)"
+          },
+          {
+            "alimento_id": 116,
+            "nome": "Couve refogada",
+            "qtd": 60,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 8,
+            "medida": "2 col. chá",
+            "subs": ""
+          },
+          {
+            "alimento_id": 214,
+            "nome": "Laranja-pera",
+            "qtd": 130,
+            "medida": "1 unidade (sobremesa)",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da tarde",
+        "horario": "16:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 53,
+            "nome": "Pão francês",
+            "qtd": 50,
+            "medida": "1 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 468,
+            "nome": "Requeijão cremoso",
+            "qtd": 15,
+            "medida": "1 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 222,
+            "nome": "Maçã",
+            "qtd": 130,
+            "medida": "1 unidade",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Jantar",
+        "horario": "19:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 410,
+            "nome": "Peito de frango grelhado",
+            "qtd": 120,
+            "medida": "1 filé médio",
+            "subs": "peixe assado (150 g)"
+          },
+          {
+            "alimento_id": 91,
+            "nome": "Batata inglesa cozida",
+            "qtd": 150,
+            "medida": "1 unidade média",
+            "subs": ""
+          },
+          {
+            "alimento_id": 109,
+            "nome": "Cenoura cozida",
+            "qtd": 60,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 100,
+            "nome": "Brócolis cozido",
+            "qtd": 80,
+            "medida": "4 ramos",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 8,
+            "medida": "2 col. chá",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Ceia",
+        "horario": "22:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 448,
+            "nome": "Iogurte natural integral",
+            "qtd": 170,
+            "medida": "1 pote",
+            "subs": "1 copo de leite morno"
+          },
+          {
+            "alimento_id": 239,
+            "nome": "Morango",
+            "qtd": 100,
+            "medida": "7 unidades",
+            "subs": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "titulo": "Idoso · ~1.700 kcal",
+    "descricao": "Para idosos: proteína distribuída nas refeições para preservar massa muscular, cálcio e vitamina D, texturas macias e fáceis de mastigar. 6 refeições.",
+    "observacoes": "Oferecer água ao longo do dia mesmo sem sede (a sede diminui com a idade). Carnes podem ser desfiadas ou moídas. Ajustar consistência à mastigação e deglutição.",
+    "refeicoes": [
+      {
+        "nome": "Café da manhã",
+        "horario": "07:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 53,
+            "nome": "Pão francês",
+            "qtd": 50,
+            "medida": "1 unidade (sem casca dura se preciso)",
+            "subs": ""
+          },
+          {
+            "alimento_id": 488,
+            "nome": "Ovo cozido",
+            "qtd": 50,
+            "medida": "1 unidade (mexido)",
+            "subs": ""
+          },
+          {
+            "alimento_id": 468,
+            "nome": "Requeijão cremoso",
+            "qtd": 15,
+            "medida": "1 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 178,
+            "nome": "Banana-maçã",
+            "qtd": 80,
+            "medida": "1 unidade",
+            "subs": "mamão"
+          },
+          {
+            "alimento_id": 448,
+            "nome": "Iogurte natural integral",
+            "qtd": 170,
+            "medida": "1 pote",
+            "subs": "1 copo de leite"
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da manhã",
+        "horario": "10:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 226,
+            "nome": "Mamão papaia",
+            "qtd": 150,
+            "medida": "1/2 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 7,
+            "nome": "Aveia em flocos",
+            "qtd": 15,
+            "medida": "1 col. sopa",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Almoço",
+        "horario": "12:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 3,
+            "nome": "Arroz branco",
+            "qtd": 120,
+            "medida": "4 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 561,
+            "nome": "Feijão carioca",
+            "qtd": 100,
+            "medida": "1 concha pequena (caldo grosso)",
+            "subs": ""
+          },
+          {
+            "alimento_id": 371,
+            "nome": "Músculo cozido",
+            "qtd": 100,
+            "medida": "desfiado (1 porção média)",
+            "subs": "frango desfiado (110 g)"
+          },
+          {
+            "alimento_id": 64,
+            "nome": "Abóbora cabotiá cozida",
+            "qtd": 100,
+            "medida": "3 pedaços (purê)",
+            "subs": ""
+          },
+          {
+            "alimento_id": 112,
+            "nome": "Chuchu cozido",
+            "qtd": 80,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 8,
+            "medida": "2 col. chá",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da tarde",
+        "horario": "15:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 449,
+            "nome": "Iogurte natural desnatado",
+            "qtd": 170,
+            "medida": "1 pote",
+            "subs": ""
+          },
+          {
+            "alimento_id": 182,
+            "nome": "Banana-prata",
+            "qtd": 80,
+            "medida": "1 unidade amassada",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Jantar",
+        "horario": "19:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 408,
+            "nome": "Frango desfiado (peito cozido)",
+            "qtd": 100,
+            "medida": "desfiado (1 porção média)",
+            "subs": "peixe assado em lascas (130 g)"
+          },
+          {
+            "alimento_id": 86,
+            "nome": "Batata-baroa cozida",
+            "qtd": 120,
+            "medida": "1 unidade (purê)",
+            "subs": "batata inglesa"
+          },
+          {
+            "alimento_id": 109,
+            "nome": "Cenoura cozida",
+            "qtd": 60,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 118,
+            "nome": "Couve-flor cozida",
+            "qtd": 80,
+            "medida": "3 ramos",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 8,
+            "medida": "2 col. chá",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Ceia",
+        "horario": "21:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 461,
+            "nome": "Queijo minas frescal",
+            "qtd": 30,
+            "medida": "1 fatia",
+            "subs": ""
+          },
+          {
+            "alimento_id": 63,
+            "nome": "Torrada",
+            "qtd": 15,
+            "medida": "2 unidades",
+            "subs": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "titulo": "Esteatose hepática / dislipidemia · ~1.700 kcal",
+    "descricao": "Padrão mediterrâneo: azeite, peixes, leguminosas, oleaginosas e fibras; poucos açúcares, frituras e gordura saturada. 5 refeições.",
+    "observacoes": "Zero álcool. Evitar açúcar, mel, sucos e refrigerantes (frutose piora a esteatose). Peixe 2–3x/semana. Atividade física regular faz parte do tratamento.",
+    "refeicoes": [
+      {
+        "nome": "Café da manhã",
+        "horario": "07:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 7,
+            "nome": "Aveia em flocos",
+            "qtd": 30,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 449,
+            "nome": "Iogurte natural desnatado",
+            "qtd": 170,
+            "medida": "1 pote",
+            "subs": ""
+          },
+          {
+            "alimento_id": 239,
+            "nome": "Morango",
+            "qtd": 100,
+            "medida": "7 unidades",
+            "subs": ""
+          },
+          {
+            "alimento_id": 597,
+            "nome": "Nozes",
+            "qtd": 10,
+            "medida": "2 unidades",
+            "subs": ""
+          },
+          {
+            "alimento_id": 471,
+            "nome": "Café",
+            "qtd": 100,
+            "medida": "1 xícara",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da manhã",
+        "horario": "10:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 222,
+            "nome": "Maçã",
+            "qtd": 130,
+            "medida": "1 unidade com casca",
+            "subs": ""
+          },
+          {
+            "alimento_id": 589,
+            "nome": "Castanha-do-Brasil",
+            "qtd": 8,
+            "medida": "2 unidades",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Almoço",
+        "horario": "12:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 78,
+            "nome": "Alface",
+            "qtd": 50,
+            "medida": "à vontade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 157,
+            "nome": "Tomate",
+            "qtd": 100,
+            "medida": "1 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 142,
+            "nome": "Pepino",
+            "qtd": 60,
+            "medida": "1/2 unidade",
+            "subs": ""
+          },
+          {
+            "alimento_id": 1,
+            "nome": "Arroz integral",
+            "qtd": 120,
+            "medida": "4 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 577,
+            "nome": "Lentilha cozida",
+            "qtd": 100,
+            "medida": "4 col. sopa",
+            "subs": "feijão (1 concha pequena)"
+          },
+          {
+            "alimento_id": 410,
+            "nome": "Peito de frango grelhado",
+            "qtd": 120,
+            "medida": "1 filé médio",
+            "subs": "sardinha assada (120 g)"
+          },
+          {
+            "alimento_id": 100,
+            "nome": "Brócolis cozido",
+            "qtd": 80,
+            "medida": "4 ramos",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 10,
+            "medida": "1 col. sopa",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Lanche da tarde",
+        "horario": "16:00",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 52,
+            "nome": "Pão integral de forma",
+            "qtd": 50,
+            "medida": "2 fatias",
+            "subs": ""
+          },
+          {
+            "alimento_id": 163,
+            "nome": "Abacate",
+            "qtd": 40,
+            "medida": "2 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 157,
+            "nome": "Tomate",
+            "qtd": 50,
+            "medida": "4 rodelas",
+            "subs": ""
+          }
+        ]
+      },
+      {
+        "nome": "Jantar",
+        "horario": "19:30",
+        "obs": "",
+        "itens": [
+          {
+            "alimento_id": 317,
+            "nome": "Salmão grelhado",
+            "qtd": 110,
+            "medida": "1 posta pequena",
+            "subs": "merluza assada (150 g)"
+          },
+          {
+            "alimento_id": 88,
+            "nome": "Batata-doce cozida",
+            "qtd": 130,
+            "medida": "1 unidade pequena",
+            "subs": ""
+          },
+          {
+            "alimento_id": 120,
+            "nome": "Espinafre refogado",
+            "qtd": 60,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 109,
+            "nome": "Cenoura cozida",
+            "qtd": 60,
+            "medida": "3 col. sopa",
+            "subs": ""
+          },
+          {
+            "alimento_id": 260,
+            "nome": "Azeite de oliva extra virgem",
+            "qtd": 8,
+            "medida": "2 col. chá",
+            "subs": ""
+          }
+        ]
+      }
+    ]
+  }
+]

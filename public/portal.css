@@ -1,0 +1,118 @@
+/* Portal do paciente — feito primeiro para o celular */
+.pagina-portal { min-height: 100vh; background: var(--bg); color: var(--texto); --cor-consultorio: var(--primaria); }
+.portal-topo {
+  position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px; background: var(--cartao); border-bottom: 3px solid var(--cor-consultorio);
+}
+.portal-marca { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.portal-marca img { width: 40px; height: 40px; object-fit: contain; border-radius: 10px; background: #fff; }
+.portal-marca-icone { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--primaria-suave); color: var(--cor-consultorio); }
+.portal-marca div { display: grid; min-width: 0; }
+.portal-marca b { font-size: 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.portal-marca small { color: var(--suave); font-size: .8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.portal-conteudo { max-width: 760px; margin: 0 auto; padding: 18px 16px 110px; outline: none; }
+.portal-conteudo > * { animation: surgir .25s var(--ease) both; }
+.portal-conteudo h1 { font-size: 1.45rem; margin: 4px 0 4px; }
+.portal-conteudo h2 { font-size: 1.05rem; margin: 0 0 12px; }
+.portal-sub { color: var(--suave); margin: 0 0 18px; }
+.portal-cartao { background: var(--cartao); border: 1px solid var(--borda); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+.portal-dia { font-size: 1.05rem; margin: 22px 0 10px; padding-bottom: 4px; border-bottom: 2px solid var(--borda); }
+.portal-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.portal-kpi { background: var(--cartao); border: 1px solid var(--borda); border-radius: 16px; padding: 14px; display: grid; gap: 4px; }
+.portal-kpi > span { font-size: .78rem; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
+.portal-kpi b { font-size: 1.55rem; font-variant-numeric: tabular-nums; }
+.portal-kpi small { color: var(--suave); font-size: .82rem; }
+.portal-kpi .desceu { color: var(--ideal-tx); font-weight: 700; }
+.portal-kpi .subiu { color: var(--alto-tx); font-weight: 700; }
+.portal-selo { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: .78rem; font-weight: 700; background: var(--cartao-2); }
+
+.portal-meta-barra { height: 12px; border-radius: 99px; background: var(--cartao-2); overflow: hidden; margin: 10px 0 6px; }
+.portal-meta-barra i { display: block; height: 100%; border-radius: 99px; background: var(--cor-consultorio); transition: width .6s var(--ease); }
+.portal-meta-linha { display: flex; justify-content: space-between; gap: 8px; font-size: .85rem; color: var(--suave); }
+
+.portal-consulta { display: flex; align-items: center; gap: 14px; }
+.portal-data { display: grid; place-items: center; width: 58px; min-width: 58px; height: 62px; border-radius: 14px; background: var(--primaria-suave); color: var(--primaria-escura); }
+.portal-data b { font-size: 1.4rem; line-height: 1; }
+.portal-data small { font-size: .72rem; text-transform: uppercase; font-weight: 700; }
+.portal-consulta > div:nth-child(2) { flex: 1; display: grid; gap: 2px; }
+.portal-lista { list-style: none; margin: 0; padding: 0; display: grid; }
+.portal-lista li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 2px; border-bottom: 1px solid var(--borda-suave); }
+.portal-lista li:last-child { border-bottom: 0; }
+.portal-lista small { color: var(--suave); }
+
+.portal-grafico { width: 100%; height: auto; display: block; }
+.portal-grafico .linha { fill: none; stroke: var(--cor-consultorio); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.portal-grafico .area { fill: var(--cor-consultorio); opacity: .1; }
+.portal-grafico .ponto { fill: var(--cartao); stroke: var(--cor-consultorio); stroke-width: 2.5; }
+.portal-grafico .meta { stroke: var(--st-ideal); stroke-dasharray: 6 5; stroke-width: 1.5; }
+.portal-grafico text { fill: var(--suave); font-size: 11px; font-family: inherit; }
+.portal-grafico .valor { fill: var(--texto); font-weight: 700; font-size: 12px; }
+.portal-tabela { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.portal-tabela th, .portal-tabela td { padding: 8px 6px; border-bottom: 1px solid var(--borda-suave); text-align: right; }
+.portal-tabela th:first-child, .portal-tabela td:first-child { text-align: left; }
+.portal-tabela th { font-size: .75rem; color: var(--suave); text-transform: uppercase; }
+.portal-rolagem { overflow-x: auto; }
+
+.portal-refeicao { border-left: 4px solid var(--cor-consultorio); padding-left: 12px; }
+.portal-refeicao h3 { margin: 0 0 8px; font-size: 1rem; display: flex; gap: 8px; align-items: baseline; }
+.portal-refeicao h3 span { font-size: .85rem; color: var(--suave); font-weight: 600; }
+.portal-itens { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.portal-itens li { display: grid; gap: 2px; }
+.portal-itens small { color: var(--suave); }
+.portal-itens .subs { font-size: .85rem; color: var(--suave); }
+.portal-obs { white-space: pre-wrap; line-height: 1.55; }
+
+.portal-exame-grupo h3 { font-size: .95rem; margin: 14px 0 6px; }
+.portal-exame { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 8px 0; border-bottom: 1px solid var(--borda-suave); }
+.portal-exame small { grid-column: 1 / -1; color: var(--suave); font-size: .8rem; }
+.portal-exame .ideal { color: var(--ideal-tx); } .portal-exame .alto, .portal-exame .baixo { color: var(--alto-tx); }
+
+.portal-abas {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center;
+  background: var(--cartao); border-top: 1px solid var(--borda); padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+}
+.portal-abas button {
+  flex: 1; max-width: 120px; display: grid; justify-items: center; gap: 3px; padding: 6px 4px; border: 0; border-radius: 12px;
+  background: none; color: var(--suave); font: inherit; font-size: .72rem; font-weight: 600; cursor: pointer;
+}
+.portal-abas button[aria-current="page"] { color: var(--cor-consultorio); background: var(--primaria-suave); }
+
+.portal-entrar { max-width: 420px; margin: 6vh auto 0; }
+.portal-entrar form { display: grid; gap: 14px; }
+.portal-entrar label { display: grid; gap: 6px; font-size: .92rem; color: var(--suave); }
+.portal-entrar .btn { justify-content: center; min-height: 46px; font-size: 1rem; }
+.portal-link { background: none; border: 0; padding: 0; color: var(--primaria-escura); font: inherit; text-decoration: underline; cursor: pointer; }
+.portal-erro { margin: 0; color: var(--alto-tx); font-size: .9rem; }
+.portal-ok { margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--ideal-bg); color: var(--ideal-tx); font-size: .92rem; }
+.portal-vazio { color: var(--suave); text-align: center; padding: 26px 12px; }
+
+.portal-aviso {
+  position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 30; max-width: calc(100% - 32px);
+  padding: 10px 16px; border-radius: 12px; background: var(--toast-bg, #1d2b24); color: var(--toast-tx, #fff); font-size: .92rem;
+  box-shadow: var(--sombra-forte); animation: surgir .2s var(--ease) both;
+}
+
+@media (min-width: 768px) {
+  .portal-conteudo { padding-top: 28px; }
+  .portal-grade { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media print {
+  .portal-topo, .portal-abas, .portal-aviso, .portal-sem-impressao { display: none !important; }
+  .pagina-portal { background: #fff; }
+  .portal-conteudo { padding: 0; max-width: none; }
+  .portal-cartao { border: 0; padding: 0 0 12px; break-inside: avoid; }
+}
+
+/* área em construção (versão de teste) */
+.portal-faixa-teste {
+  margin: 0; padding: 6px 16px; text-align: center; font-size: .78rem; font-weight: 600; letter-spacing: .02em;
+  color: var(--baixo-tx); background: var(--baixo-bg); border-bottom: 1px solid var(--borda-suave);
+}
+@media print { .portal-faixa-teste { display: none; } }
+
+/* opções da refeição (Opção 1, Opção 2…): a pessoa escolhe uma */
+.portal-opcoes-aviso { margin: -2px 0 8px; font-size: .85rem; color: var(--suave); }
+.portal-opcao + .portal-opcao { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--borda, #dfe7e1); }
+.portal-opcao h4 { margin: 0 0 6px; font-size: .9rem; color: var(--cor-consultorio); }

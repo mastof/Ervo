@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR" data-tema-fixo="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Validar e-mail · Ervo</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body.pagina-codigo { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: var(--fundo, #f5fbf6); margin: 0; }
+    .cartao-codigo { width: 100%; max-width: 420px; background: var(--cartao, #fff); border: 1px solid var(--borda, #dfe7e1); border-radius: 20px;
+      padding: 32px 24px 28px; text-align: center; box-shadow: 0 24px 48px -32px rgba(19, 57, 47, .35); }
+    .cartao-codigo .marca { margin: 0 0 18px; font-size: 34px; font-weight: 700; letter-spacing: -1px; color: var(--primaria, #237046); }
+    .cartao-codigo h1 { margin: 0 0 6px; font-size: 20px; }
+    .cartao-codigo .sub { margin: 0 0 18px; }
+    .codigo-grande { display: inline-block; margin: 0 0 20px; padding: 12px 14px 12px 24px; border: 2px solid var(--borda, #cfe6d8); border-radius: 12px;
+      font-size: 36px; font-weight: 700; letter-spacing: 10px; font-variant-numeric: tabular-nums; user-select: all; -webkit-user-select: all; }
+    .estado-codigo { min-height: 24px; margin: 14px 0 0; font-weight: 600; }
+    .estado-codigo.ok { color: var(--ok, #1e6b41); }
+    .estado-codigo.aviso { color: var(--suave, #5e6e65); }
+    .cartao-codigo .btn.largo { width: 100%; }
+    .cartao-codigo .links { margin: 18px 0 0; font-size: 14px; }
+  </style>
+</head>
+<body class="pagina-codigo">
+  <main class="cartao-codigo">
+    <p class="marca">Ervo</p>
+    <h1>Validar o seu e-mail</h1>
+    <p class="sub">Este é o seu código de confirmação. Se você começou o cadastro neste navegador, ele continua sozinho; em outro aparelho, copie o código e cole no cadastro.</p>
+    <div class="codigo-grande" id="codigo" aria-live="polite">——————</div>
+    <button class="btn primario largo" type="button" id="copiar">Copiar código</button>
+    <p class="estado-codigo" id="estado" role="status"></p>
+    <p class="links"><a href="/entrar.html#criar" id="ir-cadastro">Abrir o cadastro</a></p>
+  </main>
+  <script src="codigo.js"></script>
+</body>
+</html>

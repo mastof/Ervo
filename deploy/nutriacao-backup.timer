@@ -1,0 +1,18 @@
+# =====================================================================
+#  Ervo - agenda o backup diário às 03:15 (horário do servidor)
+#  Instalar em: /etc/systemd/system/nutriacao-backup.timer
+#  Ativar:     systemctl enable --now nutriacao-backup.timer
+#  Conferir:   systemctl list-timers nutriacao-backup.timer
+# =====================================================================
+[Unit]
+Description=Ervo - agenda do backup diário
+
+[Timer]
+OnCalendar=*-*-* 03:15:00
+# Se o VPS estava desligado às 03:15, faz o backup assim que ligar.
+Persistent=true
+# Pequena variação para não coincidir exatamente com outras tarefas.
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

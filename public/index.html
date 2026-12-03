@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ervo</title>
+  <script src="tema-inicial.js"></script>
+  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="menu-lateral.css">
+  <link rel="stylesheet" href="alertas.css">
+  <link rel="stylesheet" href="senha-forca.css">
+  <link rel="stylesheet" href="busca-topo.css">
+  <link rel="stylesheet" href="tema-novo.css">
+</head>
+<body>
+  <!-- primeira carga: aparece antes de qualquer script e sai quando a primeira tela fica pronta (app.js) -->
+  <div class="carregando-inicial" id="carregando-inicial" role="status" aria-live="polite">
+    <span class="ci-selo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15Z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span>
+    <p class="ci-texto">Estamos preparando seu espacinho<span class="ci-pontos" aria-hidden="true"><i>.</i><i>.</i><i>.</i><i>.</i></span></p>
+  </div>
+  <a class="pular" href="#app">Pular para o conteúdo</a>
+  <div class="barra-carregando" id="barra-carregando" role="progressbar" aria-label="Carregando" hidden></div>
+  <div class="layout">
+    <aside class="lateral u040-host" id="lateral" aria-label="Menu">
+      <!-- menu lateral: public/menu-lateral.css + public/menu-lateral.js (Lucian UX/UI Prompt #040) -->
+      <nav class="u040 u040-rail is-wide" aria-label="Menu principal">
+        <div class="u040-top">
+          <a href="#/" class="u040-marca" aria-label="Ervo — Início"><span class="u040-logo" aria-hidden="true"><span data-ic="folha"></span></span><span class="u040-name">Ervo</span></a>
+        </div>
+        <button class="u040-tog" type="button" aria-expanded="true" aria-label="Recolher menu" aria-controls="lateral"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
+        <div class="u040-rolagem">
+          <ul class="u040-nav">
+            <li class="u040-hl" role="presentation"></li>
+          <li><a class="u040-it" href="#/" data-menu="inicio" data-dica="Início" style="--i:0"><span class="u040-ic" data-ic="inicio"></span><span class="u040-tx">Início</span></a></li>
+          <li><a class="u040-it" href="#/agenda" data-menu="agenda" data-dica="Agenda" style="--i:1"><span class="u040-ic" data-ic="calendario"></span><span class="u040-tx">Agenda</span> <em class="u040-bd" data-badge="agenda" hidden></em></a></li>
+          <li><a class="u040-it" href="#/pacientes" data-menu="pacientes" data-dica="Pacientes" style="--i:2"><span class="u040-ic" data-ic="pacientes"></span><span class="u040-tx">Pacientes</span></a></li>
+          <li><a class="u040-it" href="#/financeiro" data-menu="financeiro" data-dica="Financeiro" style="--i:3"><span class="u040-ic" data-ic="dinheiro"></span><span class="u040-tx">Financeiro</span></a></li>
+          <li><a class="u040-it" href="#/modelos" data-menu="modelos" data-dica="Modelos" style="--i:4"><span class="u040-ic" data-ic="modelos"></span><span class="u040-tx">Modelos</span></a></li>
+          <li><a class="u040-it" href="#/conversas" data-menu="whatsapp" data-config="whatsapp" data-dica="Conversas" style="--i:5"><span class="u040-ic" data-ic="whatsapp"></span><span class="u040-tx">Conversas</span> <em class="u040-bd" data-badge="conversas" hidden></em></a></li>
+          <li><a class="u040-it" href="#/equipe" data-menu="equipe" data-config="admin" data-dica="Equipe" style="--i:6"><span class="u040-ic" data-ic="familia"></span><span class="u040-tx">Equipe</span></a></li>
+          <li><a class="u040-it" href="#/planos" data-menu="planos" data-config="admin" data-dica="Planos" style="--i:7"><span class="u040-ic" data-ic="etiqueta"></span><span class="u040-tx">Planos</span></a></li>
+          <li><a class="u040-it" href="#/configuracoes" data-menu="configuracoes" data-config="admin" data-dica="Configurações" style="--i:8"><span class="u040-ic" data-ic="engrenagem"></span><span class="u040-tx">Configurações</span></a></li>
+          </ul>
+        </div>
+        <a class="u040-me" href="#/conta" aria-label="Minha conta"><i aria-hidden="true"></i><span><b class="u040-me-nome">Minha conta</b><small class="u040-me-papel"></small></span></a>
+      </nav>
+    </aside>
+    <div class="fundo-menu" id="fundo-menu" hidden></div>
+
+    <div class="conteudo">
+      <header class="barra-topo">
+        <button type="button" class="topo-btn so-celular" id="btn-menu-celular" aria-label="Abrir menu" aria-expanded="false"><span data-ic="menu"></span></button>
+        <!-- busca da barra: public/busca-topo.css + public/busca-topo.js (Lucian UX/UI Prompt #027) -->
+        <div class="u027" id="busca-topo">
+          <div class="u027-bar">
+            <div class="u027-nav">
+            <span class="data-topo" id="data-topo"></span>
+            <div class="avisos-wrap">
+              <button type="button" class="topo-btn" id="btn-avisos" aria-label="Avisos" aria-haspopup="true" aria-expanded="false">
+                <span data-ic="sino"></span><span class="contador" id="contador-avisos" hidden></span>
+              </button>
+              <div class="popover-avisos" id="avisos" role="region" aria-label="Avisos" hidden></div>
+            </div>
+            <button type="button" class="topo-btn" id="btn-tema" aria-label="Ativar tema escuro"><span data-ic="lua"></span></button>
+            <div class="usuario-wrap" id="usuario-wrap"></div>
+            </div>
+            <div class="u027-field">
+              <button class="u027-go" type="button" aria-label="Abrir busca (Ctrl+K)" title="Buscar paciente ou ação (Ctrl+K)" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.2 4.2"/></svg></button>
+              <input class="u027-in" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="busca-topo-lista" aria-label="Buscar paciente ou ação" placeholder="Paciente (nome, CPF, telefone) ou uma ação…" tabindex="-1" autocomplete="off">
+              <button class="u027-x" type="button" aria-label="Fechar busca" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+            </div>
+          </div>
+          <div class="u027-pop">
+            <p class="u027-sec" data-sec="recentes">Recentes</p>
+            <div class="u027-recent"></div>
+            <p class="u027-sec" data-sec="lista">Sugestões</p>
+            <ul class="u027-list" id="busca-topo-lista" role="listbox" aria-label="Resultados da busca"></ul>
+          </div>
+        </div>
+      </header>
+      <div id="faixa-assinatura"></div>
+      <nav class="subnav" id="subnav" aria-label="Seções" hidden></nav>
+      <main id="app" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <nav class="nav-inferior" aria-label="Navegação">
+    <a href="#/" data-menu="inicio"><span data-ic="inicio"></span><span>Início</span></a>
+    <a href="#/pacientes" data-menu="pacientes"><span data-ic="pacientes"></span><span>Pacientes</span></a>
+    <a href="#/agenda" data-menu="agenda"><span data-ic="calendario"></span><span>Agenda</span></a>
+    <button type="button" id="btn-mais-celular" aria-label="Mais opções"><span data-ic="maisAcoes"></span><span>Mais</span></button>
+  </nav>
+
+  <div class="paleta" id="paleta" hidden>
+    <div class="paleta-fundo" data-fechar-paleta></div>
+    <div class="paleta-caixa" role="dialog" aria-modal="true" aria-label="Buscar">
+      <label class="paleta-busca">
+        <span data-ic="busca"></span>
+        <input type="text" id="paleta-campo" placeholder="Buscar paciente por nome, CPF, telefone… ou digite uma ação" autocomplete="off"
+          role="combobox" aria-expanded="true" aria-controls="paleta-lista" aria-autocomplete="list">
+        <kbd>Esc</kbd>
+      </label>
+      <ul class="paleta-lista" id="paleta-lista" role="listbox" aria-label="Resultados"></ul>
+      <p class="paleta-rodape"><kbd>↑</kbd><kbd>↓</kbd> navegar · <kbd>Enter</kbd> abrir · <kbd>Esc</kbd> fechar</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Lista de pacientes -->
+  <template id="tpl-lista">
+    <section class="cabecalho">
+      <div>
+        <h1>Pacientes</h1>
+        <p class="sub" data-total></p>
+      </div>
+      <a href="#/novo" class="btn primario">+ Novo paciente</a>
+    </section>
+    <section class="filtros">
+      <input type="search" data-busca placeholder="Buscar por nome, CPF, telefone ou e-mail…" autocomplete="off">
+      <select data-filtro-ativo>
+        <option value="1">Ativos</option>
+        <option value="0">Inativos</option>
+        <option value="">Todos</option>
+      </select>
+    </section>
+    <div class="cartao tabela-wrap">
+      <table class="tabela">
+        <thead>
+          <tr><th>Nome</th><th>Idade</th><th>Telefone</th><th class="col-opcional">Objetivo</th><th><span class="sr">Situação</span></th><th><span class="sr">Ações</span></th></tr>
+        </thead>
+        <tbody data-linhas></tbody>
+      </table>
+      <p class="vazio" data-vazio hidden>Nenhum paciente encontrado.</p>
+    </div>
+  </template>
+
+  <!-- Ficha do paciente -->
+  <template id="tpl-ficha">
+    <section class="cabecalho">
+      <div>
+        <a href="#/pacientes" class="voltar">← Pacientes</a>
+        <h1 data-nome></h1>
+        <p class="sub" data-resumo></p>
+      </div>
+      <div class="acoes" data-acoes-cadastro>
+        <a class="btn" data-editar>Editar</a>
+      </div>
+      <div class="acoes" data-acoes-exames hidden>
+        <a class="btn primario" data-novo-exame>+ Lançar exame</a>
+      </div>
+      <div class="acoes" data-acoes-antropometria hidden>
+        <button class="btn" data-editar-metas data-config="metas">🎯 Metas</button>
+        <button class="btn primario" data-nova-avaliacao>+ Nova avaliação</button>
+      </div>
+      <div class="acoes" data-acoes-anamnese hidden></div>
+      <div class="acoes" data-acoes-energia hidden></div>
+      <div class="acoes" data-acoes-plano hidden>
+        <a class="btn primario" data-novo-plano>+ Novo plano</a>
+      </div>
+      <div class="acoes" data-acoes-documentos hidden></div>
+      <div class="acoes" data-acoes-evolucao hidden>
+        <a class="btn" data-relatorio-pdf>📄 Relatório PDF</a>
+        <button class="btn" data-agendar-retorno data-config="agenda">📅 Agendar retorno</button>
+        <button class="btn primario" data-novo-atendimento>+ Nova consulta</button>
+      </div>
+    </section>
+    <nav class="abas">
+      <a data-aba="cadastro">📋 Cadastro</a>
+      <a data-aba="anamnese">🗒️ Anamnese</a>
+      <a data-aba="antropometria">📏 Antropometria</a>
+      <a data-aba="exames">🧪 Exames</a>
+      <a data-aba="energia">🔥 Gasto energético</a>
+      <a data-aba="plano">🍽️ Plano alimentar</a>
+      <a data-aba="evolucao">📈 Evolução</a>
+      <a data-aba="documentos">📄 Documentos</a>
+    </nav>
+    <div data-painel-anamnese hidden></div>
+    <div data-painel-antropometria hidden></div>
+    <div data-painel-exames hidden></div>
+    <div data-painel-energia hidden></div>
+    <div data-painel-plano hidden></div>
+    <div data-painel-evolucao hidden></div>
+    <div data-painel-documentos hidden></div>
+    <div data-painel-cadastro>
+    <div class="grade">
+      <div class="cartao">
+        <h2>Dados pessoais</h2>
+        <dl data-pessoais></dl>
+      </div>
+      <div class="cartao" data-config="dados_clinicos">
+        <h2>Informações clínicas</h2>
+        <dl data-clinicas></dl>
+      </div>
+    </div>
+    <p class="rodape-ficha" data-datas></p>
+    </div>
+  </template>
+
+  <!-- Formulário -->
+  <template id="tpl-form">
+    <section class="cabecalho">
+      <div>
+        <a class="voltar" data-voltar>← Voltar</a>
+        <h1 data-titulo></h1>
+      </div>
+    </section>
+    <form class="cartao formulario" novalidate>
+      <h2>Dados pessoais</h2>
+      <div class="campos">
+        <label class="largo">Nome completo *
+          <input name="nome" required maxlength="150">
+        </label>
+        <label>CPF
+          <input name="cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14">
+        </label>
+        <label>Data de nascimento
+          <input name="data_nascimento" type="date">
+        </label>
+        <label>Sexo
+          <select name="sexo">
+            <option value="">—</option>
+            <option value="F">Feminino</option>
+            <option value="M">Masculino</option>
+            <option value="O">Outro</option>
+          </select>
+        </label>
+        <label>Telefone / WhatsApp
+          <input name="telefone" inputmode="tel" placeholder="(00) 00000-0000" maxlength="15">
+        </label>
+        <label>E-mail
+          <input name="email" type="email">
+        </label>
+        <label>Profissão
+          <input name="profissao">
+        </label>
+        <label class="largo">Endereço
+          <input name="endereco">
+        </label>
+        <label class="largo caixa-autoriza" data-config="whatsapp">
+          <input type="checkbox" name="wa_autoriza">
+          <span>Autoriza receber lembretes automáticos de consulta pelo WhatsApp <small>(consentimento — LGPD)</small></span>
+        </label>
+        <label class="largo" data-nutri-responsavel hidden>Nutricionista responsável
+          <select name="nutricionista_id"></select>
+        </label>
+      </div>
+
+      <h2 data-config="dados_clinicos">Informações clínicas</h2>
+      <div class="campos">
+        <label class="largo" data-config="dados_clinicos">Objetivo
+          <input name="objetivo" placeholder="Ex.: emagrecimento, ganho de massa, reeducação alimentar…">
+        </label>
+        <label data-config="dados_clinicos">Patologias / condições
+          <textarea name="patologias" rows="3"></textarea>
+        </label>
+        <label data-config="dados_clinicos">Alergias e intolerâncias
+          <textarea name="alergias" rows="3"></textarea>
+        </label>
+        <label data-config="dados_clinicos">Medicamentos e suplementos
+          <textarea name="medicamentos" rows="3"></textarea>
+        </label>
+        <label data-config="dados_clinicos">Observações
+          <textarea name="observacoes" rows="3"></textarea>
+        </label>
+        <label class="check largo">
+          <input type="checkbox" name="ativo" checked> Paciente ativo
+        </label>
+      </div>
+
+      <p class="erro" data-erro hidden></p>
+      <div class="acoes fim">
+        <a class="btn" data-cancelar>Cancelar</a>
+        <button class="btn primario" type="submit">Salvar</button>
+      </div>
+    </form>
+  </template>
+
+  <div id="gaveta" class="gaveta" hidden>
+    <div class="gaveta-fundo" data-fechar></div>
+    <aside class="gaveta-painel" role="dialog" aria-modal="true">
+      <button class="gaveta-fechar" data-fechar aria-label="Fechar">✕</button>
+      <div data-conteudo></div>
+    </aside>
+  </div>
+
+  <script src="rota.js"></script>
+  <script src="icones.js"></script>
+  <script src="alertas.js"></script>
+  <script src="senha-forca.js"></script>
+  <script src="catalogo-exames.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="nao-encontrado.js"></script>
+  <script src="exames.js"></script>
+  <script src="antropometria.js"></script>
+  <script src="inicio.js"></script>
+  <script src="anamnese.js"></script>
+  <script src="energia.js"></script>
+  <script src="plano.js"></script>
+  <script src="evolucao.js"></script>
+  <script src="ditado.js"></script>
+  <script src="questionarios.js"></script>
+  <script src="publicos.js"></script>
+  <script src="etiquetas.js"></script>
+  <script src="modelo-anamnese.js"></script>
+  <script src="consulta.js"></script>
+  <script src="receitas.js"></script>
+  <script src="backup.js"></script>
+  <script src="importar.js"></script>
+  <script src="pdf.js"></script>
+  <script src="mensagens.js"></script>
+  <script src="envio-documento.js"></script>
+  <script src="agenda.js"></script>
+  <script src="whatsapp.js"></script>
+  <script src="conversas.js"></script>
+  <script src="conta.js"></script>
+  <script src="portal-acesso.js"></script>
+  <script src="financeiro.js"></script>
+  <script src="documentos.js"></script>
+  <script src="orientacoes.js"></script>
+  <script src="compras.js"></script>
+  <script src="fotos.js"></script>
+  <script src="curvas.js"></script>
+  <script src="componentes.js"></script>
+  <script src="pagina-editor.js"></script>
+  <script src="planos-conta.js"></script>
+  <script src="tour.js?v=6"></script>
+  <script src="shell.js"></script>
+  <script src="menu-lateral.js"></script>
+  <script src="busca-topo.js"></script>
+</body>
+</html>

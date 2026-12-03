@@ -1,0 +1,16 @@
+# =====================================================================
+#  Ervo - teste mensal de restauração do backup (ver deploy/teste-restauro-backup.sh)
+#  Instalar em: /etc/systemd/system/ervo-teste-restauro.service
+#  Rodar à mão: systemctl start ervo-teste-restauro
+# =====================================================================
+[Unit]
+Description=Ervo - teste de restauração do backup (Google Drive)
+After=postgresql.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/default/nutriacao-backup
+ExecStart=/bin/bash /opt/nutriacao/deploy/teste-restauro-backup.sh
+Nice=15
+IOSchedulingClass=idle

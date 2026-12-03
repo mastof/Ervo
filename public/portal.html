@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Meu acompanhamento · Ervo</title>
+  <meta name="description" content="Acompanhe sua evolução, seu plano alimentar e suas consultas com a sua nutricionista.">
+  <meta name="theme-color" content="#237046">
+  <script src="tema-inicial.js"></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body class="pagina-portal">
+  <header class="portal-topo" id="portal-topo">
+    <div class="portal-marca">
+      <img id="portal-logo" alt="" hidden>
+      <span class="portal-marca-icone" id="portal-marca-icone" data-ic="folha"></span>
+      <div>
+        <b id="portal-consultorio">Meu acompanhamento</b>
+        <small id="portal-nutri"></small>
+      </div>
+    </div>
+    <button type="button" class="topo-btn" id="portal-btn-conta" aria-label="Minha conta" hidden><span data-ic="paciente"></span></button>
+  </header>
+
+  <p class="portal-faixa-teste" role="note">Área do paciente em construção · versão de teste</p>
+  <main class="portal-conteudo" id="portal" tabindex="-1" aria-live="polite"></main>
+
+  <nav class="portal-abas" id="portal-abas" aria-label="Seções" hidden></nav>
+
+  <div class="portal-aviso" id="portal-aviso" role="status" hidden></div>
+
+  <script src="icones.js"></script>
+  <script src="catalogo-exames.js"></script>
+  <script src="antropometria.js"></script>
+  <script src="portal.js"></script>
+</body>
+</html>

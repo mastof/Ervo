@@ -1,0 +1,22 @@
+TRANSCRIÇÃO DA CONSULTA (WHISPER) NESTE COMPUTADOR — opcional
+
+O Iniciar.bat liga o Whisper sozinho quando esta pasta tiver os dois arquivos abaixo.
+Sem eles, o sistema funciona normalmente e o cartão "Transcrição da consulta" não aparece.
+
+1) Programa (whisper.cpp, código aberto):
+   https://github.com/ggml-org/whisper.cpp/releases
+   Baixe "whisper-bin-x64.zip" e copie para ESTA pasta o whisper-server.exe e todos os .dll que vêm junto.
+
+2) Modelo (o "cérebro" que reconhece a fala), da página oficial do whisper.cpp:
+   https://huggingface.co/ggerganov/whisper.cpp/tree/main
+   Recomendado: ggml-large-v3-turbo-q5_0.bin  (~550 MB, ótimo em português)
+   Computador mais fraco: ggml-small.bin      (~470 MB, bom)
+   Salve aqui com o nome:  modelo.bin
+
+3) No arquivo .env do Ervo deve existir a linha:
+   WHISPER_URL=http://127.0.0.1:8178
+
+4) Feche e abra de novo o Iniciar.bat.
+
+O áudio da consulta é processado só neste computador (ou no seu servidor) e não fica guardado.
+No servidor (VPS), siga deploy\README-VPS.md, seção "Transcrição da consulta".

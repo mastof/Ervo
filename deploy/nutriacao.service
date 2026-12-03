@@ -1,0 +1,48 @@
+# =====================================================================
+#  Ervo - serviço principal (systemd)
+#  Instalar em: /etc/systemd/system/nutriacao.service
+#  Comandos úteis:
+#    systemctl daemon-reload            (depois de editar este arquivo)
+#    systemctl enable --now nutriacao   (liga agora e a cada reinício do VPS)
+#    systemctl restart nutriacao        (reinicia o app)
+#    journalctl -u nutriacao -f         (acompanha os logs ao vivo)
+# =====================================================================
+[Unit]
+Description=Ervo - sistema web do consultório de nutrição
+Documentation=file:///opt/nutriacao/deploy/README-VPS.md
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+
+[Service]
+Type=simple
+User=nutriacao
+Group=nutriacao
+WorkingDirectory=/opt/nutriacao
+# O app já lê o .env sozinho (process.loadEnvFile); repetir aqui não atrapalha.
+# O "-" na frente faz o systemd não falhar se o arquivo não existir.
+EnvironmentFile=-/opt/nutriacao/.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=5
+# Dá tempo para o app terminar requisições em andamento ao parar.
+TimeoutStopSec=20
+
+# --- Proteções (o app só enxerga o que precisa) ----------------------
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+# Todo o sistema de arquivos fica somente-leitura para o app...
+ProtectSystem=strict
+# ...exceto a pasta de dados (fotos, arquivos enviados etc.).
+# A pasta precisa existir (o instalar-vps.sh e o atualizar.sh a criam).
+ReadWritePaths=/opt/nutriacao/data
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictRealtime=true
+
+[Install]
+WantedBy=multi-user.target

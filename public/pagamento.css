@@ -1,0 +1,9 @@
+/* Planos › Pagamento online pela Stripe (planos-conta.js). Carregado só quando a tela de Planos abre. */
+.pl-botoes-pagar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; margin: 4px 0 10px; }
+.pl-pagar { display: grid !important; justify-items: start; gap: 4px; min-height: 0; padding: 14px 16px; text-align: left; white-space: normal; line-height: 1.35; }
+.pl-pagar b { font-size: 1rem; }
+.pl-pagar small { font-weight: 400; opacity: .85; }
+.pl-pagar:disabled { opacity: .6; }
+.pl-status-cartao { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: var(--ideal-bg); color: var(--ideal-tx); font-weight: 600; line-height: 1.45; }
+.pl-status-cartao.erro { background: var(--alto-bg, #fdecea); color: var(--alto-tx, #b42318); }
+.pl-pagamento .btn + .btn { margin-left: 6px; }

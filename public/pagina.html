@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Consultório de nutrição</title>
+<meta name="description" content="Consultório de nutrição: apresentação, serviços, agendamento e área do paciente.">
+<link rel="stylesheet" href="pagina.css">
+<link rel="stylesheet" href="fontes/fontes.css">
+</head>
+<body>
+<div class="pg-faixa-construcao" id="pg-construcao" role="note" hidden>Construtor da página em teste · só a equipe vê esta faixa</div>
+<div class="pg-faixa-previa" id="pg-previa" hidden></div>
+
+<header class="pg-topo">
+  <div class="pg-wrap">
+    <a class="pg-marca" href="/" id="pg-marca">
+      <img id="pg-logo" alt="" hidden>
+      <span id="pg-nome-topo">Consultório de nutrição</span>
+    </a>
+    <nav class="pg-nav" aria-label="Acessos">
+      <a class="pg-btn pg-btn-leve" href="/entrar.html" id="pg-equipe">Equipe</a>
+      <a class="pg-btn pg-btn-contorno" href="/portal.html" id="pg-portal-topo" hidden>Área do paciente</a>
+    </nav>
+  </div>
+</header>
+
+<!-- os blocos da página (destaque, sobre, serviços…) são desenhados por pagina.js, na ordem escolhida pela nutricionista -->
+<main id="pg-conteudo" aria-busy="true"></main>
+
+<section class="pg-vazio" id="pg-vazio" hidden>
+  <h1>Página não encontrada</h1>
+  <p>Este consultório ainda não publicou a página. Se você é da equipe, entre pelo sistema.</p>
+  <div class="pg-acoes"><a class="pg-btn pg-btn-cheio" href="/entrar.html">Entrar no sistema</a></div>
+</section>
+
+<footer class="pg-rodape">
+  <div class="pg-wrap">
+    <span id="pg-rodape-nome"></span>
+    <span>Página feita com o <a href="https://ervo.com.br/" target="_blank" rel="noopener">Ervo</a></span>
+  </div>
+</footer>
+
+<script src="pagina.js"></script>
+</body>
+</html>

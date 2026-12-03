@@ -1,0 +1,25 @@
+# =====================================================================
+#  Ervo - backup do banco (executado pelo nutriacao-backup.timer)
+#  Instalar em: /etc/systemd/system/nutriacao-backup.service
+#  Rodar um backup na hora:   systemctl start nutriacao-backup
+#  Ver o resultado:           journalctl -u nutriacao-backup -n 50
+# =====================================================================
+[Unit]
+Description=Ervo - backup diário do PostgreSQL
+After=postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=oneshot
+# O usuário "postgres" consegue ler o banco sem senha (autenticação local).
+User=postgres
+Group=postgres
+# Configurações opcionais (ex.: RCLONE_DESTINO para cópia fora do servidor).
+EnvironmentFile=-/etc/default/nutriacao-backup
+ExecStart=/usr/local/bin/nutriacao-backup-postgres.sh
+Nice=10
+IOSchedulingClass=idle
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=full

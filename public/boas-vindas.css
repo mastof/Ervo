@@ -1,0 +1,197 @@
+/* "Deixe-nos te conhecer melhor" (boas-vindas.js): tela cheia por cima do app, sempre clara, no mesmo visual da tela
+   de entrar — à esquerda o cartão verde com as etapas, à direita o cartão branco com uma pergunta por vez.
+   Tudo fica dentro de .bv-tela para não mexer no resto do sistema. */
+.bv-tela {
+  --bv-verde: #1f8a5b; --bv-teal: #17a495; --bv-verde-escuro: #0f6248; --bv-tinta: #1d2b24; --bv-suave: #5f7068;
+  --bv-campo: #f2f6f4; --bv-linha: #dfe9e3; --bv-cartao: #fbfdfc; --bv-grad: linear-gradient(100deg, #1f8a5b 0%, #17a495 100%);
+  position: fixed; inset: 0; z-index: 3000; overflow-y: auto; overscroll-behavior: contain;
+  padding: 0 16px 40px; color: var(--bv-tinta); color-scheme: light; font-size: 16px; line-height: 1.55;
+  background:
+    radial-gradient(60% 55% at 8% 12%, rgba(178, 236, 214, .9), transparent 70%),
+    radial-gradient(50% 60% at 95% 90%, rgba(170, 225, 230, .85), transparent 70%),
+    radial-gradient(40% 45% at 75% 5%, rgba(214, 238, 196, .9), transparent 70%),
+    linear-gradient(135deg, #e3f5ee 0%, #d6eff0 50%, #e8f4df 100%);
+  background-color: #e6f4ee;
+}
+html.com-boas-vindas { overflow: hidden; }
+.bv-tela *, .bv-tela *::before, .bv-tela *::after { box-sizing: border-box; }
+/* só os títulos do assistente (a prévia do PDF tem os próprios) */
+.bv-passo > h1, .bv-etapas h2 { margin: 0; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; text-transform: none; font-family: inherit; }
+.bv-tela p { margin: 0; }
+.bv-tela button, .bv-tela input, .bv-tela select { font: inherit; color: inherit; }
+.bv-tela :focus-visible { outline: 3px solid color-mix(in srgb, var(--bv-teal) 55%, transparent); outline-offset: 2px; }
+.bv-tela [hidden] { display: none !important; }
+
+/* ---------- os dois cartões ---------- */
+.bv-palco { max-width: 1180px; margin: 0 auto; padding-block: 40px 0; display: flex; align-items: flex-start; justify-content: center; }
+.bv-etapas {
+  position: sticky; top: 40px; z-index: 2; flex: 0 0 min(400px, 38%); margin: 64px -56px 0 0;
+  padding: 44px 40px 40px; border-radius: 10px; color: #fff; overflow: hidden; display: grid; gap: 26px;
+  background:
+    radial-gradient(120% 90% at 110% 20%, rgba(23, 164, 149, .95) 0 36%, transparent 36.5%),
+    radial-gradient(90% 70% at 90% 118%, rgba(15, 98, 72, .9) 0 45%, transparent 45.5%),
+    linear-gradient(100deg, #1f8a5b 0%, #1c9a7a 60%, #23ab8f 100%);
+  box-shadow: 0 50px 90px -40px rgba(15, 98, 72, .55), 0 18px 40px -24px rgba(15, 98, 72, .4);
+}
+.bv-logo { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 800; }
+.bv-selo { width: 52px; height: 52px; border-radius: 50%; border: 5px solid #fff; display: grid; place-items: center; }
+.bv-etapas h2 { font-size: 30px; font-weight: 800; color: #fff; }
+.bv-etapas h2 span { font-weight: 300; color: rgba(255, 255, 255, .78); display: block; }
+.bv-etapas > p { color: rgba(255, 255, 255, .88); font-size: 15px; }
+.bv-lista-etapas { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; counter-reset: bv-etapa; }
+.bv-lista-etapas li { counter-increment: bv-etapa; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 10px; border-radius: 10px; font-size: 15px; color: rgba(255, 255, 255, .78); }
+.bv-lista-etapas li::before { content: counter(bv-etapa); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; border: 1.5px solid rgba(255, 255, 255, .55); }
+.bv-lista-etapas li.feita { color: #fff; }
+.bv-lista-etapas li.feita::before { content: "✓"; background: rgba(255, 255, 255, .22); border-color: transparent; }
+.bv-lista-etapas li.atual { background: rgba(255, 255, 255, .16); color: #fff; font-weight: 700; }
+.bv-lista-etapas li.atual::before { background: #fff; color: var(--bv-verde); border-color: #fff; }
+.bv-lista-etapas small { display: block; font-size: 12.5px; font-weight: 400; color: rgba(255, 255, 255, .75); }
+
+.bv-formulario {
+  position: relative; z-index: 1; flex: 0 1 680px; min-width: 0; min-height: 640px; padding: 40px 64px 40px 112px;
+  border-radius: 10px; background: var(--bv-cartao); box-shadow: 0 40px 100px -40px rgba(30, 90, 90, .35);
+  display: flex; flex-direction: column;
+}
+.bv-topo { display: flex; align-items: center; gap: 16px; margin-bottom: 30px; }
+.bv-progresso { flex: 1; height: 5px; border-radius: 99px; background: var(--bv-linha); overflow: hidden; }
+.bv-progresso i { display: block; height: 100%; width: 0; background: var(--bv-grad); transition: width .35s cubic-bezier(.2, .8, .2, 1); }
+.bv-depois { border: 0; background: none; color: var(--bv-suave); font-size: 14px; font-weight: 600; cursor: pointer; padding: 4px 2px; text-decoration: underline; text-underline-offset: 3px; }
+.bv-depois:hover { color: var(--bv-tinta); }
+.bv-form { display: flex; flex-direction: column; flex: 1; }
+.bv-contador { font-size: 12.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--bv-suave); }
+.bv-passo { display: grid; gap: 22px; animation: bv-entra .3s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes bv-entra { from { opacity: 0; transform: translateY(8px); } }
+.bv-passo > h1 { font-size: clamp(28px, 3.6vw, 38px); font-weight: 800; padding-bottom: 2px; outline: none;
+  background: var(--bv-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.bv-lead { color: var(--bv-suave); font-size: 17px; max-width: 54ch; }
+.bv-erro { color: #b4283f; font-size: 14px; font-weight: 600; }
+.bv-aviso, .bv-nota { color: var(--bv-suave); font-size: 14px; }
+.bv-nota { display: block; max-width: 34ch; }
+
+/* campos: rótulo dentro da caixa e barra de destaque ao focar (igual à tela de entrar) */
+.bv-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.bv-campo { display: grid; gap: 4px; padding: 12px 18px 10px; background: var(--bv-campo); border-left: 5px solid transparent; transition: background-color .2s, box-shadow .2s, border-color .2s; min-width: 0; }
+.bv-campo.largo { grid-column: 1 / -1; }
+.bv-campo:focus-within { background: #fff; border-left-color: var(--bv-teal); box-shadow: 0 18px 40px -18px rgba(30, 90, 90, .35); }
+.bv-campo > span { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--bv-suave); }
+.bv-campo > span em { font-style: normal; letter-spacing: 0; text-transform: none; font-weight: 400; }
+.bv-campo input, .bv-campo select { border: 0; background: none; padding: 2px 0; min-height: 30px; font-size: 17px; font-weight: 500; outline: none; width: 100%; min-width: 0; box-shadow: none; border-radius: 0; color: var(--bv-tinta); }
+.bv-campo input::placeholder { color: #9aa8a1; font-weight: 400; }
+.bv-linha-crn { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; }
+
+/* opções em cartão (foco, equipe) */
+.bv-opcoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.bv-opcao { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px; border-radius: 12px; background: #fff; border: 1.5px solid var(--bv-linha); cursor: pointer; text-align: left; transition: border-color .2s, box-shadow .2s, transform .15s; }
+.bv-opcao:hover { border-color: color-mix(in srgb, var(--bv-teal) 55%, var(--bv-linha)); transform: translateY(-1px); }
+.bv-opcao[aria-checked="true"] { border-color: var(--bv-teal); box-shadow: 0 16px 30px -18px rgba(23, 164, 149, .6); background: color-mix(in srgb, var(--bv-teal) 6%, #fff); }
+.bv-opcao[aria-checked="true"]::after { content: "✓"; position: absolute; top: 12px; right: 12px; width: 22px; height: 22px; border-radius: 50%; background: var(--bv-teal); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 800; }
+.bv-ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--bv-verde) 12%, #fff); color: var(--bv-verde); }
+.bv-opcao b { display: block; font-size: 16px; padding-right: 22px; }
+.bv-opcao small { display: block; color: var(--bv-suave); font-size: 13.5px; line-height: 1.4; margin-top: 2px; }
+
+/* marca: logo, cores e prévia do cabeçalho do PDF */
+.bv-marca { display: grid; gap: 22px; }
+.bv-envio-logo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 20px; align-items: start; }
+.bv-envio-logo .bv-status-logo { grid-row: 2; }
+.bv-envio-logo .bv-grupo { grid-column: 2; grid-row: 1 / span 2; }
+.bv-zona-logo { width: 100%; min-height: 120px; border: 2px dashed color-mix(in srgb, var(--bv-teal) 40%, var(--bv-linha)); border-radius: 12px; display: grid; place-items: center; align-content: center; gap: 6px; text-align: center; padding: 16px; color: var(--bv-suave); font-size: 14px; background: #fff; cursor: pointer; }
+.bv-zona-logo b { color: var(--bv-tinta); }
+.bv-zona-logo img { max-height: 80px; max-width: 100%; width: auto; }
+.bv-status-logo { color: var(--bv-suave); font-size: 13px; min-height: 1em; }
+.bv-grupo { display: grid; gap: 10px; }
+.bv-rotulo { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--bv-suave); }
+.bv-cores { display: flex; flex-wrap: wrap; gap: 10px; }
+.bv-cor { width: 38px; height: 38px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--bv-linha); cursor: pointer; padding: 0; }
+.bv-cor[aria-checked="true"] { box-shadow: 0 0 0 3px var(--bv-tinta); }
+.bv-cor[aria-disabled="true"] { cursor: not-allowed; opacity: .45; }
+.bv-cor[aria-disabled="true"][aria-checked="true"] { opacity: 1; }
+.bv-previa { border-radius: 6px; overflow: hidden; transform: rotate(-.6deg); box-shadow: 0 22px 40px -24px rgba(19, 57, 47, .45); border: 1px solid #eef3ef; background: #fff; }
+.bv-previa .folha-pdf { margin: 0; }
+
+/* atendimento: o editor compartilhado com Configurações (config.js › editorAtendimento), no visual do assistente */
+.bv-tela .editor-atendimento { display: grid; gap: 20px; }
+.bv-tela .grupo-escolha { display: grid; gap: 10px; }
+.bv-tela .rotulo-escolha { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--bv-suave); }
+.bv-tela .chips-escolha { display: flex; flex-wrap: wrap; gap: 8px; }
+.bv-tela .chip-escolha { border: 1.5px solid var(--bv-linha); background: #fff; color: var(--bv-tinta); border-radius: 999px; padding: 9px 16px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.bv-tela .chip-escolha[aria-pressed="true"] { border-color: var(--bv-teal); background: color-mix(in srgb, var(--bv-teal) 10%, #fff); color: var(--bv-verde-escuro); }
+.bv-tela .campos-atendimento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.bv-tela .campos-atendimento label { display: grid; gap: 4px; padding: 12px 18px 10px; background: var(--bv-campo); border-left: 5px solid transparent; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--bv-suave); }
+.bv-tela .campos-atendimento label.largo { grid-column: 1 / -1; }
+.bv-tela .campos-atendimento label:focus-within { background: #fff; border-left-color: var(--bv-teal); box-shadow: 0 18px 40px -18px rgba(30, 90, 90, .35); }
+.bv-tela .campos-atendimento input { border: 0; background: none; padding: 2px 0; min-height: 30px; font-size: 17px; font-weight: 500; letter-spacing: normal; text-transform: none; outline: none; width: 100%; box-shadow: none; border-radius: 0; color: var(--bv-tinta); }
+/* duração "Outro" (minutos): no visual claro do assistente, mesmo com o app no tema escuro */
+.bv-tela .duracao-outro { color: var(--bv-suave); }
+.bv-tela .duracao-outro input { background: #fff; color: var(--bv-tinta); border: 1.5px solid var(--bv-linha); box-shadow: none; }
+.bv-tela .duracao-outro input:focus { outline: none; border-color: var(--bv-teal); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bv-teal) 25%, transparent); }
+
+/* equipe: aviso do plano, cadastro da pessoa e a senha provisória criada.
+   Seletores com .bv-tela: `.bv-tela button { color: inherit }` venceria um seletor de uma classe só. */
+.bv-equipe { display: grid; gap: 14px; }
+.bv-tela .bv-bloqueio { display: grid; gap: 8px; justify-items: start; padding: 16px 18px; border-radius: 12px; background: #fff8e6; border: 1.5px solid #f1d98a; color: #4d3a00; }
+.bv-tela .bv-bloqueio b { font-size: 15.5px; }
+.bv-tela .bv-bloqueio p { font-size: 14.5px; line-height: 1.5; }
+.bv-tela .bv-ok { color: var(--bv-verde-escuro); font-weight: 600; font-size: 14.5px; }
+.bv-tela .bv-btn-mini { border: 1.5px solid var(--bv-linha); background: #fff; color: var(--bv-tinta); border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 700; cursor: pointer; }
+.bv-tela .bv-btn-mini:hover:not(:disabled) { border-color: var(--bv-teal); }
+.bv-tela .bv-btn-mini:disabled { opacity: .6; cursor: progress; }
+.bv-tela .bv-btn-mini.bv-destaque { border-color: transparent; background: linear-gradient(100deg, #1a7a52 0%, #12807a 100%); color: #fff; }
+.bv-tela .bv-subform { display: grid; gap: 10px; padding: 16px 18px; border: 1.5px dashed color-mix(in srgb, var(--bv-teal) 45%, var(--bv-linha)); border-radius: 12px; background: #fff; }
+.bv-tela .bv-subform-acoes { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.bv-tela .bv-subform-acoes small { color: var(--bv-suave); font-size: 13px; }
+.bv-tela .bv-credenciais { display: grid; gap: 8px; justify-items: start; padding: 16px 18px; border-radius: 12px; background: color-mix(in srgb, var(--bv-teal) 8%, #fff); border: 1.5px solid color-mix(in srgb, var(--bv-teal) 40%, var(--bv-linha)); }
+.bv-tela .bv-credenciais dl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.bv-tela .bv-credenciais dl div { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.bv-tela .bv-credenciais dt { min-width: 130px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--bv-suave); }
+.bv-tela .bv-credenciais dd { margin: 0; display: block; min-height: 0; white-space: normal; font-weight: 600; overflow-wrap: anywhere; }
+.bv-tela .bv-credenciais code { font-size: 16px; letter-spacing: .04em; background: #fff; border: 1px solid var(--bv-linha); border-radius: 6px; padding: 2px 8px; }
+.bv-tela .bv-credenciais small { color: var(--bv-suave); font-size: 13px; }
+
+/* ferramentas */
+.bv-ferramentas { display: grid; gap: 8px; }
+.bv-ferramenta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 16px; background: #fff; border: 1.5px solid var(--bv-linha); border-radius: 12px; cursor: pointer; text-align: left; }
+.bv-ferramenta b { font-size: 15.5px; }
+.bv-ferramenta small { display: block; color: var(--bv-suave); font-size: 13px; }
+.bv-rec { display: inline-block; margin-left: 8px; font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--bv-verde-escuro); background: color-mix(in srgb, var(--bv-teal) 14%, #fff); border-radius: 99px; padding: 2px 8px; vertical-align: 2px; }
+.bv-chave { width: 46px; height: 26px; border-radius: 99px; background: #cbd8d1; position: relative; transition: background-color .2s; flex: none; }
+.bv-chave::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); transition: transform .2s cubic-bezier(.34, 1.45, .64, 1); }
+.bv-ferramenta[aria-checked="true"] .bv-chave { background: var(--bv-teal); }
+.bv-ferramenta[aria-checked="true"] .bv-chave::after { transform: translateX(20px); }
+
+/* resumo (o style.css do app dá a todo <dl> duas colunas de 170px; aqui é uma linha por item) */
+.bv-resumo { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border: 1.5px solid var(--bv-linha); border-radius: 12px; background: #fff; overflow: hidden; }
+.bv-resumo div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; padding: 12px 18px; border-top: 1px solid var(--bv-linha); }
+.bv-resumo div:first-child { border-top: 0; }
+.bv-resumo dt { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--bv-suave); padding-top: 2px; }
+.bv-resumo dd { margin: 0; display: block; min-height: 0; white-space: normal; font-weight: 600; overflow-wrap: anywhere; }
+
+/* botões */
+.bv-acoes { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 32px; }
+.bv-espaco { flex: 1; }
+.bv-btn { border: 0; border-radius: 4px; padding: 16px 30px; font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+/* .bv-tela na frente: o "color: inherit" dos botões da tela deixava o texto escuro sobre o verde. Verde mais fechado
+   que o --bv-grad para o branco passar de 4,5:1 */
+.bv-tela .bv-principal { background: linear-gradient(100deg, #1a7a52 0%, #12807a 100%); color: #fff; box-shadow: 0 22px 40px -20px rgba(23, 164, 149, .7); }
+.bv-principal:disabled { opacity: .7; cursor: progress; }
+.bv-voltar, .bv-pular { background: none; color: var(--bv-suave); padding-inline: 8px; letter-spacing: .1em; }
+.bv-pular { font-size: 13px; }
+.bv-voltar:hover, .bv-pular:hover { color: var(--bv-tinta); }
+
+@media (max-width: 920px) {
+  .bv-palco { flex-direction: column; align-items: stretch; padding-block: 20px 0; }
+  .bv-etapas { position: relative; top: auto; flex: none; margin: 0 10px -24px; padding: 24px 22px 44px; gap: 14px; }
+  .bv-etapas > p, .bv-lista-etapas { display: none; }
+  .bv-etapas h2 { font-size: 24px; }
+  .bv-formulario { flex: none; min-height: 0; padding: 40px 22px 28px; }
+}
+@media (max-width: 560px) {
+  .bv-campos, .bv-opcoes, .bv-envio-logo, .bv-tela .campos-atendimento { grid-template-columns: minmax(0, 1fr); }
+  .bv-envio-logo .bv-grupo { grid-column: auto; grid-row: auto; }
+  .bv-resumo div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .bv-acoes { flex-wrap: wrap; }
+  .bv-acoes .bv-principal { width: 100%; order: -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bv-passo { animation: none; }
+  .bv-progresso i, .bv-chave::after, .bv-opcao { transition: none; }
+}
